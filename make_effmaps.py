@@ -5,7 +5,6 @@ from binning_functions import *
 from helper_functions import *
 from get_hist import *
 from labels import *
-from plot_maker import *
 import os
 import json
 from ROOT import gStyle
@@ -28,7 +27,7 @@ print '    Create config file   '
 print '-------------------------'
 print ''
 #Make config file
-os.system('python create_inputs_AT2_copy.py '+configfilename)
+os.system('python create_inputs_AT.py '+configfilename)
 
 print ''
 print '-------------------------'
@@ -37,7 +36,7 @@ print '    Create histogram root files   '
 print '-------------------------'
 print ''
 #Create root files containing the histograms for efficiency maps
-os.system('python create_finely_efficiency_copy.py '+configfilename+' '+outputfile_prefix+' '+index+' '+bin_type)
+os.system('python create_eff.py '+configfilename+' '+outputfile_prefix+' '+index+' '+bin_type)
 
 print ''
 print '-------------------------'
@@ -46,7 +45,7 @@ print '    Create stacked efficiency maps in directories   '
 print '-------------------------'
 print ''
 #Create stacked efficiency maps and Scale Factors in terms of samples
-os.system('python comb_eff.py')
+os.system('python comb_eff.py '+outputfile_prefix+' '+bin_type)
 
 print ''
 print '-------------------------'
@@ -55,4 +54,4 @@ print '  Create 2D Histograms   '
 print '-------------------------'
 print ''
 #Create 2D efficiency maps in directories
-os.system('python 2d_maps.py '+bin_type+' '+outputfile_prefix)
+os.system('python 2d_maps.py '+outputfile_prefix+' '+bin_type)

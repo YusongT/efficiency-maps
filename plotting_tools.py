@@ -8,7 +8,7 @@ from labels import *
 import os
 
 texlist = []
-def draw_tex(category,flav,tagger,wp,bin):
+def draw_tex(flav,tagger,wp,bin,twbin=''):
     texlist.append( ROOT.TLatex(0.14,0.84,"ATLAS") )
     texlist[-1].SetNDC();
     texlist[-1].SetTextFont(72);
@@ -26,14 +26,16 @@ def draw_tex(category,flav,tagger,wp,bin):
     texlist[-1].SetLineWidth(1);
     texlist[-1].Draw('same');
 
-    texlist.append( ROOT.TLatex(0.14,0.76,flav+'-jets '+category+'-'+tagger+'-'+wp+'-'+bin) )
+    if wp=='Continuous':
+        texlist.append( ROOT.TLatex(0.14,0.76,flav+'-jets '+tagger+'-'+wp+'-'+bin+'-'+twbin) )
+    else:
+        texlist.append( ROOT.TLatex(0.14,0.76,flav+'-jets '+tagger+'-'+wp+'-'+bin) )
 
     texlist[-1].SetNDC();
     texlist[-1].SetTextFont(42);
+    texlist[-1].SetTextSize(0.025);
     texlist[-1].SetLineWidth(1);
     texlist[-1].Draw('same');
-    texlist[-1].GetTextSize();
-    ts =texlist[-1].GetTextSize()
     #print ts
 
 def find_max(h_list):

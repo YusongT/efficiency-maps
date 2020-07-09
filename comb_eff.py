@@ -262,11 +262,12 @@ def main():
     k=0
     maps = {}
     rent = []
+    prefix = sys.argv[1]
     #Select bin type
-    if sys.argv[1] == 'f':
+    if sys.argv[2] == 'f':
         bin_type = 'finely'
         dir_type = 'finely_binned'
-    elif sys.argv[1] == 'c':
+    elif sys.argv[2] == 'c':
         bin_type = 'calibrated'
         dir_type = 'calibration_binned'
     else:
@@ -280,8 +281,8 @@ def main():
     makedir(new_dir_type,'ratio_pt')
     makedir(new_dir_type,'ratio_eta')
     #Select eta or pt directory to make maps
-    eta_directory = '/afs/cern.ch/work/d/dstarko/DarijTutorial/ftagefficiencymaps/CreateMaps/'+dir_type+'/vr_mc16_eff_vs_eta.root'
-    pt_directory = '/afs/cern.ch/work/d/dstarko/DarijTutorial/ftagefficiencymaps/CreateMaps/'+dir_type+'/vr_mc16_eff_vs_pt.root'
+    eta_directory = '/afs/cern.ch/work/d/dstarko/efficiency_maps/'+dir_type+'/'+prefix+'eff_vs_eta.root'
+    pt_directory = '/afs/cern.ch/work/d/dstarko/efficiency_maps/'+dir_type+'/'+prefix+'eff_vs_pt.root'
     #Open the directories
     feta = ROOT.TFile.Open(eta_directory)
     fpt = ROOT.TFile.Open(pt_directory)

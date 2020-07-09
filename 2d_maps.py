@@ -13,8 +13,8 @@ from labels import *
 from plotting_tools import *
 
 #Get bin type and name of file for 2D maps
-type = sys.argv[1]
-name = sys.argv[2]
+name = sys.argv[1]
+type = sys.argv[2]
 
 if type == 'f':
     dir_type = 'finely_binned'
@@ -28,7 +28,7 @@ rent = []
 
 ROOT.gROOT.SetBatch(1)
 #Open file location
-file = '/afs/cern.ch/work/d/dstarko/DarijTutorial/ftagefficiencymaps/CreateMaps/'+dir_type+'/'+name+'eta_vs_pt.root'
+file = '/afs/cern.ch/work/d/dstarko/efficiency_maps/'+dir_type+'/'+name+'eta_vs_pt.root'
 f = ROOT.TFile.Open(file)
 ROOT.gErrorIgnoreLevel = ROOT.kWarning
 h = readdir(maps,f,k,rent) #Create dictionary of all the maps
