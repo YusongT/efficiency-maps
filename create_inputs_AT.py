@@ -5,13 +5,14 @@ from calibration_bins import CalibrationBinning
 from continuous_bins import continuous_bins
 import json
 import sys
-
+import labels
 
 wr=0
 noweight = False
 
-sample_names = ['PhPy8EG','PowhegHerwig7','aMcAtNloPy8EvtGen','aMcAtNloHerwig7']
-hadronisations = ['Pythia8EventGen','Herwig7','Py8_aMCNLO','Herwig7_aMCNLO']
+jetCols, taggers, workingPoints, flavours, sample_names = labels()
+# sample_names = ['PhPy8EG','PowhegHerwig7','aMcAtNloPy8EvtGen','aMcAtNloHerwig7']
+# hadronisations = ['Pythia8EventGen','Herwig7','Py8_aMCNLO','Herwig7_aMCNLO']
 
 histogram_dir = '/afs/cern.ch/work/d/dstarko/DarijTutorial/data/mc16_vr/'
 
@@ -26,10 +27,10 @@ else:
     else:
       configfilename = 'maps_config_ATofficial_'+mapsversion+'.json'
 
-jetCols = ['AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903']
-flavours = ['B','C','L','T']
-taggers = ['DL1','DL1rmu','DL1r']
-workingPoints = ['FixedCutBEff_60','FixedCutBEff_70','FixedCutBEff_77','FixedCutBEff_85','Continuous']#,'Continuous']
+# jetCols = ['AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903']
+# flavours = ['B','C','L','T']
+# taggers = ['DL1','DL1rmu','DL1r']
+# workingPoints = ['FixedCutBEff_60','FixedCutBEff_70','FixedCutBEff_77','FixedCutBEff_85','Continuous']#,'Continuous']
 
 datasets = {
 'PhPy8EG':'PhPy8EG/PhPy8EG.output.root',
