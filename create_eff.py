@@ -47,7 +47,7 @@ outputfilename_pass = directory+'/'+outputfile_prefix+'pass'+temp_suffix+'.root'
 #Create directory if it exists
 if not os.path.exists(directory):
 	os.mkdir(directory)
-#Remake root files if they already exists
+#Remake root files if they already exist
 if os.path.exists(outputfilename):
 	os.system('rm '+outputfilename)
 if os.path.exists(outputfilenamex):
@@ -99,6 +99,7 @@ for map_i in range(firstindex,lastindex):
 	l_pt=len(ptbinning)
 	l_eta=len(etabinning)
 	t_h, p_h = get_hists(temp_outputfile, config) #Get total and passed histograms from output files and temporarily store them in an outfile
+	#Validation check - if bins are empty
 
 	total_histogram = []
 	pass_histograms = []
@@ -199,20 +200,28 @@ for map_i in range(firstindex,lastindex):
 			h_total = t_h[sample_name] #Total hits histogram
 			h_pass = p_h[sample_name] #Passed hits histogram
 
-			bin0 = h_total.ProjectionY('py',1,1)
-			Title0 = 'VR Eff vs Eta_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}'
-			print Title0
+			# bin0 = h_total.ProjectionY('py',1,1)
+			Title0 = 'VR Total vs Eta_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}'
+			# print Title0
+			bin0 = h_total
 			bin0.SetTitle(Title0)
 			bin0.GetXaxis().SetTitle('eta')
-			write_outputfile(outputfilename_total,
-				bin0,tagger,jetcol,wp,flav,'pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}',sample_name,'hist_'+str(sample_name)+'_total')
-
-			bin1 = h_pass.ProjectionY('py',1,1)
-			Title1 = 'VR Eff vs Eta_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}'
+			#Validate
+			# validation(bin0,Title0)
+			# write_outputfile(outputfilename_total,
+			# 	bin0,tagger,jetcol,wp,flav,'pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}',sample_name,'hist_'+str(sample_name)+'_total')
+			write_outputfile_reg(outputfilename_total,
+				bin0,tagger,jetcol,wp,flav,sample_name,'hist_'+str(Title0)+'_Eff')
+			# bin1 = h_pass.ProjectionY('py',1,1)
+			Title1 = 'VR Passed vs Eta_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}'
+			bin1 = h_pass
 			bin1.SetTitle(Title1)
 			bin1.GetXaxis().SetTitle('eta')
-			write_outputfile(outputfilename_pass,
-				bin1,tagger,jetcol,wp,flav,'pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}',sample_name,'hist_'+str(sample_name)+'_pass')
+			# validation(bin1,Title1)
+			# write_outputfile(outputfilename_pass,
+			# 	bin1,tagger,jetcol,wp,flav,'pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}',sample_name,'hist_'+str(sample_name)+'_pass')
+			write_outputfile_reg(outputfilename_pass,
+				bin1,tagger,jetcol,wp,flav,sample_name,'hist_'+str(Title1)+'_Eff')
 			del bin0
 			del bin1
 

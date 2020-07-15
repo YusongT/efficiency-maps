@@ -2,6 +2,13 @@ import ROOT
 from array import array
 import math
 
+def validation(hist,histname):
+	nbinsx = hist.GetXaxis().GetNbins()
+	nbinsy = hist.GetYaxis().GetNbins()
+	for i in range(nbinsx):
+		for j in range(nbinsy):
+			if (hist.GetBinContent(i,j) <= 0) and (5 < i < 500) and (j < 50):
+				print "Bins (x="+str(i)+",y="+str(j)+") in histogram "+str(histname)+" is empty!"
 
 def load_hist_list(outputfile, hist_list):
 	h_list = []
@@ -16,9 +23,9 @@ def load_hist_list(outputfile, hist_list):
 def load_hist(outputfile,filename,histname,hist_index):
 	infile = ROOT.TFile(filename,'read')
 	outputfile.cd()
-
+	print str(histname)
 	hist = infile.Get(str(histname)).Clone('h_'+str(hist_index))
-
+	validation(hist,histname)
 	return hist
 
 def get_hists(outputfile, config):
