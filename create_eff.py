@@ -182,7 +182,7 @@ for map_i in range(firstindex,lastindex):
 				feffx.GetXaxis().SetTitle('Operating Point Bin')
 				feffx.GetYaxis().SetTitle('Efficiency')
 				feffx.SetStats(0)
-
+				validation_rebin(feffx,Titlex) #Validation check for empty bins
 				write_outputfile(outputfilenamet,
 					feffx,tagger,jetcol,wp,flav,binx,sample_name,'hist_cont'+str(sample_name)+'_Eff') #Write out 1D efficiency map
 				del feffx
@@ -201,11 +201,11 @@ for map_i in range(firstindex,lastindex):
 			h_pass = p_h[sample_name] #Passed hits histogram
 
 			# bin0 = h_total.ProjectionY('py',1,1)
-			Title0 = 'VR Total vs Eta_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}'
+			Title0 = 'VR Total_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}'
 			# print Title0
 			bin0 = h_total
 			bin0.SetTitle(Title0)
-			bin0.GetXaxis().SetTitle('eta')
+			# bin0.GetXaxis().SetTitle('eta')
 			#Validate
 			# validation(bin0,Title0)
 			# write_outputfile(outputfilename_total,
@@ -213,10 +213,10 @@ for map_i in range(firstindex,lastindex):
 			write_outputfile_reg(outputfilename_total,
 				bin0,tagger,jetcol,wp,flav,sample_name,'hist_'+str(Title0)+'_Eff')
 			# bin1 = h_pass.ProjectionY('py',1,1)
-			Title1 = 'VR Passed vs Eta_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}'
+			Title1 = 'VR Passed_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}'
 			bin1 = h_pass
 			bin1.SetTitle(Title1)
-			bin1.GetXaxis().SetTitle('eta')
+			# bin1.GetXaxis().SetTitle('')
 			# validation(bin1,Title1)
 			# write_outputfile(outputfilename_pass,
 			# 	bin1,tagger,jetcol,wp,flav,'pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}',sample_name,'hist_'+str(sample_name)+'_pass')
@@ -257,7 +257,6 @@ for map_i in range(firstindex,lastindex):
 			eff.GetYaxis().SetTitle('abseta')
 			eff.GetZaxis().SetTitle('tagweight')
 			eff.SetStats(0)
-
 			write_outputfile_reg(outputfilename,
 				eff,tagger,jetcol,wp,flav,sample_name,'hist_'+str(Title)+'_Eff')
 
@@ -273,7 +272,7 @@ for map_i in range(firstindex,lastindex):
 				feffx.GetXaxis().SetTitle('pt')
 				feffx.GetYaxis().SetTitle('Efficiency')
 				feffx.SetStats(0)
-
+				validation_rebin(feffx,Titlex) #Validation check for empty bins
 				write_outputfile(outputfilenamex,
 					feffx,tagger,jetcol,wp,flav,binx,sample_name,'hist_'+str(sample_name)+'_Eff')
 				del feffx
@@ -287,7 +286,7 @@ for map_i in range(firstindex,lastindex):
 				feffy.GetXaxis().SetTitle('eta')
 				feffy.GetYaxis().SetTitle('Efficiency')
 				feffy.SetStats(0)
-
+				validation_rebin(feffy,Titley) #Validation check for empty bins
 				write_outputfile(outputfilenamey,
 					feffy,tagger,jetcol,wp,flav,biny,sample_name,'hist_'+str(sample_name)+'_Eff')
 				del feffy
