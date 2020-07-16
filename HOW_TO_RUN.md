@@ -1,4 +1,4 @@
-#Description of Efficiency Map Production Script
+# Description of Efficiency Map Production Script
 The following script produces root files containing histograms based of binning type (finely or calibrated binning), by dimension in terms of efficiency, eta and pt.
 
 The script make_effmaps.py is an automatized script that will create a config file from derivations provided, extract information to produce histograms and store them in root files, as well as pdfs of efficiency maps stacked in terms of generators.
