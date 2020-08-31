@@ -32,8 +32,8 @@ def main():
     makedir(new_dir_type,'ratio_pt')
     makedir(new_dir_type,'ratio_eta')
     #Select eta or pt directory to make maps
-    eta_directory = '/afs/cern.ch/work/d/dstarko/efficiency_maps/'+dir_type+'/'+prefix+'eff_vs_eta.root'
-    pt_directory = '/afs/cern.ch/work/d/dstarko/efficiency_maps/'+dir_type+'/'+prefix+'eff_vs_pt.root'
+    eta_directory = dir_type+'/'+prefix+'eff_vs_eta.root'
+    pt_directory = dir_type+'/'+prefix+'eff_vs_pt.root'
     #Open the directories
     feta = ROOT.TFile.Open(eta_directory)
     fpt = ROOT.TFile.Open(pt_directory)

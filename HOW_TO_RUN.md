@@ -9,15 +9,17 @@ Each component of the efficiency map process can also be individually executed.
 To execute make_effmaps.py, in your terminal type:
 
 ```
+
 python make_effmaps.py <map_name> <prefix for output files> -1 <bin_type= f or c>
 
-```
-(do not include the brackets <> for what you type)
 
--map_name is whatever name you choose for the map config file version.
--prefix is the prefix for the output root files and folders where your root files and pdfs will be stored.
--1 indicates that you will be extracting all the histogram information.
--bin_type is the type of binning you want to use. ‘f’ is for finely binned while ‘c’ is for calibration binned. Calibration binned is the default.
+```
+(do not include the brackets <> for what you type, this applies for the rest of the commands listed in this HOW_TO_RUN.md manual)
+
+- map_name is whatever name you choose for the map config file version.
+- prefix is the prefix for the output root files and folders where your root files and pdfs will be stored.
+- 1 indicates that you will be extracting all the histogram information.
+- bin_type is the type of binning you want to use. ‘f’ is for finely binned while ‘c’ is for calibration binned. Calibration binned is the default.
 
 ## Config File Script
 The script create_inputs_AT.py creates the config file for the efficiency map production from derivations. Datasets to be used need to be manually added in the datasets dictionary, where the keys correspond with the generator. The histogram_dir points to the directory containing the datasets.
@@ -31,18 +33,18 @@ To run this script type in your terminal:
 python create_inputs_AT.py <map_name>
 
 ```
-the map_name is optional, as it will have a default name in case you don’t want one.
+the map_name is optional, as it will have a default name in case you don’t want to use your own.
 
 ## Efficiency Map Root Files
 Second file that is executed is create_eff.py, this will produce the root files that the next two scripts will run over. The outputted root files are:
 
 - 2D eta vs pt maps
--1D efficiency vs pt maps
--1D efficiency vs eta maps
--3D eta vs pt continuous maps
--1D efficiency vs tag weight (for fixed eta and pt)
--1D total counts vs pt and eta
--1D passed counts vs pt and eta
+- 1D efficiency vs pt maps
+- 1D efficiency vs eta maps
+- 3D eta vs pt continuous maps
+- 1D efficiency vs tag weight (for fixed eta and pt)
+- 1D total counts vs pt and eta
+- 1D passed counts vs pt and eta
 
 To run this script type in your terminal:
 
@@ -70,5 +72,18 @@ The final script 2d_maps.py produces pdfs of the 2D eta vs pt maps that were pro
 To run this script type in your terminal:
 
 ```
+
 python 2d_maps.py <prefix> <bin_type= f or c>
+
+```
+
+## Validation script
+Use the script validation.py in order to determine if histograms in root files contain any empty bins. The empty bin numbers of each histogram are outputted in the terminal.
+
+To run this script type in your terminal:
+
+```
+
+python validation.py <root file path>
+
 ```
