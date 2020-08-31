@@ -87,3 +87,14 @@ To run this script type in your terminal:
 python validation.py <root file path>
 
 ```
+
+##Create CDI
+Use the script create_CDI.py to build a CDI.
+
+To run this script type in your terminal:
+
+```
+
+python create_CDI.py <input root file> <config file> <output file name>
+
+```
