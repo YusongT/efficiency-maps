@@ -67,7 +67,7 @@ def map_format(h,sample_i,colours):
     h.SetMarkerStyle(sample_i+1) #Set marker style based off generator
     h.SetFillColorAlpha(colours[sample_i],0.3) #Set Error bin fill colour
 
-def readdir(MyArr,dir,lvl = 0, parents = None):
+def readdir(MyArr,dir,lvl = 0, parents = None, name_list = []):
 
         if parents == None:
             parents = []
@@ -76,7 +76,7 @@ def readdir(MyArr,dir,lvl = 0, parents = None):
         keys = dir.GetListOfKeys()
 
         for key in keys:
-            #print key.GetName()
+            # print key.GetName()
             #print '\t',parents[:]
             if key.IsFolder():
                 #print key.ReadObj()
@@ -85,8 +85,8 @@ def readdir(MyArr,dir,lvl = 0, parents = None):
                 name = '/'.join(parents)
                 # print name
                 MyArr[name]=dir.Get(key.GetName())
-
-        return MyArr
+                name_list.append(name)
+        return MyArr, name_list
 
 def create_map(h,path_name,colours,sample_list,title,info,type):
     tagger = info[0]

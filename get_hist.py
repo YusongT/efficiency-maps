@@ -10,6 +10,24 @@ def validation(hist,histname):
 			if (hist.GetBinContent(i,j) <= 0) and (5 < i < 500) and (j < 50):
 				print "Bins (x="+str(i)+",y="+str(j)+") in histogram "+str(histname)+" is empty!"
 
+def validation_rebin(hist,histname):
+	bin_list = []
+	nbinsx = hist.GetXaxis().GetNbins()
+	nbinsy = hist.GetYaxis().GetNbins()
+	# print 'Number of bins '+str(nbinsx*nbinsy)
+	for i in range(1,nbinsx):
+		for j in range(1,nbinsy):
+		# print 'Bin content '+str(hist.GetBinContent(i))
+			if (hist.GetBinContent(i,j) <= 0):
+				print "Bin ("+str(i)+"," +str(j)+") in histogram "+str(histname)+" is empty!"
+				bin = '('+str(i)+','+str(j)+')'
+				bin_list.append(bin)
+	if len(bin_list) == 0:
+		print "No empty bins in "+str(histname)+"!"
+	else:
+		print str(len(bin_list)) + " empty bins: bins "
+		print ' '.join(bin_list)
+
 def load_hist_list(outputfile, hist_list):
 	h_list = []
 	for idx, (filename,histname) in enumerate(hist_list):
@@ -23,9 +41,8 @@ def load_hist_list(outputfile, hist_list):
 def load_hist(outputfile,filename,histname,hist_index):
 	infile = ROOT.TFile(filename,'read')
 	outputfile.cd()
-	print str(histname)
 	hist = infile.Get(str(histname)).Clone('h_'+str(hist_index))
-	validation(hist,histname)
+	# validation(hist,histname)
 	return hist
 
 def get_hists(outputfile, config):
