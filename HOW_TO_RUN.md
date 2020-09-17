@@ -10,7 +10,7 @@ To execute make_effmaps.py, in your terminal type:
 
 ```
 
-python make_effmaps.py <map_name> <prefix for output files> -1 <bin_type= f or c>
+python make_effmaps.py <map_name> <prefix for output files> <bin_type= f or c>
 
 
 ```
@@ -18,7 +18,6 @@ python make_effmaps.py <map_name> <prefix for output files> -1 <bin_type= f or c
 
 - map_name is whatever name you choose for the map config file version.
 - prefix is the prefix for the output root files and folders where your root files and pdfs will be stored.
-- 1 indicates that you will be extracting all the histogram information.
 - bin_type is the type of binning you want to use. ‘f’ is for finely binned while ‘c’ is for calibration binned. Calibration binned is the default.
 
 ## Config File Script

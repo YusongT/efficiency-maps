@@ -22,15 +22,15 @@ firstindex = ''
 lastindex = ''
 temp_suffix = ''
 
-if sys.argv[3] != '-1':
-	firstindex = int(sys.argv[3])
-	lastindex = int(sys.argv[4])
-	temp_suffix = '_part'+str(firstindex)+'_'+str(lastindex)
+# if sys.argv[3] != '-1':
+# firstindex = 0#int(sys.argv[3])
+# lastindex = 4#int(sys.argv[4])
+temp_suffix = '_part'+str(firstindex)+'_'+str(lastindex)
 #Choose between finely and calibrated maps
-if sys.argv[4] == 'f':
+if sys.argv[3] == 'f':
 	directory = 'finely_binned'
 	bins = 'finely'
-elif sys.argv[4] == 'c':
+elif sys.argv[3] == 'c':
 	directory = 'calibration_binned'
 	bins = 'calibrated'
 else:
@@ -182,7 +182,7 @@ for map_i in range(firstindex,lastindex):
 				feffx.GetXaxis().SetTitle('Operating Point Bin')
 				feffx.GetYaxis().SetTitle('Efficiency')
 				feffx.SetStats(0)
-				validation_rebin(feffx,Titlex) #Validation check for empty bins
+				# validation_rebin(feffx,Titlex) #Validation check for empty bins
 				write_outputfile(outputfilenamet,
 					feffx,tagger,jetcol,wp,flav,binx,sample_name,'hist_cont'+str(sample_name)+'_Eff') #Write out 1D efficiency map
 				del feffx
@@ -199,24 +199,27 @@ for map_i in range(firstindex,lastindex):
 		else:
 			h_total = t_h[sample_name] #Total hits histogram
 			h_pass = p_h[sample_name] #Passed hits histogram
-
-			# bin0 = h_total.ProjectionY('py',1,1)
-			Title0 = 'VR Total_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}'
+			ht_clone = h_total.Clone('ht_clone')
+			bin0 = ht_clone.ProjectionX('px',0,-1)
+			Title0 = 'VR Total_'+tagger+'_'+wp+'_'+flav+'_'+sample_name
 			# print Title0
-			bin0 = h_total
+			# bin0 = h_total
 			bin0.SetTitle(Title0)
-			# bin0.GetXaxis().SetTitle('eta')
+			# bin0.GetXaxis().SetTitle('pt')
+			# bin0.GetYaxis().SetTitle('Total')
 			#Validate
 			# validation(bin0,Title0)
 			# write_outputfile(outputfilename_total,
 			# 	bin0,tagger,jetcol,wp,flav,'pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}',sample_name,'hist_'+str(sample_name)+'_total')
 			write_outputfile_reg(outputfilename_total,
 				bin0,tagger,jetcol,wp,flav,sample_name,'hist_'+str(Title0)+'_Eff')
-			# bin1 = h_pass.ProjectionY('py',1,1)
-			Title1 = 'VR Passed_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}'
-			bin1 = h_pass
+			hp_clone = h_pass.Clone('hp_clone')
+			bin1 = hp_clone.ProjectionX('px',0,-1)
+			Title1 = 'VR Passed_'+tagger+'_'+wp+'_'+flav+'_'+sample_name
+			# bin1 = h_pass
 			bin1.SetTitle(Title1)
-			# bin1.GetXaxis().SetTitle('')
+			# bin1.GetXaxis().SetTitle('pt')
+			# bin1.GetYaxis().SetTitle('Passed')
 			# validation(bin1,Title1)
 			# write_outputfile(outputfilename_pass,
 			# 	bin1,tagger,jetcol,wp,flav,'pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}',sample_name,'hist_'+str(sample_name)+'_pass')
@@ -224,7 +227,7 @@ for map_i in range(firstindex,lastindex):
 				bin1,tagger,jetcol,wp,flav,sample_name,'hist_'+str(Title1)+'_Eff')
 			del bin0
 			del bin1
-
+			print 'Made it here ' + str(map_i)
 			h_ref = rebin2D('_ref',h_total_nom,ptbinning,etabinning) #Rebin reference histogram
 			h_t = rebin2D('_total',h_total,ptbinning, etabinning) #Rebin total histogram
 			h_p = rebin2D('_pass',h_pass,ptbinning, etabinning) #Rebin pass histogram
@@ -272,7 +275,7 @@ for map_i in range(firstindex,lastindex):
 				feffx.GetXaxis().SetTitle('pt')
 				feffx.GetYaxis().SetTitle('Efficiency')
 				feffx.SetStats(0)
-				validation_rebin(feffx,Titlex) #Validation check for empty bins
+				# validation_rebin(feffx,Titlex) #Validation check for empty bins
 				write_outputfile(outputfilenamex,
 					feffx,tagger,jetcol,wp,flav,binx,sample_name,'hist_'+str(sample_name)+'_Eff')
 				del feffx
@@ -286,10 +289,16 @@ for map_i in range(firstindex,lastindex):
 				feffy.GetXaxis().SetTitle('eta')
 				feffy.GetYaxis().SetTitle('Efficiency')
 				feffy.SetStats(0)
-				validation_rebin(feffy,Titley) #Validation check for empty bins
+				# validation_rebin(feffy,Titley) #Validation check for empty bins
 				write_outputfile(outputfilenamey,
 					feffy,tagger,jetcol,wp,flav,biny,sample_name,'hist_'+str(sample_name)+'_Eff')
 				del feffy
+			# write_outputfile_reg(outputfilename_total,
+			# 	bin0,tagger,jetcol,wp,flav,sample_name,'hist_'+str(Title0)+'_Eff')
+			# write_outputfile_reg(outputfilename_pass,
+			# 	bin1,tagger,jetcol,wp,flav,sample_name,'hist_'+str(Title1)+'_Eff')
+			# del bin0
+			# del bin1
 
 			del eff
 			del h_t
