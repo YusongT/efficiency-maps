@@ -31,6 +31,7 @@ To run this script type in your terminal:
 
 python create_inputs_AT.py <map_name>
 
+
 ```
 the map_name is optional, as it will have a default name in case you don’t want to use your own.
 
@@ -51,6 +52,7 @@ To run this script type in your terminal:
 
 python create_eff.py <config_file> <prefix for output files> -1 <bin_type= f or c>
 
+
 ```
 config_file is the config file that was generated in the previous script.
 
@@ -63,6 +65,7 @@ To run this script type in your terminal:
 
 python comb_eff.py <prefix> <bin_type= f or c>
 
+
 ```
 The prefix and bin_type are the same as were described before.
 
@@ -73,6 +76,7 @@ To run this script type in your terminal:
 ```
 
 python 2d_maps.py <prefix> <bin_type= f or c>
+
 
 ```
 
@@ -85,6 +89,7 @@ To run this script type in your terminal:
 
 python validation.py <root file path>
 
+
 ```
 
 ##Create CDI
@@ -95,5 +100,6 @@ To run this script type in your terminal:
 ```
 
 python create_CDI.py <input root file> <config file> <output file name>
+
 
 ```
