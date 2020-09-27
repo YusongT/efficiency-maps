@@ -5,6 +5,8 @@ The script make_effmaps.py is an automatized script that will create a config fi
 
 Each component of the efficiency map process can also be individually executed.
 
+All explicit terms in terms of binning, flavours, taggers, jet collections are listed and can be changed in the labels.py.
+
 ## Fully Automatized Script
 To execute make_effmaps.py, in your terminal type:
 
