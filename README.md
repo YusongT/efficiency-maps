@@ -14,7 +14,7 @@ python make_effmaps.py <map_name> <prefix for output files> <bin_type= f or c>
 
 
 ```
-(do not include the brackets <> for what you type, this applies for the rest of the commands listed in this HOW_TO_RUN.md manual)
+(do not include the brackets <> for what you type, this applies for the rest of the commands listed in this README.md manual)
 
 - map_name is whatever name you choose for the map config file version.
 - prefix is the prefix for the output root files and folders where your root files and pdfs will be stored.
