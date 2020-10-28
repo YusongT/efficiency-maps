@@ -52,7 +52,7 @@ To run this script type in your terminal:
 
 ```
 
-python create_eff.py <config_file> <prefix for output files> -1 <bin_type= f or c>
+python create_eff.py <config_file> <prefix for output files> <bin_type= f or c>
 
 
 ```

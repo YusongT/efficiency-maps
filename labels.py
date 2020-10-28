@@ -28,6 +28,31 @@ def binning(flav,bins = 'calibrated'):
     	else:
     		ptbinning,etabinning = [[10.0,20.0,40.0,65.0,140.0],[0,2.5]]
     elif bins == 'finely':
-		ptbinning,etabinning = [10,20,30,40,60,80,110,140,160,200,260,320,400],[0.0,0.6,1.2,1.8,2.5]
-
+    	if flav == 'L':
+    		ptbinning,etabinning = [10,20,30,40,60,80,110,140,160,200,400],[0.0,1,2.5]
+    	elif flav == 'T':
+    		ptbinning,etabinning = [10,20,30,40,60,80,110,140,160,240,400],[0.0,1,2.5]
+    	else:
+    		ptbinning,etabinning = [10,20,30,40,60,80,110,140,160,200,260,320,400],[0.0,1,1.5,2.5]
     return ptbinning,etabinning
+
+def data_extract():
+    datasets = {
+    'PhPy8EG':'PhPy8EG/PhPy8EG.output.root',
+    'Sherpa221':'Sherpa221/Sherpa221.output.root',
+    'PowhegHerwig7':'PowhegHerwig7/PowhegHerwig7.output.root',
+    'PowhegHerwig713':'PowhegHerwig713/PowhegHerwig713.output.root',
+    'aMcAtNloPy8EvtGen':'aMcAtNloPy8EvtGen/aMcAtNloPy8EvtGen.output.root',
+    'AtNloHerwig7':'AtNloHerwig7/AtNloHerwig7.output.root',
+    'Sh_N30NNLO':'Sh_N30NNLO/Sh_N30NNLO.output.root'
+    }
+    return datasets
+sample_ids = {
+'PhPy8EG':['410470','Pythia8EvtGen'],
+'Sherpa221':['410250','Sherpa'],
+'PowhegHerwig7':['410558','Herwig7'],
+'PowhegHerwig713':['411233','Herwig713'],
+'aMcAtNloPy8EvtGen':['410464','Py8_aMCNLO'],
+'AtNloHerwig7':['412116','AtNloHerwig7'],
+'Sh_N30NNLO':['421152','Sherpa228']
+}

@@ -15,14 +15,36 @@ def validation_rebin(hist,histname):
 	nbinsx = hist.GetXaxis().GetNbins()
 	nbinsy = hist.GetYaxis().GetNbins()
 	# print 'Number of bins '+str(nbinsx*nbinsy)
-	for i in range(1,nbinsx):
-		for j in range(1,nbinsy):
+	for i in range(1,nbinsx+1):
+		for j in range(1,nbinsy+1):
 		# print 'Bin content '+str(hist.GetBinContent(i))
 			if (hist.GetBinContent(i,j) <= 0):
 				print "Bin ("+str(i)+"," +str(j)+") in histogram "+str(histname)+" is empty!"
 				bin = '('+str(i)+','+str(j)+')'
 				bin_list.append(bin)
 	if len(bin_list) == 0:
+		# continue
+		print "No empty bins in "+str(histname)+"!"
+	else:
+		print str(len(bin_list)) + " empty bins: bins "
+		print ' '.join(bin_list)
+def validation_rebin_3D(hist,histname):
+	bin_list = []
+	nbinsx = hist.GetXaxis().GetNbins()
+	nbinsy = hist.GetYaxis().GetNbins()
+	nbinsz = hist.GetZaxis().GetNbins()
+	# print 'Number of bins '+str(nbinsx*nbinsy)
+	for i in range(1,nbinsx):
+		for j in range(1,nbinsy):
+			for k in range(1,nbinsz):
+
+			# print 'Bin content '+str(hist.GetBinContent(i))
+				if (hist.GetBinContent(i,j,k) <= 0):
+					print "Bin ("+str(i)+"," +str(j)+","+str(k)+") in histogram "+str(histname)+" is empty!"
+					bin = '('+str(i)+','+str(j)+','+str(k)+')'
+					bin_list.append(bin)
+	if len(bin_list) == 0:
+		# continue
 		print "No empty bins in "+str(histname)+"!"
 	else:
 		print str(len(bin_list)) + " empty bins: bins "

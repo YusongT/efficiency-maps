@@ -198,6 +198,15 @@ def write_outputfile_reg(outputname,hist,tagger,jetCol,wp,flav,sample,histname):
     sample_dir.WriteTObject(hist,histname)
     outfile.Close()
 
+def write_outfile(outputname,hist,histname,*args):
+    outfile = ROOT.TFile(outputname,'update')
+    old_dir = outfile
+    for arg in args:
+        new_dir = getOrMkdir(old_dir,arg)
+        old_dir = new_dir
+    old_dir.WriteTObject(hist,histname)
+    outfile.Close()
+    
 def makedir(dir, name = ''):
     dir_name = dir+'/'+name
     if os.path.exists(dir_name):
@@ -211,7 +220,7 @@ def save_plot_reg(plot,main,tagger,jetCol,wp,flav,sample,plotname):
     wp_dir = makedir(jetcol_dir,wp)
     flav_dir = makedir(wp_dir,flav)
     sample_dir = makedir(flav_dir,sample)
-    plot.SaveAs(sample_dir+'/'+plotname+'.pdf')
+    plot.SaveAs(sample_dir+'/'+plotname+'.png')
 
 def save_plot_reg_cont(plot,main,tagger,jetCol,wp,flav,twbin,plotname):
     tagger_dir = makedir(main,tagger)
@@ -219,7 +228,7 @@ def save_plot_reg_cont(plot,main,tagger,jetCol,wp,flav,twbin,plotname):
     wp_dir = makedir(jetcol_dir,wp)
     flav_dir = makedir(wp_dir,flav)
     twbin_dir = makedir(flav_dir,twbin)
-    plot.SaveAs(flav_dir+'/'+plotname+'.pdf')
+    plot.SaveAs(flav_dir+'/'+plotname+'.png')
 
 def save_plot(plot,main,tagger,jetCol,wp,flav,bin,plotname):
     tagger_dir = makedir(main,tagger)
@@ -227,7 +236,7 @@ def save_plot(plot,main,tagger,jetCol,wp,flav,bin,plotname):
     wp_dir = makedir(jetcol_dir,wp)
     flav_dir = makedir(wp_dir,flav)
     bin_dir = makedir(flav_dir,bin)
-    plot.SaveAs(bin_dir+'/'+plotname+'.pdf')
+    plot.SaveAs(bin_dir+'/'+plotname+'.png')
 
 def save_plot_cont(plot,main,tagger,jetCol,wp,flav,bin,twbin,plotname):
     tagger_dir = makedir(main,tagger)
@@ -236,4 +245,11 @@ def save_plot_cont(plot,main,tagger,jetCol,wp,flav,bin,twbin,plotname):
     flav_dir = makedir(wp_dir,flav)
     bin_dir = makedir(flav_dir,bin)
     twbin_dir = makedir(bin_dir,twbin)
-    plot.SaveAs(twbin_dir+'/'+plotname+'.pdf')
+    plot.SaveAs(twbin_dir+'/'+plotname+'.png')
+
+def saver(plot,plotname,main,*args):
+    old_dir = makedir(main)
+    for arg in args:
+        new_dir = makedir(old_dir,arg)
+        old_dir = new_dir
+    plot.SaveAs(old_dir+'/'+plotname+'.png')

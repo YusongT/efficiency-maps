@@ -31,7 +31,7 @@ ROOT.gROOT.SetBatch(1)
 file = '/afs/cern.ch/work/d/dstarko/efficiency_maps/'+dir_type+'/'+name+'eta_vs_pt.root'
 f = ROOT.TFile.Open(file)
 ROOT.gErrorIgnoreLevel = ROOT.kWarning
-h = readdir(maps,f,k,rent) #Create dictionary of all the maps
+h, histnames = readdir(maps,f,k,rent) #Create dictionary of all the maps
 #Create respective directories for binned maps
 makedir('vr_maps_2D')
 makedir('vr_maps_2D',dir_type)
@@ -53,7 +53,7 @@ for tagger,jetcol,wp,flav,sample in product(taggers,jetCols,workingPoints,flavou
         c = ROOT.TCanvas('c','c',1000,750)
         pathname = '/'.join([tagger,jetcol,wp,flav,sample]) #Dictionary key name
         plotname = '_'.join([tagger,jetcol,wp,flav,sample]) #Name of plot
-        h[pathname].Draw('col') #Draw the histogram in colour
+        h[pathname].Draw('col Z') #Draw the histogram in colour
         save_plot_reg(c,dir,tagger,jetcol,wp,flav,sample,plotname) #Save the 2D map in pdf format
         b=b+1
         if b % 30 == 0:

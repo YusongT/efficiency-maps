@@ -104,7 +104,11 @@ def create_map(h,path_name,colours,sample_list,title,info,type):
         hname = tagger+'_'+wp+'_'+flav+'_'+bin #Set title name
     #Find max and min of sample list
     path_list = [path_name + '/' + s for s in sample_list]
-    h_list = [h[p] for p in path_list]
+    h_list = []
+    for sample_i,(sample) in enumerate(sample_list):
+        path=path_name+'/'+sample
+        h_list.append(h[path].Clone())
+    # h_list = [h[p] for p in path_list]
     max = find_max(h_list)
     min = find_min(h_list)
     #Set up
@@ -112,6 +116,10 @@ def create_map(h,path_name,colours,sample_list,title,info,type):
         path=path_name+'/'+sample
         h[path].SetLineWidth(2)
         #Format map based on sample
+        # h.SetLineColor(colours[sample_i]) #Set line colour based off generator
+        # h.SetMarkerColor(colours[sample_i]) #Set marker colour based off generator
+        # h.SetMarkerStyle(sample_i+1) #Set marker style based off generator
+        # h.SetFillColorAlpha(colours[sample_i],0.3) #Set Error bin fill colour
         map_format(h[path],sample_i,colours)
         #Set initial Draw and titles if not set previously
         if sample_i == 0:
@@ -144,9 +152,11 @@ def create_map(h,path_name,colours,sample_list,title,info,type):
         draw_tex(flav,tagger,wp,bin)
     leg.Draw()
     if wp=='Continuous':
-        save_plot_cont(c,type,tagger,jetcol,wp,flav,bin,twbin,hname)
+        saver(c,hname,type,tagger,jetcol,wp,flav,bin,twbin)
+        # save_plot_cont(c,type,tagger,jetcol,wp,flav,bin,twbin,hname)
     else:
-        save_plot(c,type,tagger,jetcol,wp,flav,bin,hname)
+        saver(c,hname,type,tagger,jetcol,wp,flav,bin)
+        # save_plot(c,type,tagger,jetcol,wp,flav,bin,hname)
     del c
     del leg
     del h_list
@@ -172,34 +182,41 @@ def create_ratio(h,path_name,colours,sample_list,title,info,type):
     ratio = []
     #Find max and min of sample list
     path_list = [path_name + '/' + s for s in sample_list]
-    h_list = [h[p] for p in path_list]
-    max = find_max(h_list)
-    min = find_min(h_list)
-    for sample_i,(sample) in enumerate(sample_list): #Iterate over all the samples
+    # h_list = []
+    for sample_i,(sample) in enumerate(sample_list):
         path=path_name+'/'+sample
         ratio.append(h[path].Clone('ratio'))
         ratio[sample_i].Divide(h[ratio_path]) #Take the ratio to nominal sample
-        ratio[sample_i].SetFillColor(0)
+        # ratio[sample_i].SetFillColor(0)
         ratio[sample_i].SetLineWidth(2)
         #Format map based on sample
-        map_format(h[path],sample_i,colours)
-        #Scale Y axis by max and min values
+        # h.SetLineColor(colours[sample_i]) #Set line colour based off generator
+        # h.SetMarkerColor(colours[sample_i]) #Set marker colour based off generator
+        # h.SetMarkerStyle(sample_i+1) #Set marker style based off generator
+        # h.SetFillColorAlpha(colours[sample_i],0.3) #Set Error bin fill colour
+        map_format(ratio[sample_i],sample_i,colours)
         ratio[sample_i].SetTitle(title+': '+hname)
         ratio[sample_i].GetYaxis().SetTitle('Ratio')
-        ratio[sample_i].SetAxisRange(0.85*min,max*1.2,"Y")
+    max = find_max(ratio)
+    min = find_min(ratio)
+
+    for sample_i,(sample) in enumerate(sample_list): #Iterate over all the samples
+
+        #Scale Y axis by max and min values
         #Set initial Draw and titles if not set previously
         if sample_i == 0:
-            ratio[sample_i].DrawCopy('HIST','')
+            # ratio[sample_i].SetAxisRange(0.85*min,max*1.2,"Y")
+            # ratio[sample_i].DrawCopy('HIST','')
             #Set Legend depending on Flavour
             if flav == 'B':
-                ratio[sample_i].SetAxisRange(0.85*min,max*1.15,"Y")
-                leg = ROOT.TLegend(0.65,0.72,0.9,0.9)
+                ratio[sample_i].SetAxisRange(0.85*min,max*1.1,"Y")
+                leg = ROOT.TLegend(0.65,0.67,0.9,0.9)
             elif flav == 'T':
-                ratio[sample_i].SetAxisRange(0.65*min,max*1.5,"Y")
-                leg = ROOT.TLegend(0.65,0.72,0.9,0.9)
+                ratio[sample_i].SetAxisRange(0.65*min,max*1.4,"Y")
+                leg = ROOT.TLegend(0.65,0.67,0.9,0.9)
             else:
-                ratio[sample_i].SetAxisRange(0.65*min,max*1.6,"Y")
-                leg = ROOT.TLegend(0.65,0.72,0.9,0.9)
+                ratio[sample_i].SetAxisRange(0.65*min,max*1.3,"Y")
+                leg = ROOT.TLegend(0.65,0.67,0.9,0.9)
             ratio[sample_i].DrawCopy('PE2','') #Draw Error bars
             ratio[sample_i].SetFillColor(0) #Don't fill up next histogram lines
             ratio[sample_i].DrawCopy('HIST SAME','') #Plots histogram with connected lines
@@ -207,6 +224,12 @@ def create_ratio(h,path_name,colours,sample_list,title,info,type):
             leg.SetTextFont(32)
             leg.SetBorderSize(0)
         else:
+            if flav == 'B':
+                ratio[sample_i].SetAxisRange(0.85*min,max*1.1,"Y")
+            elif flav == 'T':
+                ratio[sample_i].SetAxisRange(0.65*min,max*1.4,"Y")
+            else:
+                ratio[sample_i].SetAxisRange(0.65*min,max*1.3,"Y")
             ratio[sample_i].DrawCopy('PE2 SAME','') #Draw Error bars
             ratio[sample_i].SetFillColor(0) #Don't fill up next histogram lines
             ratio[sample_i].DrawCopy('HIST SAME','') #Plots histogram with connected lines
@@ -217,12 +240,13 @@ def create_ratio(h,path_name,colours,sample_list,title,info,type):
         draw_tex(flav,tagger,wp,bin)
     leg.Draw()
     if wp=='Continuous':
-        save_plot_cont(r,type,tagger,jetcol,wp,flav,bin,twbin,hname)
+        saver(r,hname,type,tagger,jetcol,wp,flav,bin,twbin)
+        # save_plot_cont(r,type,tagger,jetcol,wp,flav,bin,twbin,hname)
     else:
-        save_plot(r,type,tagger,jetcol,wp,flav,bin,hname)
+        saver(r,hname,type,tagger,jetcol,wp,flav,bin)
+        # save_plot(r,type,tagger,jetcol,wp,flav,bin,hname)
     del r
     del leg
     del ratio
-    del h_list
     del max
     del min

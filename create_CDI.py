@@ -4,18 +4,18 @@ import ROOT
 ROOT.xAOD.Init().ignore()
 
 from ROOT import *
-
+from labels import *
 
 inputfilename = sys.argv[1]
 configfile = sys.argv[2]
 outputfile_name = sys.argv[3]
 
-
 inputfile = ROOT.TFile(inputfilename,'read')
-
 map_configs = json.load(open(configfile,'r'))
 
 listofmaps = [x for x in map_configs.keys()]
+
+binnings = ['calibrated','finely']
 
 for map_i in range(len(listofmaps)):
 
@@ -36,33 +36,57 @@ for map_i in range(len(listofmaps)):
 		flav_name='Light'
 
 
+	for binning in binnings:
+		if binning == 'calibrated':
+			end = '_CalibrationBinned_Eff'
+			link = 'calibration_binned'
+			isRef = True
+		else:
+			end = '_Eff'
+			link = 'finely_binned'
+			isRef = False
+		for sample_i, sample_name in enumerate(samplelist):
+			print '%s_%s_%s_%s_%s'%(tagger,wp,flav,sample_name,binning)
+			outfile = ROOT.TFile(outputfile_name,'update')
 
-	for sample_i, sample_name in enumerate(samplelist):
+			defaultSample = sample_i==0
 
-		outfile = ROOT.TFile(outputfile_name,'update')
+			sample_id = str(sample_ids[sample_name][0])
+			hadron = str(sample_ids[sample_name][1])
 
-		defaultSample = sample_i==0
+			#Extract histogram from file and process into a CDI
+			if "Con" in wp:
+				inputfile_cont = ROOT.TFile('/afs/cern.ch/work/d/dstarko/efficiency_maps/'+link+'/vr_mc16_no_weight_eta_vs_pt_cont.root','read')
+				hname = ('hist_%s_%s_%s_%s_%s_Eff')%(tagger,wp,flav,sample_name,binning)
+				h = inputfile_cont.Get(binning+'/'+tagger+'/'+jetcol+'/'+wp+'/'+flav+'/'+sample_name+'/'+hname)
+			else:
+				hname = ('hist_%s_%s_%s_%s_%s_Eff')%(tagger,wp,flav,sample_name,binning)
+				print hname
+				h = inputfile.Get(binning+'/'+tagger+'/'+jetcol+'/'+wp+'/'+flav+'/'+sample_name+'/'+hname)
+			if not h:
+				outfile.Close()
+				continue
+			print type(h)
+			if 'Con' in wp:
+				h.GetXaxis().SetName("pt")
+				h.GetYaxis().SetName("abseta")
+				h.GetZaxis().SetName("tagweight")
+			cnt = Analysis.CalibrationDataHistogramContainer(sample_id+end)
+			cnt.setResult(h)
+			cnt.setComment('efficiencies from sample '+sample_id)
+			cnt.restrictToRange(True)
+	 		if "Con" in wp: cnt.setInterpolated(False)
+	 		else: cnt.setInterpolated(True)
+			print hadron
+			cnt.setHadronisation(hadron)
 
-		#Extract histogram from file and process into a CDI
-		h = inputfile.Get(tagger+'/'+jetcol+'/'+wp+'/'+flav+'/'+sample_name)
-		if not h:
+			print jetcol, flav, wp, tagger
+			Analysis.addContainer(cnt, outfile, tagger, jetcol, wp, flav_name, sample_id+end, isRef)
+
+			#if this is the default sample, create another copy of the eff map named default_Eff
+			if defaultSample:
+				cnt.setComment('default efficiencies from sample '+sample_id)
+				Analysis.addContainer(cnt, outfile, tagger, jetcol, wp, flav_name, 'default'+end, isRef)
+
+
 			outfile.Close()
-			continue
-		cnt = Analysis.CalibrationDataHistogramContainer(sample_name+'_Eff')
-		cnt.setResult(h)
-		cnt.setComment('efficiencies from sample '+sample_name)
-		cnt.restrictToRange(True)
-		cnt.setInterpolated(True)
-		cnt.setHadronisation(sample_name)
-
-		isRef = False
-		print jetcol, flav, wp, tagger
-		Analysis.addContainer(cnt, outfile, tagger, jetcol, wp, flav_name, sample_name+'_Eff', isRef)
-
-		#if this is the default sample, create another copy of the eff map named default_Eff
-		if defaultSample:
-			cnt.setComment('default efficiencies from sample '+sample_name)
-			Analysis.addContainer(cnt, outfile, tagger, jetcol, wp, flav_name, 'default_Eff', isRef)
-
-
-		outfile.Close()

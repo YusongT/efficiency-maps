@@ -5,12 +5,12 @@ from calibration_bins import CalibrationBinning
 from continuous_bins import continuous_bins
 import json
 import sys
-import labels
+from labels import *
 
 wr=0
-noweight = False
+noweight = True
 
-jetCols, taggers, workingPoints, flavours, sample_names = labels()
+jetCols, taggers, workingPoints, flavours, sample_names, twbins = labels()
 # sample_names = ['PhPy8EG','PowhegHerwig7','aMcAtNloPy8EvtGen','aMcAtNloHerwig7']
 # hadronisations = ['Pythia8EventGen','Herwig7','Py8_aMCNLO','Herwig7_aMCNLO']
 
@@ -20,27 +20,14 @@ if len(sys.argv[1])>0:
     configfilename = sys.argv[1]
 else:
     mapsversion = 'for_mc16_VR_combined_samples_v2'
-    noweight = False
+    # noweight = False
 
     if noweight:
       configfilename = 'maps_config_ATofficial_no_event_weight_'+mapsversion+'.json'
     else:
       configfilename = 'maps_config_ATofficial_'+mapsversion+'.json'
 
-# jetCols = ['AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903']
-# flavours = ['B','C','L','T']
-# taggers = ['DL1','DL1rmu','DL1r']
-# workingPoints = ['FixedCutBEff_60','FixedCutBEff_70','FixedCutBEff_77','FixedCutBEff_85','Continuous']#,'Continuous']
-
-datasets = {
-'PhPy8EG':'PhPy8EG/PhPy8EG.output.root',
-'Sherpa221':'Sherpa221/Sherpa221.output.root',
-'PowhegHerwig7':'PowhegHerwig7/PowhegHerwig7.output.root',
-'PowhegHerwig713':'PowhegHerwig713/PowhegHerwig713.output.root',
-'aMcAtNloPy8EvtGen':'aMcAtNloPy8EvtGen/aMcAtNloPy8EvtGen.output.root',
-'AtNloHerwig7':'AtNloHerwig7/AtNloHerwig7.output.root',
-'Sh_N30NNLO':'Sh_N30NNLO/Sh_N30NNLO.output.root'
-}
+datasets = data_extract()
 
 map_configs = {}
 
@@ -52,7 +39,7 @@ for jetcol,tagger,wp,flav in product(jetCols,taggers,workingPoints,flavours):
 
   map_name = jetcol+'_'+tagger+'_'+wp+'_'+flav
   sample_names = list(datasets.keys())
-  hadronisations = sample_names
+  hadronisations = [item[1] for item in list(sample_ids.values())]
 
   map_config={}
   map_config['flav'] = flav
@@ -60,8 +47,8 @@ for jetcol,tagger,wp,flav in product(jetCols,taggers,workingPoints,flavours):
   map_config['tagger'] = tagger
   map_config['wp'] = wp
   map_config['sample_names'] = sample_names
-  map_config['sample_dsid'] = ''
-  map_config['sample_hadronisations'] = hadronisations
+  map_config['sample_dsid'] = [item[0] for item in list(sample_ids.values())]
+  map_config['sample_hadronisations'] = [item[1] for item in list(sample_ids.values())]
 
   total_hists = {}
   passed_hists = {}
@@ -96,8 +83,8 @@ for jetcol,tagger,wp,flav in product(jetCols,taggers,workingPoints,flavours):
           total_hist = 'ftag/JetFtagEffPlots/'+flav+'_total_'+jetcol
           pass_hist = 'ftag/JetFtagEffPlots/'+tagger+'_'+wp+'_'+jetcol+'_'+flav+'_pass'
 
-          total_hists[sample_name][0].append([infile,total_hist])
-          passed_hists[sample_name][0].append([infile,pass_hist])
+      total_hists[sample_name][0].append([infile,total_hist])
+      passed_hists[sample_name][0].append([infile,pass_hist])
 
       map_config['sample_ids'] = '410470'
       map_config['total_hists'] = total_hists

@@ -40,8 +40,8 @@ def main():
     ROOT.gROOT.SetBatch(1) #Run in batch mode
     ROOT.gErrorIgnoreLevel = ROOT.kWarning #Don't output unnecessary error notifications
     #Create dictionaries for eta and pt containing all the histograms
-    heta = readdir(maps,feta,k,rent)
-    hpt = readdir(maps,fpt,k,rent)
+    heta,names_eta = readdir(maps,feta,k,rent)
+    hpt,names_pt = readdir(maps,fpt,k,rent)
     #Print out total amount of histograms
     print len(heta)+len(hpt)
     print '-----------------------------'
