@@ -142,10 +142,8 @@ for map_i in range(firstindex,lastindex):
 			eff_cont.GetYaxis().SetTitle('abseta')
 			eff_cont.GetZaxis().SetTitle('tagweight')
 			eff_cont.SetStats(0)
-			write_outfile(outputfilenamec,
+			write_outfile(outputfilename,
 				eff_cont,'hist_'+str(Title)+'_Eff',bins,tagger,jetcol,wp,flav,sample_name) #Write out rootfile of 3D efficiency maps
-			# write_outputfile_reg(outputfilenamec,
-			# 	eff_cont,tagger,jetcol,wp,flav,sample_name,'hist_'+str(Title)+'_Eff') #Write out rootfile of 3D efficiency maps
 			for bin_i in range(len(h_p)):
 				tb = '['+str(tagweight_bins[bin_i])+'-'+str(tagweight_bins[bin_i+1])+']' #name the tagweight bin range
 				efft = eff_cont.Clone('efft')
@@ -155,7 +153,7 @@ for map_i in range(firstindex,lastindex):
 				efft2d.SetTitle(Titlet)
 				efft2d.GetXaxis().SetTitle('pt')
 				efft2d.GetYaxis().SetTitle('abseta')
-				write_outfile(outputfilename,
+				write_outfile(outputfilenamec,
 					efft2d,'hist_'+str(Title)+'_Eff',bins,tagger,jetcol,wp,flav,tb,sample_name)
 				del efft
 				del efft2d
@@ -171,8 +169,6 @@ for map_i in range(firstindex,lastindex):
 					feffx.SetStats(0)
 					write_outfile(outputfilenamex,
 						feffx,'hist_'+str(sample_name)+'_Eff',bins,tagger,jetcol,wp,flav,binx,tb,sample_name) #Write out 2D efficiency map
-					# write_outputfile_tag(outputfilenamex,
-					# 	feffx,tagger,jetcol,wp,flav,binx,tb,sample_name,'hist_'+str(sample_name)+'_Eff') #Write out 2D efficiency map
 					del feffx
 				for j in range(l_pt-1):
 					feffy = eff_cont.ProjectionY('py',j+1,j+1,bin_i+1,bin_i+1) #Choose 2D efficiency maps of eta range for specific pt bins
@@ -186,8 +182,6 @@ for map_i in range(firstindex,lastindex):
 					feffy.SetStats(0)
 					write_outfile(outputfilenamey,
 						feffy,'hist_'+str(sample_name)+'_Eff',bins,tagger,jetcol,wp,flav,biny,tb,sample_name) #Write out 2D efficiency map
-					# write_outputfile_tag(outputfilenamey,
-					# 	feffy,tagger,jetcol,wp,flav,biny,tb,sample_name,'hist_'+str(sample_name)+'_Eff') #Write out 2D efficiency map
 					del feffy
 			eff_t = eff_cont.Project3D('xz') #Choose tagweight and pt axis
 			for j in range(l_pt-1):
@@ -202,8 +196,6 @@ for map_i in range(firstindex,lastindex):
 				feffx.SetStats(0)
 				write_outfile(outputfilenamet,
 					feffx,'hist_cont'+str(sample_name)+'_Eff',bins,tagger,jetcol,wp,flav,binx,sample_name) #Write out 1D efficiency map
-				# write_outputfile(outputfilenamet,
-				# 	feffx,tagger,jetcol,wp,flav,binx,sample_name,'hist_cont'+str(sample_name)+'_Eff') #Write out 1D efficiency map
 				del feffx
 			for h in effs:
 				del h
@@ -221,8 +213,6 @@ for map_i in range(firstindex,lastindex):
 			ht_clone = h_total.Clone('ht_clone')
 			Title0 = 'VR Total_'+tagger+'_'+wp+'_'+flav+'_'+sample_name
 			# ht_clone.SetTitle(Title0)
-			# write_outfile(directory+'/total_hist.root',
-			# 	ht_clone,'hist_'+str(Title0)+'_Eff',bins,tagger,jetcol,wp,flav,sample_name)
 			bin0 = ht_clone.ProjectionX('px',0,-1)
 			entries = bin0.GetEntries()
 			print '%s entries: %s'%(sample_name,str(entries))
@@ -232,13 +222,8 @@ for map_i in range(firstindex,lastindex):
 			# bin0.GetXaxis().SetTitle('pt')
 			# bin0.GetYaxis().SetTitle('Total')
 			#Validate
-			# validation(bin0,Title0)
-			# write_outputfile(outputfilename_total,
-			# 	bin0,tagger,jetcol,wp,flav,'pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}',sample_name,'hist_'+str(sample_name)+'_total')
 			write_outfile(outputfilename_total,
 				bin0,'hist_'+str(Title0)+'_Eff',bins,tagger,jetcol,wp,flav,sample_name)
-			# write_outputfile_reg(outputfilename_total,
-			# 	bin0,tagger,jetcol,wp,flav,sample_name,'hist_'+str(Title0)+'_Eff')
 			hp_clone = h_pass.Clone('hp_clone')
 			bin1 = hp_clone.ProjectionX('px',0,-1)
 			Title1 = 'VR Passed_'+tagger+'_'+wp+'_'+flav+'_'+sample_name
@@ -247,12 +232,8 @@ for map_i in range(firstindex,lastindex):
 			# bin1.GetXaxis().SetTitle('pt')
 			# bin1.GetYaxis().SetTitle('Passed')
 			# validation(bin1,Title1)
-			# write_outputfile(outputfilename_pass,
-			# 	bin1,tagger,jetcol,wp,flav,'pt={'+str(ptbinning[0])+'-'+str(ptbinning[1])+'}',sample_name,'hist_'+str(sample_name)+'_pass')
 			write_outfile(outputfilename_pass,
 				bin1,'hist_'+str(Title1)+'_Eff',bins,tagger,jetcol,wp,flav,sample_name)
-			# write_outputfile_reg(outputfilename_pass,
-			# 	bin1,tagger,jetcol,wp,flav,sample_name,'hist_'+str(Title1)+'_Eff')
 			del bin0
 			del bin1
 			# print 'Made it here ' + str(map_i)

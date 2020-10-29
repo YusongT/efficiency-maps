@@ -55,14 +55,9 @@ for map_i in range(len(listofmaps)):
 			hadron = str(sample_ids[sample_name][1])
 
 			#Extract histogram from file and process into a CDI
-			if "Con" in wp:
-				inputfile_cont = ROOT.TFile('/afs/cern.ch/work/d/dstarko/efficiency_maps/'+link+'/vr_mc16_no_weight_eta_vs_pt_cont.root','read')
-				hname = ('hist_%s_%s_%s_%s_%s_Eff')%(tagger,wp,flav,sample_name,binning)
-				h = inputfile_cont.Get(binning+'/'+tagger+'/'+jetcol+'/'+wp+'/'+flav+'/'+sample_name+'/'+hname)
-			else:
-				hname = ('hist_%s_%s_%s_%s_%s_Eff')%(tagger,wp,flav,sample_name,binning)
-				print hname
-				h = inputfile.Get(binning+'/'+tagger+'/'+jetcol+'/'+wp+'/'+flav+'/'+sample_name+'/'+hname)
+			hname = ('hist_%s_%s_%s_%s_%s_Eff')%(tagger,wp,flav,sample_name,binning)
+			print hname
+			h = inputfile.Get(binning+'/'+tagger+'/'+jetcol+'/'+wp+'/'+flav+'/'+sample_name+'/'+hname)
 			if not h:
 				outfile.Close()
 				continue
