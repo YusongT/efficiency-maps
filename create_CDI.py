@@ -49,7 +49,11 @@ for map_i in range(len(listofmaps)):
 			print '%s_%s_%s_%s_%s'%(tagger,wp,flav,sample_name,binning)
 			outfile = ROOT.TFile(outputfile_name,'update')
 
-			defaultSample = sample_i==0
+			if sample_name == 'PhPy8EG':
+				defaultSample = True
+				print 'Here'
+			else:
+				defaultSample = False
 
 			sample_id = str(sample_ids[sample_name][0])
 			hadron = str(sample_ids[sample_name][1])
@@ -61,7 +65,6 @@ for map_i in range(len(listofmaps)):
 			if not h:
 				outfile.Close()
 				continue
-			print type(h)
 			if 'Con' in wp:
 				h.GetXaxis().SetName("pt")
 				h.GetYaxis().SetName("abseta")
@@ -72,7 +75,6 @@ for map_i in range(len(listofmaps)):
 			cnt.restrictToRange(True)
 	 		if "Con" in wp: cnt.setInterpolated(False)
 	 		else: cnt.setInterpolated(True)
-			print hadron
 			cnt.setHadronisation(hadron)
 
 			print jetcol, flav, wp, tagger

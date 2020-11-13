@@ -8,19 +8,18 @@ import sys
 from labels import *
 
 wr=0
-noweight = True
+noweight = False
 
 jetCols, taggers, workingPoints, flavours, sample_names, twbins = labels()
 # sample_names = ['PhPy8EG','PowhegHerwig7','aMcAtNloPy8EvtGen','aMcAtNloHerwig7']
 # hadronisations = ['Pythia8EventGen','Herwig7','Py8_aMCNLO','Herwig7_aMCNLO']
 
-histogram_dir = '/afs/cern.ch/work/d/dstarko/DarijTutorial/data/mc16_vr/'
+histogram_dir = '/eos/home-d/dstarko/mc16_vr/'
 
 if len(sys.argv[1])>0:
     configfilename = sys.argv[1]
 else:
     mapsversion = 'for_mc16_VR_combined_samples_v2'
-    # noweight = False
 
     if noweight:
       configfilename = 'maps_config_ATofficial_no_event_weight_'+mapsversion+'.json'

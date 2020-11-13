@@ -85,16 +85,16 @@ def main():
             if wp=='Continuous':
                 twbins = twbin_list[tagger] #Choose tag weight bins corresponding to taggers
                 for twbin in twbins:
-                    info = [tagger,jetcol,wp,flav,binx,twbin] #Information for maps
-                    pathname = '/'.join([tagger,jetcol,wp,flav,binx,twbin]) #Dictionary key name
+                    info = [bin_type,tagger,jetcol,wp,flav,binx,twbin] #Information for maps
+                    pathname = '/'.join([bin_type,tagger,jetcol,wp,flav,binx,twbin]) #Dictionary key name
                     create_map(hpt,pathname,colours,sample_names,title1,info,pt_local) #Create Efficiency Map
                     create_ratio(hpt,pathname,colours,sample_names,title1,info,ratio_pt) #Create Efficiency Ratio
                     b=b+1
                     if b % 50 == 0:
                         print b
             else:
-                info = [tagger,jetcol,wp,flav,binx] #Information for maps
-                pathname = '/'.join([tagger,jetcol,wp,flav,binx]) #Dictionary key name
+                info = [bin_type,tagger,jetcol,wp,flav,binx] #Information for maps
+                pathname = '/'.join([bin_type,tagger,jetcol,wp,flav,binx]) #Dictionary key name
                 create_map(hpt,pathname,colours,sample_names,title1,info,pt_local) #Create Efficiency Map
                 create_ratio(hpt,pathname,colours,sample_names,title1,info,ratio_pt) #Create Efficiency Ratio
 
@@ -107,16 +107,16 @@ def main():
             biny='pt={'+str(ptbinning[j])+'-'+str(ptbinning[j+1])+'}'
             if wp=='Continuous':
                 for twbin in twbins:
-                    info = [tagger,jetcol,wp,flav,binx,twbin] #Information for maps
-                    pathname = '/'.join([tagger,jetcol,wp,flav,biny,twbin]) #Dictionary key name
+                    info = [bin_type,tagger,jetcol,wp,flav,binx,twbin] #Information for maps
+                    pathname = '/'.join([bin_type,tagger,jetcol,wp,flav,biny,twbin]) #Dictionary key name
                     create_map(heta,pathname,colours,sample_names,title2,info,eta_local) #Create Efficiency Map
                     create_ratio(heta,pathname,colours,sample_names,title2,info,ratio_eta) #Create Efficiency Ratio
                     b=b+1
                     if b % 50 == 0:
                         print b
             else:
-                info = [tagger,jetcol,wp,flav,biny] #Information for maps
-                pathname = '/'.join([tagger,jetcol,wp,flav,biny]) #Dictionary key name
+                info = [bin_type,tagger,jetcol,wp,flav,biny] #Information for maps
+                pathname = '/'.join([bin_type,tagger,jetcol,wp,flav,biny]) #Dictionary key name
                 create_map(heta,pathname,colours,sample_names,title2,info,eta_local) #Create Efficiency Map
                 create_ratio(heta,pathname,colours,sample_names,title2,info,ratio_eta) #Create Efficiency Ratio
 

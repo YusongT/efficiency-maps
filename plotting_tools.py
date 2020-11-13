@@ -89,13 +89,14 @@ def readdir(MyArr,dir,lvl = 0, parents = None, name_list = []):
         return MyArr, name_list
 
 def create_map(h,path_name,colours,sample_list,title,info,type):
-    tagger = info[0]
-    jetcol = info[1]
-    wp = info[2]
-    flav = info[3]
-    bin = info[4]
+    bin_type = info[0]
+    tagger = info[1]
+    jetcol = info[2]
+    wp = info[3]
+    flav = info[4]
+    bin = info[5]
     if wp=='Continuous':
-        twbin = info[5]
+        twbin = info[6]
     c = ROOT.TCanvas('c','c',1000,750)
     c.SetGrid()
     if wp=='Continuous':
@@ -164,13 +165,14 @@ def create_map(h,path_name,colours,sample_list,title,info,type):
     del min
 
 def create_ratio(h,path_name,colours,sample_list,title,info,type):
-    tagger = info[0]
-    jetcol = info[1]
-    wp = info[2]
-    flav = info[3]
-    bin = info[4]
+    bin_type = info[0]
+    tagger = info[1]
+    jetcol = info[2]
+    wp = info[3]
+    flav = info[4]
+    bin = info[5]
     if wp=='Continuous':
-        twbin = info[5]
+        twbin = info[6]
     r = ROOT.TCanvas('r','r',1000,750)
     r.SetGrid()
     if wp=='Continuous':
