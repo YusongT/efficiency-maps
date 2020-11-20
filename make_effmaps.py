@@ -15,8 +15,7 @@ from continuous_bins import continuous_bins
 
 mapsversion = sys.argv[1] #Name of config file
 outputfile_prefix = sys.argv[2] #Prefix of efficiency maps
-index = sys.argv[3] #Write -1 for over float index
-bin_type = sys.argv[4] #Choose either 'f' or 'c' for finely_binned or calibration_binned
+bin_type = sys.argv[3] #Choose either 'f' or 'c' for finely_binned or calibration_binned
 #Create full config file name
 configfilename = 'maps_config_ATofficial_'+mapsversion+'.json'
 
@@ -36,7 +35,7 @@ print '    Create histogram root files   '
 print '-------------------------'
 print ''
 #Create root files containing the histograms for efficiency maps
-os.system('python create_eff.py '+configfilename+' '+outputfile_prefix+' '+index+' '+bin_type)
+os.system('python create_eff.py '+configfilename+' '+outputfile_prefix+bin_type)
 
 print ''
 print '-------------------------'
