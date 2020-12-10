@@ -93,15 +93,25 @@ python validation.py <root file path>
 
 
 ```
-
 ##Create CDI
-Use the script create_CDI.py to build a CDI.
+Use the script create_CDI.py to build a CDI. If the calibration and finely binned files are not merged, the script will merge them with hadd. This merger can be done independently.
 
 To run this script type in your terminal:
 
 ```
 
 python create_CDI.py <input root file> <config file> <output file name>
+
+
+```
+## CDI Validation script
+Use the validation_script.py to validate the smoothed CDI.
+
+To run the script, include on line 52 the smooth CDI file path of the script. Then type in your terminal:
+
+```
+
+python validation_script.py
 
 
 ```
