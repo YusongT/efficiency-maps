@@ -1,3 +1,29 @@
+# Grid Config scripts
+The following scripts produce the derivation histogram files and contain the config scripts necessary for VR trackjets. These are located in the directory 'grid_scripts'.
+
+Sample_list_* contain the MC files that are of interest.
+
+Config_* are the config files corresponding to VR trackjets.
+
+In submit.py the following lines ought to be modified for submission:
+- line 5 should be changed to include your username for submission to the Grid.
+- line 7 select the appropriate CDIfile
+- line 8 includes the Pile Up Reweighting root files if one is interested in including them. They are not included by default.
+- line 9 should be changed for every submission as that indicates the version number
+- line 45 can be uncommented to indicate the number of files that are to be run over.
+
+To send the job to the grid, simple do the following:
+
+```
+
+cd grid_scripts/
+source setup.sh
+
+```
+
+The jobs should be sent to the Grid for processing.
+
+
 # Description of Efficiency Map Production Script
 The following script produces root files containing histograms based of binning type (finely or calibrated binning), by dimension in terms of efficiency, eta and pt.
 
