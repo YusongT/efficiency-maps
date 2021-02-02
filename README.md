@@ -12,10 +12,9 @@ In submit.py the following lines ought to be modified for submission:
 - line 9 should be changed for every submission as that indicates the version number
 - line 45 can be uncommented to indicate the number of files that are to be run over.
 
-To send the job to the grid, simple do the following:
+To send the job to the grid, simply do the following:
 
 ```
-
 cd grid_scripts/
 source setup.sh
 
