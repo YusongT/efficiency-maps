@@ -9,7 +9,7 @@ def labels():
     taggers = ['DL1','DL1r','DL1rmu']
     workingPoints = ['FixedCutBEff_'+x for x in ['60','70','77','85']]+['Continuous']
     flavours = ['B','C','L','T']
-    sample_names = ['PhPy8EG','Sherpa221','PowhegHerwig7','PowhegHerwig713','aMcAtNloPy8EvtGen','AtNloHerwig7','Sh_N30NNLO']
+    sample_names = ['Sherpa2210','PhPy8EG']
     twbins = {
     'DL1':['[-100-0.785000026226]','[0.785000026226-2.375]','[2.375-3.36500000954]','[3.36500000954-4.625]','[4.625-100]'],
     'DL1r':['[-100-1.08500003815]','[1.08500003815-2.58500003815]','[2.58500003815-3.5150001049]','[3.5150001049-4.80499982834]','[4.80499982834-100]'],
@@ -38,21 +38,11 @@ def binning(flav,bins = 'calibrated'):
 
 def data_extract():
     datasets = {
-    'PhPy8EG':'PhPy8EG/PhPy8EG.output.root',
-    'Sherpa221':'Sherpa221/Sherpa221.output.root',
-    'PowhegHerwig7':'PowhegHerwig7/PowhegHerwig7.output.root',
-    'PowhegHerwig713':'PowhegHerwig713/PowhegHerwig713.output.root',
-    'aMcAtNloPy8EvtGen':'aMcAtNloPy8EvtGen/aMcAtNloPy8EvtGen.output.root',
-    'AtNloHerwig7':'AtNloHerwig7/AtNloHerwig7.output.root',
-    'Sh_N30NNLO':'Sh_N30NNLO/Sh_N30NNLO.output.root'
+    'Sherpa2210':'/eos/user/t/tiany/public/Sherpa2210.output.root',
+    'PhPy8EG':'/eos/user/t/tiany/public/mc16_vr/PhPy8EG/PhPy8EG.output.root'
     }
     return datasets
 sample_ids = {
-'PhPy8EG':['410470','Pythia8EvtGen'],
-'Sherpa221':['410250','Sherpa'],
-'PowhegHerwig7':['410558','Herwig7'],
-'PowhegHerwig713':['411233','Herwig713'],
-'aMcAtNloPy8EvtGen':['410464','Py8_aMCNLO'],
-'AtNloHerwig7':['412116','AtNloHerwig7'],
-'Sh_N30NNLO':['421152','Sherpa228']
+'Sherpa2210':['700122','Sherpa'],
+'PhPy8EG':['410470','Pythia8EvtGen']
 }

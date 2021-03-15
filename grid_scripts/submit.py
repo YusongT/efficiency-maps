@@ -2,18 +2,21 @@ import os
 import sys
 
 
-username = 'dstarko'
+#username = 'dstarko'
+username = 'tiany'
 
-CDIfile = 'xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-03-11_v1.root'
+CDIfile = 'xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root'
 pufile_loc = '/afs/cern.ch/user/d/dstarko/public/efficiency_maps/' #pileup file location
-version = 'v18' #Version number
+version = 'v1' #Version number
 samples = []
 #Create list holding sample and config file names
 for period in ['a','d','e']:
     for config in ['config_mc16'+period+'_VR.txt']:
         samplelist = 'sample_list_mc16'+period+'.txt'
         if 'VR' in config: #Choose variable radius config files
-             suffix = '.VR.mc16'+period+'.'+version
+            suffix = '.VR.mc16'+period+'.'+version
+        elif 'PFlow' in config:
+            suffix = '.PFlow.mc16'+period+'.'+version
         pufile = pufile_loc+'All.NTUP_PILEUP.MC16'+period+'.root'
         samples.append([username,suffix,samplelist,config,pufile])
 
@@ -41,6 +44,7 @@ for sample in samples:
         com += "--writeInputToTxt=IN:in.txt "
 
         com += "--exec=\"top-xaod "+config+" in.txt\" "
+        print "com: ",com,"\n\n"
         com += "--extFile="+CDIfile+" "
         #com += "--nFiles=10 "
         oDS = "user."+username+"."+ds.replace("/","")+suffix
@@ -75,4 +79,4 @@ for sample in samples:
         print ds
         command=submitJob(ds.replace("\n",""),config)
         print command
-        os.system(command)
+        #os.system(command)
