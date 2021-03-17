@@ -14,7 +14,8 @@ jetCols, taggers, workingPoints, flavours, sample_names, twbins = labels()
 # sample_names = ['PhPy8EG','PowhegHerwig7','aMcAtNloPy8EvtGen','aMcAtNloHerwig7']
 # hadronisations = ['Pythia8EventGen','Herwig7','Py8_aMCNLO','Herwig7_aMCNLO']
 
-histogram_dir = '/eos/home-d/dstarko/mc16_vr/'
+#histogram_dir = '/eos/home-d/dstarko/mc16_vr/'
+histogram_dir = ''
 
 if len(sys.argv[1])>0:
     configfilename = sys.argv[1]

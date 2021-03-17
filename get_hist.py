@@ -63,6 +63,7 @@ def load_hist_list(outputfile, hist_list):
 def load_hist(outputfile,filename,histname,hist_index):
 	infile = ROOT.TFile(filename,'read')
 	outputfile.cd()
+	print "histname: ",histname
 	hist = infile.Get(str(histname)).Clone('h_'+str(hist_index))
 	# validation(hist,histname)
 	return hist

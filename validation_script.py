@@ -48,8 +48,10 @@ nominal_sample_id = sample_ids['PhPy8EG'][0]
 if __name__ == '__main__':
     sfs = {} #Initialize dictionary for SF
     mc_sf = {} #Initialize dictionary for MC/MC SF
-    configfilename = 'MC-MC_SF_TEST.json'
-    cdi = '/afs/cern.ch/work/f/fdibello/public/2020-21-13TeV-MC16-CDI_smooth.root' #Input smooth CDI file
+    #configfilename = 'MC-MC_SF_TEST.json'
+    #cdi = '/afs/cern.ch/work/f/fdibello/public/2020-21-13TeV-MC16-CDI_smooth.root' #Input smooth CDI file
+    configfilename = 'resultsPFlow/maps_config_ATofficial_mapPFlow.json'
+    cdi = 'resultsPFlow/CDIpflow.root' #Input smooth CDI file
 
     for tagger in taggers:
         sfs[tagger] = {} #Expand dictionary

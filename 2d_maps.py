@@ -31,8 +31,8 @@ rent = []
 
 ROOT.gROOT.SetBatch(1)
 #Open file location
-file = '/afs/cern.ch/work/d/dstarko/efficiency_maps/'+dir_type+'/'+name+'eta_vs_pt.root'
-filec = '/afs/cern.ch/work/d/dstarko/efficiency_maps/'+dir_type+'/'+name+'eta_vs_pt_cont.root'
+file = dir_type+'/'+name+'eta_vs_pt.root'
+filec = dir_type+'/'+name+'eta_vs_pt_cont.root'
 f = ROOT.TFile.Open(file)
 fc = ROOT.TFile.Open(filec)
 ROOT.gErrorIgnoreLevel = ROOT.kWarning

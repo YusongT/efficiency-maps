@@ -10,8 +10,10 @@ inputfilename = sys.argv[1]
 configfile = sys.argv[2]
 outputfile_name = sys.argv[3]
 
+print "os.path.exists(inputfilename)",os.path.exists(inputfilename)
 if not os.path.exists(inputfilename):
-	fin = 'hadd %s calibrated/%s finely/%s'%(inputfilename,inputfilename,inputfilename)
+	#fin = 'hadd %s calibrated/%s finely/%s'%(inputfilename,inputfilename,inputfilename)
+	fin = 'hadd %s calibration_binned/%s finely_binned/%s'%(inputfilename,inputfilename,inputfilename)
 	os.system(fin)
 inputfile = ROOT.TFile(inputfilename,'read')
 map_configs = json.load(open(configfile,'r'))
