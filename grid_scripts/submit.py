@@ -7,11 +7,11 @@ username = 'tiany'
 
 CDIfile = 'xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root'
 pufile_loc = '/afs/cern.ch/user/d/dstarko/public/efficiency_maps/' #pileup file location
-version = 'v1' #Version number
+version = 'v4' #Version number
 samples = []
 #Create list holding sample and config file names
 for period in ['a','d','e']:
-    for config in ['config_mc16'+period+'_VR.txt']:
+    for config in ['config_mc16'+period+'_PFlow.txt']:
         samplelist = 'sample_list_mc16'+period+'.txt'
         if 'VR' in config: #Choose variable radius config files
             suffix = '.VR.mc16'+period+'.'+version
@@ -79,4 +79,4 @@ for sample in samples:
         print ds
         command=submitJob(ds.replace("\n",""),config)
         print command
-        #os.system(command)
+        os.system(command)
