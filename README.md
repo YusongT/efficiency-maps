@@ -83,6 +83,8 @@ python create_eff.py <config_file> <prefix for output files> <bin_type= f or c>
 ```
 config_file is the config file that was generated in the previous script.
 
+When running this step, there would be a temp.root created. This will automatically disappear after this step is finished.
+
 ## Stacked Efficiency Maps for Generators
 The next script produces 1D efficiency maps stacked in terms of generators as pdfs.
 

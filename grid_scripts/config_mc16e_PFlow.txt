@@ -34,7 +34,7 @@ PRWLumiCalcFiles GoodRunsLists/data18_13TeV/20190318/ilumicalc_histograms_None_3
 
 BTagCDIPath xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root
 
-# showering algorithm
+# showering algorithm, uncomment to use default
 TDPPath XSection-MC16-13TeV.data
 
 ElectronCollectionName Electrons

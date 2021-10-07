@@ -165,6 +165,7 @@ def create_map(h,path_name,colours,sample_list,title,info,type):
     del min
 
 def create_ratio(h,path_name,colours,sample_list,title,info,type):
+    #print "sample_list: ",sample_list
     bin_type = info[0]
     tagger = info[1]
     jetcol = info[2]
@@ -180,6 +181,7 @@ def create_ratio(h,path_name,colours,sample_list,title,info,type):
     else:
         hname = tagger+'_'+wp+'_'+flav+'_'+bin #Set title name
     ratio_path = path_name+'/PhPy8EG' #Path for nominal generator
+    #ratio_path = path_name+'/'+sample_list[0] #Path for nominal generator
     #Initialize ratio plots and max and min values
     ratio = []
     #Find max and min of sample list
