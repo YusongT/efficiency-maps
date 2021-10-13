@@ -180,8 +180,8 @@ def create_ratio(h,path_name,colours,sample_list,title,info,type):
         hname = tagger+'_'+wp+'_'+flav+'_'+bin+'_'+twbin #Set title name
     else:
         hname = tagger+'_'+wp+'_'+flav+'_'+bin #Set title name
-    ratio_path = path_name+'/PhPy8EG' #Path for nominal generator
-    #ratio_path = path_name+'/'+sample_list[0] #Path for nominal generator
+    #ratio_path = path_name+'/PhPy8EG' #Path for nominal generator
+    ratio_path = path_name+'/'+sample_list[0] #Path for nominal generator
     #Initialize ratio plots and max and min values
     ratio = []
     #Find max and min of sample list

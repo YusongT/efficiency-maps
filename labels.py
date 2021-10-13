@@ -2,7 +2,7 @@ import itertools
 import os
 import sys
 
-#jetCols is defined here and all other functions use it (The name of the jet collection)
+#jetCols is the name of the jet collection, it is defined here and all other functions use it
 def defJetCols():
 	jetCols = ['AntiKt4EMPFlowJets_BTagging201903']
 	#jetCols = ['AntiKtVR30Rmax4Rmin02TrackJets_BTagging201903']
