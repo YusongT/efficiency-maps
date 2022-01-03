@@ -7,6 +7,7 @@ GRLDir  GoodRunsLists
 GRLFile data15_13TeV/20170619/physics_25ns_21.0.19.xml data16_13TeV/20180129/physics_25ns_21.0.19.xml data17_13TeV/20180619/physics_25ns_Triggerno17e33prim.xml
 
 ### Pile-up reweighting tool - Metadata determines which to use
+# If not included in the official files listed below, download and use corresponding NTUP_PILEUP file
 # MC16a configuration
 ### Use following lines (uncomment) for your config file
 #PRWConfigFiles_FS dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16a.FS.v2/prw.merged.root
@@ -34,8 +35,12 @@ PRWLumiCalcFiles GoodRunsLists/data18_13TeV/20190318/ilumicalc_histograms_None_3
 
 BTagCDIPath xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root
 
-# showering algorithm
-TDPPath XSection-MC16-13TeV.data
+# Showering algorithm
+# If showering algorithm can't be found in 
+# /cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data
+# add a dummy in this file in the following line and use this local file. Otherwise comment the next line out
+# Do the same to all config files
+#TDPPath XSection-MC16-13TeV.data
 
 ElectronCollectionName Electrons
 MuonCollectionName Muons
