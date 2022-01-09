@@ -1,2 +1,0 @@
-mc16_13TeV.410648.PowhegPythia8EvtGen_A14_Wt_DR_dilepton_top.deriv.DAOD_FTAG1.e6615_e5984_a875_r10201_r10210_p4870
-mc16_13TeV.410649.PowhegPythia8EvtGen_A14_Wt_DR_dilepton_antitop.deriv.DAOD_FTAG1.e6615_e5984_a875_r10201_r10210_p4870

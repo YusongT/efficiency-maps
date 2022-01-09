@@ -1,86 +1,130 @@
 import os
 import sys
+from sampleLists import *
+
+# helper function
+def splitPath(ds):
+	paths=ds.split("/")
+	for i in range(len(paths)-1,-1,-1):
+		if paths[i]=="" or (" " in paths[i]):
+			paths.remove(paths[i])
+	return paths
+
+# assembles output file name, makes sure it's not too long 
+# if running locally, maybe specified dataset name contains the path, then only leave the file name
+def assembleOutFileName(username,ds,runLocal):
+	if (runLocal):
+		paths=splitPath(ds)
+		if (len(paths)!=0):
+			ds=paths[-1]
+
+	oDS = "user."+username+"."+ds.replace("/","")+suffix
+	#print oDS+"  has length: "+str(len(oDS))
+	while len(oDS) > 115 :
+		#print len(oDS)," too long!!!"
+		splODS=oDS.split("_")
+		splODS.pop(2)
+		oDS="_".join(splODS)
+		oDS.replace(" ","")
+	#print "final: "+oDS+"  has length: "+str(len(oDS))
+	return oDS
 
 
-#username = 'dstarko'
-username = 'tiany'
+# returns the command for running locally or for grid submission
+def assembleCommand(username,ds,config,runLocal) :
+	if runLocal:
+		print "Running locally"
+		tempTxtFile= open("tempSampleRunLocal.txt","w")
+		tempTxtFile.write(ds)
+		tempTxtFile.close()	
+		com = "top-xaod "+config+" tempSampleRunLocal.txt"
+		oDS=assembleOutFileName(username,ds,runLocal)
+	else:
+		com = "prun --useAthenaPackages "
+		com += "--inDS " + ds + " "
+		com += "--outputs=output.root "
+		com += "--writeInputToTxt=IN:in.txt "
+		com += "--exec=\"top-xaod "+config+" in.txt\" "
 
-CDIfile = 'xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root'
-#pufile_loc = '/afs/cern.ch/user/d/dstarko/public/efficiency_maps/' #pileup file location
-pufile_loc = ""#'/eos/user/t/tiany/efficiency-maps/grid_scripts/' #pileup file location
-version = 'v1' #Version number
-samples = []
+		#com += "--extFile="+CDIfile+" "
+		#com += "--extFile="+pufile+" "#Uncomment this if downloaded NTUP_PILEUP file by yourself
+		#com += "--nFiles=10 "
+
+		oDS=assembleOutFileName(username,ds,runLocal)
+		com += "--outDS "+ oDS + " "
+		com += " --mergeOutput "
+
+	return com,oDS
+
+
+
+# main()
+
+# read sample names, jet collection, runLocal, etc. from .py
+parameterList=theParameters()
+[mc16a, mc16d, mc16e, jetCol, runLocal, username, version, CDIfile, pufiles]=parameterList
+# write sample names in .txt files
+allSamples=[[mc16a,"sample_list_mc16a.txt"], [mc16d, "sample_list_mc16d.txt"], [mc16e,"sample_list_mc16e.txt"]]
+for campaign in allSamples:
+	sampleTxtFile= open(campaign[1],"w")
+	for i in range(len(campaign[0])):
+		sampleTxtFile.write(campaign[0][i])
+		if i!=len(campaign[0])-1:
+			sampleTxtFile.write("\n")
+	sampleTxtFile.close()
+		
+
 #Create list holding sample and config file names
-for period in ['a','d','e']:
-    for config in ['config_mc16'+period+'_VR.txt']:
-        samplelist = 'sample_list_mc16'+period+'.txt'
-        if 'VR' in config: #Choose variable radius config files
-            suffix = '.VR.mc16'+period+'.'+version
-        elif 'PFlow' in config:
-            suffix = '.PFlow.mc16'+period+'.'+version
-        #pufile = pufile_loc+'All.NTUP_PILEUP.MC16'+period+'.root'
-        pufile = "mc16_valid.950208.PhPy8EG_A14_ttbar_nonallhad_valid.merge.NTUP_PILEUP.e8324_e7400_a875_r9364_r9315_p4108_p4109/NTUP_PILEUP.25881606._000001.pool.root.1"
-        samples.append([username,suffix,samplelist,config,pufile])
+samples = []
+for period in ["a","d","e"]:
+	if "PFlow" in jetCol:
+		config="config_mc16"+period+"_PFlow.txt"
+		suffix = ".PFlow.mc16"+period+"."+version
+	elif "VR" in jetCol:
+		config="config_mc16"+period+"_VR.txt"
+		suffix = ".VR.mc16"+period+"."+version
+	# If there are multiple pile-up files, modify the next line into the loop
+	pufile=pufiles[0]
+	samplelist = "sample_list_mc16"+period+".txt"
+	samples.append([username,suffix,samplelist,config,pufile])
+#print "samples:",samples
 
 
+outFiles= open("outputFileNames.txt","w")
 for sample in samples:
-    ##########################################################################################################################
-    suffix    = sample[1] #".pflow.v0"
-    username  = sample[0] #os.getenv("USER")
-    inputlist = sample[2] #"sample_list_beam_spot.txt"
-    config    = sample[3] #'config_mc16e_Pflow.txt'
-    #pufile = sample[4]
-    ##########################################################################################################################
-    ###########################################################################################################################
-    dsList=open(inputlist,'r')
-    lines=dsList.readlines()
-    # Grid submission script
-    def submitJob(ds,config) :
+	suffix    = sample[1] #".pflow.v0"
+	username  = sample[0] #os.getenv("USER")
+	inputlist = sample[2] #"sample_list_beam_spot.txt"
+	config    = sample[3] #"config_mc16e_Pflow.txt"
+	pufile = sample[4]
+	#print "inputlist:",inputlist
 
-        com = "prun --useAthenaPackages "
+	dsList=open(inputlist,"r")
+	lines=dsList.readlines()
+	#print "len(lines):",len(lines)
 
-        com += "--inDS " + ds + " "
+	#Identify the mc files in the sample lists
+	for ds in lines:
+		if "#" in ds :
+			continue
+		if "mc" not in ds and "valid" not in ds and "group" not in ds and "data" not in ds:
+			continue
 
-        com += "--outputs=output.root "
+		print "Dataset:", ds
+		command,oDS=assembleCommand(username,ds.replace("\n",""),config,runLocal)
+		print "Command:", command
 
-        com += "--writeInputToTxt=IN:in.txt "
+		# ------ ------ ------ ------
+		os.system(command)# runs the command
 
-        com += "--exec=\"top-xaod "+config+" in.txt\" "
-        #print "com: ",com,"\n"#Shows the command to use for trying locally
-        #com += "--extFile="+CDIfile+" "
-        #com += "--extFile="+pufile+" "#Uncomment this if downloaded NTUP_PILEUP file by yourself
-        #com += "--nFiles=10 "
-        oDS = "user."+username+"."+ds.replace("/","")+suffix
-
-        #print oDS+"  has length: "+str(len(oDS))
-        while len(oDS) > 115 :
-            #print len(oDS)," too long!!!"
-            splODS=oDS.split("_")
-            splODS.pop(2)
-            oDS="_".join(splODS)
-            oDS.replace(' ','')
-
-        #print "final: "+oDS+"  has length: "+str(len(oDS))
-
-        com += "--outDS "+ oDS + " "
-
-        com += " --mergeOutput "
-
-        #com = oDS
-        return com
-
-
-    ############################################################################################################################################
-    ############################################################################################################################################
-    #Identify the mc files in the sample lists
-    for ds in lines :
-        if "#" in ds :
-            continue
-        if "mc" not in ds and "valid" not in ds and "group" not in ds and "data" not in ds:
-            continue
-        #print "///////////////////////////////////////////////////////////////////////////////////////"
-        print ds
-        command=submitJob(ds.replace("\n",""),config)
-        print command
-        #os.system(command)
-        print "\n\n"
+		if runLocal and os.path.isfile("output.root"):
+			os.rename("output.root",oDS+".root")
+			print "Output:",oDS+".root"
+		elif runLocal:
+			print "Somehow running locally but no output.root file"
+		outFiles.write(oDS)
+		outFiles.write("\n")
+		print "\n\n"
+outFiles.close()	
+if runLocal:
+	os.remove("tempSampleRunLocal.txt")

@@ -1,15 +1,19 @@
 # Grid Config scripts
 The following scripts produce the derivation histogram files and contain the config scripts necessary for VR trackjets. These are located in the directory 'grid_scripts'.
 
-Sample_list_* contain the MC files that are of interest.
+`config_*` are the config files.
 
-Config_* are the config files corresponding to VR trackjets.
+`sample_list_*` contain the MC files that are of interest.
+Specify the samples in `sampleLists.py` as lists, the `sample_list_*` will be automatically generated.
 
-In submit.py the following lines ought to be modified for submission:
-- line 5 should be changed to include your username for submission to the Grid.
-- line 7 select the appropriate CDIfile
+In `sampleLists.py` specify these:
+- Samples, separated by campaigns.
+- `jetCol` can be "PFlow" or "VR".
+- Set `runLocal` to be True if want to run locally, False if want to submit to the grid.
+- `userName` should be your username for submission to the Grid.
+- `version` should be changed for every submission as that indicates the version number
+- If specified a specific CDI file, select the appropriate CDIfile
 - line 8 includes the Pile Up Reweighting root files if one is interested in including them. They are not included by default.
-- line 9 should be changed for every submission as that indicates the version number
 - line 45 can be uncommented to indicate the number of files that are to be run over.
 
 To send the job to the grid, simply do the following:
@@ -21,6 +25,15 @@ source setup.sh
 ```
 
 The jobs should be sent to the Grid for processing.
+## Troubleshooting
+### `ERROR:TopDataPreparation: The DSID 950208 does not have a showering algorithm defined!!! This is needed for MC/MC SF!!! ---> EXIT.`
+(950208 is an example DSID)
+Then the DSID is probably not included in this file: `/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data`
+
+Download the file and add a dummy line to get around this error. This should not change the result.
+
+### Error `CP::TPileupReweighting... ERROR   Unrecognised channelNumber 950208 for periodNumber 284500`
+Then download the NTUP_PILEUP file correspond to your sample from the grid, then specify it in your config file (`PRWConfigFiles_FS` and `PRWConfigFiles_AF`). When you submit to the grid, you need to upload it to the grid, so specify the NTUP_PILEUP file (including the path) in your `sampleLists.py` (variable `pufile`).
 
 
 # Description of Efficiency Map Production Script

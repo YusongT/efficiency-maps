@@ -1,2 +1,1 @@
-mc16_13TeV.410648.PowhegPythia8EvtGen_A14_Wt_DR_dilepton_top.deriv.DAOD_FTAG1.e6615_e5984_a875_r9364_r9315_p4870
-mc16_13TeV.410649.PowhegPythia8EvtGen_A14_Wt_DR_dilepton_antitop.deriv.DAOD_FTAG1.e6615_e5984_a875_r9364_r9315_p4870
+/eos/user/t/tiany/public/effMapDerivations/mc16_valid.950208.PhPy8EG_A14_ttbar_nonallhad_valid.deriv.DAOD_FTAG1.e8324_e7400_a875_r9364_r9315_p4696/DAOD_FTAG1.26571991._000003.pool.root.1
