@@ -35,7 +35,7 @@ print '    Create histogram root files   '
 print '-------------------------'
 print ''
 #Create root files containing the histograms for efficiency maps
-os.system('python create_eff.py '+configfilename+' '+outputfile_prefix+bin_type)
+os.system('python create_eff.py '+configfilename+' '+outputfile_prefix+' '+bin_type)
 
 print ''
 print '-------------------------'
