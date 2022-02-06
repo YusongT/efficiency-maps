@@ -1,4 +1,7 @@
 # Grid Config scripts
+
+## Submit to the grid
+
 The following scripts produce the derivation histogram files and contain the config scripts necessary for VR trackjets. These are located in the directory 'grid_scripts'.
 
 `config_*` are the config files.
@@ -12,7 +15,7 @@ In `sampleLists.py` specify these:
 - Set `runLocal` to be True if want to run locally, False if want to submit to the grid.
 - `userName` should be your username for submission to the Grid.
 - `version` should be changed for every submission as that indicates the version number
-- If specified a specific CDI file, select the appropriate CDIfile
+- If specified a specific CDI file, select the appropriate CDIfile. This functionality is not yet fully automated, needs more modification.
 - line 8 includes the Pile Up Reweighting root files if one is interested in including them. They are not included by default.
 - line 45 can be uncommented to indicate the number of files that are to be run over.
 
@@ -25,18 +28,25 @@ source setup.sh
 ```
 
 The jobs should be sent to the Grid for processing.
-## Troubleshooting
-### `ERROR:TopDataPreparation: The DSID 950208 does not have a showering algorithm defined!!! This is needed for MC/MC SF!!! ---> EXIT.`
+
+### Troubleshooting
+1. `ERROR:TopDataPreparation: The DSID 950208 does not have a showering algorithm defined!!! This is needed for MC/MC SF!!! ---> EXIT.`
 (950208 is an example DSID)
 Then the DSID is probably not included in this file: `/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data`
 
 Download the file and add a dummy line to get around this error. This should not change the result.
 
-### Error `CP::TPileupReweighting... ERROR   Unrecognised channelNumber 950208 for periodNumber 284500`
+2. `CP::TPileupReweighting... ERROR   Unrecognised channelNumber 950208 for periodNumber 284500`
 Then download the NTUP_PILEUP file correspond to your sample from the grid, then specify it in your config file (`PRWConfigFiles_FS` and `PRWConfigFiles_AF`). When you submit to the grid, you need to upload it to the grid, so specify the NTUP_PILEUP file (including the path) in your `sampleLists.py` (variable `pufile`).
 
+## Download and merge the outputs from the grid
+
+In `create_inputs_AT.py`, specify the .txt files that contains the name of the output files, whether you want to download them and merge them, the path that you would like to download the files to, the name for the merged file
+
+Run the .py
 
 # Description of Efficiency Map Production Script
+
 The following script produces root files containing histograms based of binning type (finely or calibrated binning), by dimension in terms of efficiency, eta and pt.
 
 The script make_effmaps.py is an automatized script that will create a config file from derivations provided, extract information to produce histograms and store them in root files, as well as pdfs of efficiency maps stacked in terms of generators.
@@ -45,7 +55,7 @@ Each component of the efficiency map process can also be individually executed.
 
 All explicit terms in terms of binning, flavours, taggers, jet collections are listed and can be changed in the labels.py.
 
-## Fully Automatized Script
+## 0. Fully Automatized Script
 
 ```
 source runFullyAutomated.sh
@@ -74,11 +84,11 @@ To run this script type in your terminal:
 
 ```
 
-python create_inputs_AT.py <map_name>
+python create_inputs_AT.py <map_version>
 
 
 ```
-the map_name is optional, as it will have a default name in case you don’t want to use your own.
+the map_version is optional. There is a default in case you don’t want to use your own.
 
 ## Efficiency Map Root Files
 Second file that is executed is create_eff.py, this will produce the root files that the next two scripts will run over. The outputted root files are:
