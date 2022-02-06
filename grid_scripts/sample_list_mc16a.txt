@@ -1,1 +1,1 @@
-/eos/user/t/tiany/public/effMapDerivations/mc16_valid.950208.PhPy8EG_A14_ttbar_nonallhad_valid.deriv.DAOD_FTAG1.e8324_e7400_a875_r9364_r9315_p4696/DAOD_FTAG1.26571991._000003.pool.root.1
+mc16_13TeV.410472.PhPy8EG_A14_ttbar_hdamp258p75_dil.deriv.DAOD_TOPQ1.e6348_a875_r9364_p4514

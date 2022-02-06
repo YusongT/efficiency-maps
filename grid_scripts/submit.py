@@ -1,6 +1,6 @@
 import os
 import sys
-from sampleLists import *
+from sampleLists import theParameters
 
 # helper function
 def splitPath(ds):
@@ -19,14 +19,13 @@ def assembleOutFileName(username,ds,runLocal):
 			ds=paths[-1]
 
 	oDS = "user."+username+"."+ds.replace("/","")+suffix
-	#print oDS+"  has length: "+str(len(oDS))
+	#print oDS+"  has length: "+str(len(oDS))+" too long if >115"
 	while len(oDS) > 115 :
-		#print len(oDS)," too long!!!"
 		splODS=oDS.split("_")
 		splODS.pop(2)
 		oDS="_".join(splODS)
 		oDS.replace(" ","")
-	#print "final: "+oDS+"  has length: "+str(len(oDS))
+		#print "final: "+oDS+"  has length: "+str(len(oDS))
 	return oDS
 
 
@@ -62,7 +61,7 @@ def assembleCommand(username,ds,config,runLocal) :
 
 # read sample names, jet collection, runLocal, etc. from .py
 parameterList=theParameters()
-[mc16a, mc16d, mc16e, jetCol, runLocal, username, version, CDIfile, pufiles]=parameterList
+[mc16a, mc16d, mc16e, jetCol, runLocal, userName, version, CDIfile, pufiles, saveOutNames]=parameterList
 # write sample names in .txt files
 allSamples=[[mc16a,"sample_list_mc16a.txt"], [mc16d, "sample_list_mc16d.txt"], [mc16e,"sample_list_mc16e.txt"]]
 for campaign in allSamples:
@@ -83,14 +82,18 @@ for period in ["a","d","e"]:
 	elif "VR" in jetCol:
 		config="config_mc16"+period+"_VR.txt"
 		suffix = ".VR.mc16"+period+"."+version
-	# If there are multiple pile-up files, modify the next line into the loop
-	pufile=pufiles[0]
+	# If there are multiple pile-up files, modify the next lines into the loop
+	if len(pufiles)!=0:
+		pufile=pufiles[0]
+	else:
+		pufile=""
+
 	samplelist = "sample_list_mc16"+period+".txt"
-	samples.append([username,suffix,samplelist,config,pufile])
+	samples.append([userName,suffix,samplelist,config,pufile])
 #print "samples:",samples
 
 
-outFiles= open("outputFileNames.txt","w")
+outFiles= open(saveOutNames,"w")
 for sample in samples:
 	suffix    = sample[1] #".pflow.v0"
 	username  = sample[0] #os.getenv("USER")

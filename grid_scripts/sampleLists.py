@@ -45,7 +45,6 @@ mc16e=[
 "mc16_13TeV.410470.PhPy8EG_A14_ttbar_hdamp258p75_nonallhad.deriv.DAOD_TOPQ1.e6337_a875_r10724_p4514",
 "mc16_13TeV.410472.PhPy8EG_A14_ttbar_hdamp258p75_dil.deriv.DAOD_FTAG1.e6348_a875_r10724_p4060"
 ]
-'''
 
 
 mc16a=[
@@ -55,21 +54,30 @@ mc16d=[
 ]
 mc16e=[
 ]
+'''
 
+mc16a=[
+"mc16_13TeV.410472.PhPy8EG_A14_ttbar_hdamp258p75_dil.deriv.DAOD_TOPQ1.e6348_a875_r9364_p4514"
+]
+mc16d=[
+"mc16_13TeV.410472.PhPy8EG_A14_ttbar_hdamp258p75_dil.deriv.DAOD_TOPQ1.e6348_a875_r10201_p4514"
+]
+mc16e=[
+"mc16_13TeV.410472.PhPy8EG_A14_ttbar_hdamp258p75_dil.deriv.DAOD_TOPQ1.e6348_a875_r10724_p4514"
+]
 
 # ------ ------ other parameters ------ ------
-jetCol="VR"#"PFlow"
+jetCol="PFlow"#"VR"
 runLocal=False
 userName="tiany"# grid username
 version="v1"# version number. If job failed, change version number when re-submitting. Because job names can't be the same
 CDIfile ="xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root"
-pufile=[
-#""
-"/eos/user/t/tiany/public/effMapDerivations/mc16_valid.950208.PhPy8EG_A14_ttbar_nonallhad_valid.merge.NTUP_PILEUP.e8324_e7400_a875_r9364_r9315_p4108_p4109/NTUP_PILEUP.25881606._000001.pool.root.1"
+pufiles=[
+""
+#"/eos/user/t/tiany/public/effMapDerivations/mc16_valid.950208.PhPy8EG_A14_ttbar_nonallhad_valid.merge.NTUP_PILEUP.e8324_e7400_a875_r9364_r9315_p4108_p4109/NTUP_PILEUP.25881606._000001.pool.root.1"
 ]
-#pufile_loc="/afs/cern.ch/user/d/dstarko/public/efficiency_maps/" #"/eos/user/t/tiany/efficiency-maps/grid_scripts/" #pileup file location
-#pufile = [pufile_loc+'All.NTUP_PILEUP.MC16'+period+'.root']
+saveOutNames="outputFileNames410472.txt"
 
 def theParameters():
-	parameterList=[mc16a, mc16d, mc16e, jetCol, runLocal, userName, version, CDIfile, pufile]
+	parameterList=[mc16a, mc16d, mc16e, jetCol, runLocal, userName, version, CDIfile, pufiles, saveOutNames]
 	return parameterList
