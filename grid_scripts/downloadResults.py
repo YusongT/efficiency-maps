@@ -44,10 +44,11 @@ def cleanDatasetList(dsList):
 		cleanedList.append(ds)
 	return cleanedList
 
-def cdPath(thePath):
+def cdPath(thePath,homePath=os.getcwd()):
 	if os.path.exists(thePath):
 		os.chdir(thePath)
-		print "folder",thePath,"found!"
+		if thePath!=originalWorkingDirectory:
+			print "folder",thePath,"found!"
 	else:
 		os.makedirs(thePath)
 		os.chdir(thePath)
@@ -95,9 +96,9 @@ for i in range(len(txtFileList)):
 		print "both downloadTorF and mergeTorF are False, nothing will actually be done!"
 	print "target folder:",downloadPath
 
-	cdPath(downloadPath)
+	cdPath(downloadPath,originalWorkingDirectory)
 	if downloadTorF:
 		downloadDatasets(dsList)
 	if mergeTorF:
 		mergeDatasets(dsList,mergedFileName)
-	cdPath(originalWorkingDirectory)
+	cdPath(originalWorkingDirectory,originalWorkingDirectory)
