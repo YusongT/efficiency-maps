@@ -1,7 +1,7 @@
 import os
 import sys
 
-# before running this file, please do these setup:
+# Before running this file, please do these setup or source setupDownload.sh
 #setupATLAS
 #voms-proxy-init -voms atlas
 #lsetup rucio
@@ -9,14 +9,23 @@ import sys
 # ------ ------ configurations ------ ------
 
 # the .txt file that contains names of datasets
-txtFileList=["outFiles410470_TOPQ1_a875.txt","outFiles410470_TOPQ1_s3126.txt"]
+txtFileList=[
+#"outputFileNames600641_ljets_PFlow.txt"
+"outputFileNames410472.txt"
+]
 # do you want to download these datesets?
 downloadTorF=True
 # download to this folder
-downloadPathList=["/eos/user/t/tiany/public/effMapSamples/PP8_410470_ttbar/","/eos/user/t/tiany/public/effMapSamples/PP8_410470_ttbar/"]
+downloadPathList=[
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/"
+"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410472_dilep_PFlow/"
+]
 # do you want to merge the downloaded datasets?
 mergeTorF=True
-mergeFileNameList=["merged.PFlow.a875.TOPQ1.root","merged.PFlow.s3126.TOPQ1.root"]
+mergeFileNameList=[
+#"PhPy8EG_TSr2Coff_600641_ljets.PFlow.root"
+"PhPy8EG_410472_dil.PFlow.root"
+]
 
 # ------ ------ def functions ------ ------
 # dsList may contain unwanted characters or lines
@@ -38,6 +47,7 @@ def cleanDatasetList(dsList):
 def cdPath(thePath):
 	if os.path.exists(thePath):
 		os.chdir(thePath)
+		print "folder",thePath,"found!"
 	else:
 		os.makedirs(thePath)
 		os.chdir(thePath)
@@ -47,16 +57,18 @@ def cdPath(thePath):
 def downloadDatasets(dsList):
 	for ds in dsList:
 		command="rucio download "+ds
-		print "Downloading, command:",command
+		print "downloading, command:",command
 		os.system(command)
+	print "\n\n"
 
 
 def mergeDatasets(dsList,mergedFileName):
 	command="hadd "+mergedFileName
 	for ds in dsList:
 		command=command+" "+ds+"/*.root"
-	print "Merging the downloaded datasets!\nhaddCommand:",command
+	print "merging the downloaded datasets!\nhaddCommand:",command
 	os.system(command)
+	print "\n\n"
 
 
 # ------ ------ main() ------ ------
@@ -73,7 +85,14 @@ for i in range(len(txtFileList)):
 	#print "dslist:",dsList
 	dsList=cleanDatasetList(dsList)
 	#print "dslist after cleaning:",dsList
-	print len(dsList),"dataset(s) to be downloaded!"
+	if (downloadTorF and mergeTorF):
+		print len(dsList),"dataset(s) to be downloaded and merged!"
+	elif downloadTorF:
+		print len(dsList),"dataset(s) to be downloaded!"
+	elif mergeTorF:
+		print len(dsList),"dataset(s) to be merged!"
+	else:
+		print "both downloadTorF and mergeTorF are False, nothing will actually be done!"
 	print "target folder:",downloadPath
 
 	cdPath(downloadPath)
