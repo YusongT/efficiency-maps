@@ -118,14 +118,14 @@ for sample in samples:
 		print "Command:", command
 
 		# ------ ------ ------ ------
-		os.system(command)# runs the command
+		#os.system(command)# runs the command
 
 		if runLocal and os.path.isfile("output.root"):
 			os.rename("output.root",oDS+".root")
 			print "Output:",oDS+".root"
 		elif runLocal:
 			print "Somehow running locally but no output.root file"
-		outFiles.write(oDS)
+		outFiles.write(oDS+"_output.root")
 		outFiles.write("\n")
 		print "\n\n"
 outFiles.close()	
