@@ -118,7 +118,7 @@ for sample in samples:
 		print "Command:", command
 
 		# ------ ------ ------ ------
-		#os.system(command)# runs the command
+		os.system(command)# runs the command
 
 		if runLocal and os.path.isfile("output.root"):
 			os.rename("output.root",oDS+".root")
