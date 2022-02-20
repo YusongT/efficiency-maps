@@ -2,14 +2,15 @@
 # ------ ------ samples ------ ------
 '''
 mc16a=[
+""
 ]
 mc16d=[
+""
 ]
 mc16e=[
+""
 ]
 '''
-
-
 '''
 mc16a=[
 "/eos/user/t/tiany/public/effMapDerivations/mc16_13TeV.410470.PhPy8EG_A14_ttbar_hdamp258p75_nonallhad.deriv.DAOD_TOPQ1.e6337_s3126_r9364_p4514/DAOD_TOPQ1.25521488._000381.pool.root.1",
@@ -25,8 +26,6 @@ mc16e=[
 
 ]
 '''
-
-
 '''
 mc16a=[
 "mc16_13TeV.410470.PhPy8EG_A14_ttbar_hdamp258p75_nonallhad.deriv.DAOD_TOPQ1.e6337_s3126_r9364_p4514",
@@ -55,7 +54,7 @@ mc16d=[
 mc16e=[
 ]
 '''
-
+'''
 mc16a=[
 "mc16_13TeV.410472.PhPy8EG_A14_ttbar_hdamp258p75_dil.deriv.DAOD_TOPQ1.e6348_a875_r9364_p4514"
 ]
@@ -65,6 +64,21 @@ mc16d=[
 mc16e=[
 "mc16_13TeV.410472.PhPy8EG_A14_ttbar_hdamp258p75_dil.deriv.DAOD_TOPQ1.e6348_a875_r10724_p4514"
 ]
+'''
+
+mc16a=[
+"mc16_13TeV.411320.PhPy8EG_A14_ttbar_hdamp258p75_TSr2Coff_ljets.deriv.DAOD_TOPQ1.e7791_a875_r9364_p4323",
+"mc16_13TeV.411321.PhPy8EG_A14_ttbar_hdamp258p75_TSr2Coff_dil.deriv.DAOD_TOPQ1.e7791_a875_r9364_p4323"
+]
+mc16d=[
+"mc16_13TeV.411320.PhPy8EG_A14_ttbar_hdamp258p75_TSr2Coff_ljets.deriv.DAOD_TOPQ1.e7791_a875_r10201_p4323",
+"mc16_13TeV.411321.PhPy8EG_A14_ttbar_hdamp258p75_TSr2Coff_dil.deriv.DAOD_TOPQ1.e7791_a875_r10201_p4323"
+]
+mc16e=[
+"mc16_13TeV.411320.PhPy8EG_A14_ttbar_hdamp258p75_TSr2Coff_ljets.deriv.DAOD_TOPQ1.e7791_a875_r10724_p4323",
+"mc16_13TeV.411321.PhPy8EG_A14_ttbar_hdamp258p75_TSr2Coff_dil.deriv.DAOD_TOPQ1.e7791_a875_r10724_p4323"
+]
+
 
 # ------ ------ other parameters ------ ------
 jetCol="PFlow"#"VR"
@@ -76,7 +90,7 @@ pufiles=[
 ""
 #"/eos/user/t/tiany/public/effMapDerivations/mc16_valid.950208.PhPy8EG_A14_ttbar_nonallhad_valid.merge.NTUP_PILEUP.e8324_e7400_a875_r9364_r9315_p4108_p4109/NTUP_PILEUP.25881606._000001.pool.root.1"
 ]
-saveOutNames="outputFileNames410472.txt"
+saveOutNames="outputFileNames_411320_411321_TSr2Coff.txt"
 
 def theParameters():
 	parameterList=[mc16a, mc16d, mc16e, jetCol, runLocal, userName, version, CDIfile, pufiles, saveOutNames]

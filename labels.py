@@ -15,11 +15,14 @@ infoAboutSamples=[
 #["PhPy8EG","410470","Pythia8EvtGen","/eos/user/t/tiany/public/effMapSamples/PhPy8EG.VR.output.root"],
 #["Sherpa2210","700122","Sherpa2210","/eos/user/t/tiany/public/effMapSamples/Sherpa2210_VR_outputs/merged.Sherpa2210.mc16a.VR.output.root"]
 #["Sherpa2211","950253","Sherpa2211","/eos/user/t/tiany/public/effMapSamples/Sherpa2211_VR_outputs/merged.Sherpa2211.VR.output.root"]
+
 #["PhPy8EG_8.244","950208","Pythia8EvtGen_8.244","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_sameVersionTSr2Coff_PFlow/merged.PP8.950208.PFlow.root"],
-#["PhPy8EG_TSr2Coff","600640","Pythia8EvtGen_TSr2Coff","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_TSr2Coff_PFlow_outputs/merged.PhPy8EG_TSr2Coff.PFlow.mc16a.output.root"]
-["PhPy8EG_s3126","410470","Pythia8EvtGen_s3126","/eos/user/t/tiany/public/effMapSamples/PP8_410470_ttbar/merged.PFlow.s3126.TOPQ1.root"],
-["PhPy8EG_a875","410470","Pythia8EvtGen_a875","/eos/user/t/tiany/public/effMapSamples/PP8_410470_ttbar/merged.PFlow.a875.TOPQ1.root"],
-["PhPy8EG_nominal","410470","Pythia8EvtGen_nominal","/eos/user/t/tiany/public/effMapSamples/merged_PowhegPythia8.root"]
+#["PhPy8EG_s3126","410470","Pythia8EvtGen_s3126","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow/merged.PFlow.s3126.TOPQ1.root"],
+#["PhPy8EG_a875","410470","Pythia8EvtGen_a875","/eos/user/t/tiany/public/effMapSamples/PP8_410470_ttbar_PFlow/merged.PFlow.a875.TOPQ1.root"],
+["PhPy8EG_nominal","410470","Pythia8EvtGen_nominal","/eos/user/t/tiany/public/effMapSamples/PhPy8EG.nominal.PFlow.output.root"],
+["PhPy8EG_TSr2Coff","600640","Pythia8EvtGen_TSr2Coff","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/merged.PhPy8EG_TSr2Coff.PFlow.output.root"],
+["PhPy8EG_TSr2Coff_dil","600640","Pythia8EvtGen_TSr2Coff_dil","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/PhPy8EG_TSr2Coff_600640_dil.PFlow.root"],
+["PhPy8EG_411320","411320","Pythia8EvtGen_411320","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_411320_411321_TSr2Coff_PFlow/PhPy8EG_411320_411321_TSr2Coff.PFlow.root"]
 ]
 
 sample_ids = {}

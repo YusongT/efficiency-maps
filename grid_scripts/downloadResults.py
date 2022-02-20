@@ -11,20 +11,23 @@ import sys
 # the .txt file that contains names of datasets
 txtFileList=[
 #"outputFileNames600641_ljets_PFlow.txt"
-"outputFileNames410472.txt"
+#"outputFileNames410472.txt"
+"outputFileNames_411320_411321_TSr2Coff.txt"
 ]
 # do you want to download these datesets?
 downloadTorF=True
 # download to this folder
 downloadPathList=[
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/"
-"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410472_dilep_PFlow/"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410472_dilep_PFlow/"
+"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_411320_411321_TSr2Coff_PFlow/"
 ]
 # do you want to merge the downloaded datasets?
 mergeTorF=True
 mergeFileNameList=[
 #"PhPy8EG_TSr2Coff_600641_ljets.PFlow.root"
-"PhPy8EG_410472_dil.PFlow.root"
+#"PhPy8EG_410472_dil.PFlow.root"
+"PhPy8EG_411320_411321_TSr2Coff.PFlow.root"
 ]
 
 # ------ ------ def functions ------ ------

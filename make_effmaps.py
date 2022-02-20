@@ -18,12 +18,12 @@ outputfile_prefix = sys.argv[2] #Prefix of efficiency maps
 bin_type = sys.argv[3] #Choose either 'f' or 'c' for finely_binned or calibration_binned
 #Create full config file name
 configfilename = 'maps_config_ATofficial_'+mapsversion+'.json'
-
 print ''
 print '-------------------------'
 print '---------PART 1----------'
 print '    Create config file   '
 print '-------------------------'
+print 'python create_inputs_AT.py '+configfilename
 print ''
 #Make config file
 os.system('python create_inputs_AT.py '+configfilename)
@@ -33,6 +33,7 @@ print '-------------------------'
 print '---------PART 2----------'
 print '    Create histogram root files   '
 print '-------------------------'
+print 'python create_eff.py '+configfilename+' '+outputfile_prefix+' '+bin_type
 print ''
 #Create root files containing the histograms for efficiency maps
 os.system('python create_eff.py '+configfilename+' '+outputfile_prefix+' '+bin_type)
@@ -42,6 +43,7 @@ print '-------------------------'
 print '---------PART 3----------'
 print '    Create stacked efficiency maps in directories   '
 print '-------------------------'
+print 'python comb_eff.py '+outputfile_prefix+' '+bin_type
 print ''
 #Create stacked efficiency maps and Scale Factors in terms of samples
 os.system('python comb_eff.py '+outputfile_prefix+' '+bin_type)
@@ -51,6 +53,7 @@ print '-------------------------'
 print '---------PART 4----------'
 print '  Create 2D Histograms   '
 print '-------------------------'
+print 'python 2d_maps.py '+outputfile_prefix+' '+bin_type
 print ''
 #Create 2D efficiency maps in directories
 os.system('python 2d_maps.py '+outputfile_prefix+' '+bin_type)
