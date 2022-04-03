@@ -90,8 +90,10 @@ for map_i in range(firstindex,lastindex):
 	flav 		 	= str(config['flav'])
 	jetcol 		 	= str(config['jetcol'])
 	samplelist 	 	= [str(x) for x in config['sample_names']]
+	print "samplelist:",samplelist
 	sample_hadronisations = [str(x) for x in config['sample_hadronisations']]
 	nominal_sample 	= samplelist[1] #Choose PhPy8EG as the nominal sample
+	print "nominal sample:",nominal_sample
 	ptbinning,etabinning = binning(flav,bins) #Choose the binnings for pt and eta
 
 	if wp == 'Continuous':

@@ -12,22 +12,39 @@ import sys
 txtFileList=[
 #"outputFileNames600641_ljets_PFlow.txt"
 #"outputFileNames410472.txt"
-"outputFileNames_411320_411321_TSr2Coff.txt"
+#"outputFileNames_411320_411321_TSr2Coff.txt"
+#"outputFileNames_410648_410649_410470.txt"
+"out_Sherpa2210_PFlow_dil.txt",
+"out_Sherpa2210_PFlow_singlel.txt"
+#"outputFileNames_Sherpa2211_diL_PFlow.txt",
+#"outputFileNames_Sherpa2211_singleL_PFlow.txt"
 ]
-# do you want to download these datesets?
-downloadTorF=True
-# download to this folder
-downloadPathList=[
+
+# download to or merge from&to this folder
+pathList=[
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/"
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410472_dilep_PFlow/"
-"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_411320_411321_TSr2Coff_PFlow/"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_411320_411321_TSr2Coff_PFlow/"
+"/eos/user/t/tiany/public/effMapSamples/Sherpa2210_700122_700123_700124_PFlow/",
+"/eos/user/t/tiany/public/effMapSamples/Sherpa2210_700122_700123_700124_PFlow/"
+#"/eos/user/t/tiany/public/effMapSamples/Sherpa2211_950253_950254_950255_PFlow",
+#"/eos/user/t/tiany/public/effMapSamples/Sherpa2211_950253_950254_950255_PFlow"
 ]
+
+# do you want to download these datesets?
+downloadTorF=False
 # do you want to merge the downloaded datasets?
 mergeTorF=True
-mergeFileNameList=[
+
+mergeFileNameList=[#TODO: add .root if not specified
 #"PhPy8EG_TSr2Coff_600641_ljets.PFlow.root"
 #"PhPy8EG_410472_dil.PFlow.root"
-"PhPy8EG_411320_411321_TSr2Coff.PFlow.root"
+#"PhPy8EG_411320_411321_TSr2Coff.PFlow.root"
+#"PhPy8EG_411320_411321_TSr2Coff.PFlow.root"
+"merged_Sherpa2210_PFlow_dil.root",
+"merged_Sherpa2210_PFlow_singlel.root"
+#"Sherpa2211_dil_PFlow.root",
+#"Sherpa2211_singlel_PFlow.root"
 ]
 
 # ------ ------ def functions ------ ------
@@ -80,7 +97,7 @@ originalWorkingDirectory=os.getcwd()
 #print originalWorkingDirectory
 for i in range(len(txtFileList)):
 	txtFileWithNames=txtFileList[i]
-	downloadPath=downloadPathList[i]
+	onePath=pathList[i]
 	mergedFileName=mergeFileNameList[i]
 
 	dsListFile=open(txtFileWithNames,"r")
@@ -97,9 +114,9 @@ for i in range(len(txtFileList)):
 		print len(dsList),"dataset(s) to be merged!"
 	else:
 		print "both downloadTorF and mergeTorF are False, nothing will actually be done!"
-	print "target folder:",downloadPath
+	print "target folder:",onePath
 
-	cdPath(downloadPath,originalWorkingDirectory)
+	cdPath(onePath,originalWorkingDirectory)
 	if downloadTorF:
 		downloadDatasets(dsList)
 	if mergeTorF:

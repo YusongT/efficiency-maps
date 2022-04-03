@@ -170,3 +170,6 @@ python validation_script.py
 
 
 ```
+# Some points to notice
+
+It only makes sense to compare the efficiency of samples whose tops have same kinematics, e.g. compare nonAllHad with singlelep+dilep, compare dilep with dilep.

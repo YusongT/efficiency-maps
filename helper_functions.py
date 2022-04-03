@@ -9,14 +9,43 @@ import json
 from array import array
 import math
 
+
+# this func meddles with the last "/" in a folder name
+def standardiseFolderList(folderList,option=1):
+	cleanedList=[]
+	for aFolder in folderList:
+		if option>0:
+			if aFolder=="" or aFolder[-1]!="/":
+				aFolder=aFolder+"/"
+		else:
+			if aFolder!="" and aFolder[-1]=="/":
+				aFolder2=""
+				for i in range(len(aFolder)-1):
+					aFolder2=aFolder2+aFolder[i]
+				aFolder=aFolder2
+		cleanedList.append(aFolder)
+	return cleanedList
+
+
+def cdPath(thePath,homePath=os.getcwd()):
+	if os.path.exists(thePath):
+		os.chdir(thePath)
+		if thePath!=homePath:
+			print "folder",thePath,"found!"
+	else:
+		os.makedirs(thePath)
+		os.chdir(thePath)
+		print "folder",thePath,"does not exist, created!"
+
+
 def getOrMkdir (dir, name):
     dirName = dir.Get(name)
     if dirName:
         return dirName
     return dir.mkdir(name)
 
-def create_3d_hist(hists,tagweightbinning,ptbinning,etabinning):
 
+def create_3d_hist(hists,tagweightbinning,ptbinning,etabinning):
     h_3d = ROOT.TH3D('eff_cont','eff_cont',len(ptbinning)-1,array('f',ptbinning),
         len(etabinning)-1,array('f',etabinning),
         len(tagweightbinning)-1,array('f',tagweightbinning))
@@ -31,8 +60,8 @@ def create_3d_hist(hists,tagweightbinning,ptbinning,etabinning):
                 h_3d.SetBinError(pt_i,eta_i,tagweight_bin,bin_err)
     return h_3d
 
-def rebin2D(histtype,hist,ptbinning,etabinning):
 
+def rebin2D(histtype,hist,ptbinning,etabinning):
     hnew = ROOT.TH2F('rebinned_'+hist.GetName()+'_'+histtype,'rebinned_'+hist.GetName()+'_'+histtype,
         len(ptbinning)-1,array('f',ptbinning),len(etabinning)-1,array('f',etabinning))
 
@@ -60,6 +89,7 @@ def rebin2D(histtype,hist,ptbinning,etabinning):
             hnew.SetBinError(i,j, math.sqrt(hnew_err.GetBinContent(i,j)) )
 
     return hnew
+
 
 def check_for_empty_bins(hist):
     #checks the bins in the last column and before last column
@@ -95,6 +125,7 @@ def getEfficiency(ptbinning,etabinning,totalhist,passedhist):
     eff = rebinned_total.Clone('eff')
     eff.Divide(rebinned_passed, rebinned_total,1.0,1.0,"B")
     return eff, 'ok'
+
 
 def getWeights(default_hist,target_hist):
     weights = default_hist.Clone('weights')
@@ -139,9 +170,7 @@ def getWeights(default_hist,target_hist):
     return weights
 
 
-
 def applyWeights(weights,hist):
-
     reweighted = hist.Clone(hist.GetName()+'_reweighted')
     #print 'Made it here'
     nBins_eta = weights.GetNbinsY()
@@ -162,7 +191,6 @@ def applyWeights(weights,hist):
                 ratio = reweighted.GetBinError(ipt,ieta)/reweighted.GetBinContent(ipt,ieta)
                 #print str(hist.GetName())+' '+str(ipt)+' '+str(ieta)+' '+str(ratio)
     return reweighted
-
 
 
 def write_outputfile(outputname,hist,tagger,jetCol,wp,flav,bin,sample,histname):
@@ -207,12 +235,14 @@ def write_outfile(outputname,hist,histname,*args):
     old_dir.WriteTObject(hist,histname)
     outfile.Close()
     
+
 def makedir(dir, name = ''):
     dir_name = dir+'/'+name
     if os.path.exists(dir_name):
         return dir_name
     os.mkdir(dir_name)
     return dir_name
+
 
 def save_plot_reg(plot,main,tagger,jetCol,wp,flav,sample,plotname):
     tagger_dir = makedir(main,tagger)
