@@ -3,4 +3,4 @@ voms-proxy-init -voms atlas
 asetup AnalysisBase,21.2.149,here
 lsetup panda
 
-python submit.py
+python3 submit.py
