@@ -50,8 +50,9 @@ if __name__ == '__main__':
     mc_sf = {} #Initialize dictionary for MC/MC SF
     #configfilename = 'MC-MC_SF_TEST.json'
     #cdi = '/afs/cern.ch/work/f/fdibello/public/2020-21-13TeV-MC16-CDI_smooth.root' #Input smooth CDI file
-    configfilename = 'resultsPFlow/maps_config_ATofficial_mapPFlow.json'
-    cdi = 'resultsPFlow/CDIpflow.root' #Input smooth CDI file
+    configfilename = '/eos/user/t/tiany/public/effMapResults/results_nominal_bb4l_PFlow/maps_config_ATofficial_mapPFlow.json'
+    cdi = '/eos/user/t/tiany/comb_CDI/CalibrationResults/2020-21-13TeV-MC16-CDI_smooth.root'
+    #cdi = '/eos/user/t/tiany/public/effMapResults/results_nominal_bb4l_PFlow/CDI_bb4l_PFlow.root' #Input smooth CDI file
 
     for tagger in taggers:
         sfs[tagger] = {} #Expand dictionary

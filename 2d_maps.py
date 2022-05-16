@@ -39,8 +39,8 @@ ROOT.gErrorIgnoreLevel = ROOT.kWarning
 h, histnames = readdir(maps,f,k,rent) #Create dictionary of all the maps
 hc, histnamesc = readdir(maps,fc,k,rent) #Create dictionary of all the maps
 
-print len(h)+len(hc)
-print '-----------------------------'
+print (len(h)+len(hc))
+print ('-----------------------------')
 #Create respective directories for binned maps
 makedir('vr_maps_2D')
 makedir('vr_maps_2D',dir_type)
@@ -57,22 +57,23 @@ for tagger,jetcol,wp,flav,sample,tw in product(taggers,jetCols,workingPoints,fla
             c = ROOT.TCanvas('c','c',1000,750)
             pathname = '/'.join([binning,tagger,jetcol,wp,flav,tw,sample]) #Dictionary key name
             plotname = '_'.join([binning,tagger,jetcol,wp,flav,tw,sample])
-            # print pathname
+            # print (pathname)
             hc[pathname].Draw('col Z')
             saver(c,plotname,dir,tagger,jetcol,wp,tw,flav)
             b=b+1
             if b % 30 == 0:
-                print b #Print out the number of maps being saved
+                print (b) #Print out the number of maps being saved
             del c
     else:
         c = ROOT.TCanvas('c','c',1000,750)
         pathname = '/'.join([binning,tagger,jetcol,wp,flav,sample]) #Dictionary key name
         plotname = '_'.join([binning,tagger,jetcol,wp,flav,sample]) #Name of plot
+        #print ("pathname: ",pathname)
         h[pathname].Draw('col Z') #Draw the histogram in colour
         saver(c,plotname,dir,tagger,jetcol,wp,flav,sample) #Save the 2D map in pdf format
         b=b+1
         if b % 30 == 0:
-            print b #Print out the number of maps being saved
+            print (b) #Print out the number of maps being saved
         del c
     del pathname
     del plotname

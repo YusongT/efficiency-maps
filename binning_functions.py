@@ -100,7 +100,7 @@ def find_binning(low,high,min_size,ax_name,passedHists,totalHists,perp_bins,thre
 		last = [bins[-2],bins[-1]]
 
 		c1_status, c2_status = get_columns_status(beforelast,last,ax_name, passedHists,totalHists,perp_bins,threshold)
-		print 'c1_status: ',c1_status,' c2_status: ',c2_status
+		print ('c1_status: ',c1_status,' c2_status: ',c2_status)
 		if (c1_status==0 and c2_status==0) or  (c1_status==1 and c2_status==0):
 			bins.pop(-2)
 			break
@@ -143,7 +143,7 @@ def findPtEtaBinning(flav,jetcol,passedHists,totalHists,eta_threshold=2000000,
 	#min([x.GetSumOfWeights() for x in totalHists])/eta_threshold_factor
 
 
-	print 'eta_threshold ',eta_threshold
+	print ('eta_threshold ',eta_threshold)
 	n_pt_bins = 0
 
 	low_pt = lowpt(jetcol)
@@ -161,7 +161,7 @@ def findPtEtaBinning(flav,jetcol,passedHists,totalHists,eta_threshold=2000000,
 		etabinning = find_binning(eta_range[0],eta_range[1],eta_step,'y',passedHists,totalHists,
 								  [0,5000000],threshold=eta_threshold)
 
-		print 'etabinning ',etabinning
+		print ('etabinning ',etabinning)
 
 
 
@@ -170,7 +170,7 @@ def findPtEtaBinning(flav,jetcol,passedHists,totalHists,eta_threshold=2000000,
 
 
 		pt_threshold = pt_threshold*pt_threshold_factor
-		print ' pt_threshold ',pt_threshold
+		print (' pt_threshold ',pt_threshold)
 		if pt_threshold < 10:
 			pt_threshold = 10
 
@@ -182,7 +182,7 @@ def findPtEtaBinning(flav,jetcol,passedHists,totalHists,eta_threshold=2000000,
 
 		n_pt_bins = len(ptbinning)-1
 
-		print 'n_pt_bins ',n_pt_bins
+		print ('n_pt_bins ',n_pt_bins)
 		if len(etabinning) > 2:
 			eta_threshold = eta_threshold*1.5
 		else:
@@ -190,7 +190,7 @@ def findPtEtaBinning(flav,jetcol,passedHists,totalHists,eta_threshold=2000000,
 
 		if n_iterations > 9:
 			break
-	#print pt_step
+	#print (pt_step)
 	return ptbinning,etabinning
 
 def findBinningCalibBinned(calib_bins_pt, calib_bins_eta,jetcol,h_total):

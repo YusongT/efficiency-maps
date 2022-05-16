@@ -43,13 +43,13 @@ def main():
 	heta,names_eta = readdir(maps,feta,k,rent)
 	hpt,names_pt = readdir(maps,fpt,k,rent)
 	#Print out total amount of histograms
-	print len(heta)+len(hpt)
-	print '-----------------------------'
+	print (len(heta)+len(hpt))
+	print ('-----------------------------')
 	#Colours for generators
 	colours = [
 	ROOT.kRed,      #PhPy8EG
 	ROOT.kBlue,     #Sherpa221
-	ROOT.kGreen+1,  #PowhegHerwig7
+	#ROOT.kGreen+1,  #PowhegHerwig7
 	ROOT.kPink+9,   #PowhegHerwig713
 	ROOT.kOrange+1, #aMcAtNloPy8EvtGen
 	ROOT.kTeal-2,   #AtNloHerwig7
@@ -76,7 +76,7 @@ def main():
 		l_eta=len(etabinning) #binning for pt map
 
 		# if b >= 500:
-		#	 print 'Ending the plotting...'
+		#	 print ('Ending the plotting...')
 		#	 break
 
 		#Make Eff vs Pt Plots
@@ -91,7 +91,7 @@ def main():
 					create_ratio(hpt,pathname,colours,sample_names,title1,info,ratio_pt) #Create Efficiency Ratio
 					b=b+1
 					if b % 50 == 0:
-						print b
+						print (b)
 			else:
 				info = [bin_type,tagger,jetcol,wp,flav,binx] #Information for maps
 				pathname = '/'.join([bin_type,tagger,jetcol,wp,flav,binx]) #Dictionary key name
@@ -100,7 +100,7 @@ def main():
 
 				b=b+1
 				if b % 50 == 0:
-					print b
+					print (b)
 
 		#Makre Eff vs Eta Plots
 		for j in range(l_pt-1):
@@ -113,7 +113,7 @@ def main():
 					create_ratio(heta,pathname,colours,sample_names,title2,info,ratio_eta) #Create Efficiency Ratio
 					b=b+1
 					if b % 50 == 0:
-						print b
+						print (b)
 			else:
 				info = [bin_type,tagger,jetcol,wp,flav,biny] #Information for maps
 				pathname = '/'.join([bin_type,tagger,jetcol,wp,flav,biny]) #Dictionary key name
@@ -122,9 +122,9 @@ def main():
 
 				b=b+1
 				if b % 50 == 0:
-					print b
+					print (b)
 
 	feta.Close()
 	fpt.Close()
-	print b
+	print (b)
 main()

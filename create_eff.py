@@ -68,7 +68,7 @@ map_configs = json.load(open(configfile,'r')) #Read the map names out
 
 listofmaps = [str(x) for x in map_configs.keys()] #Create a list of the map names which are the keys
 
-print len(listofmaps)
+print ("len(listofmaps)",len(listofmaps))
 
 temp_outputfile = ROOT.TFile('temp'+temp_suffix+'.root','recreate')
 #Enumerate the map list
@@ -81,7 +81,7 @@ for map_i in range(firstindex,lastindex):
 	map_name = listofmaps[map_i] #Get key for the map
 	map_name = str(map_name)
 
-	print str(map_i)+'   '+map_name
+	print (str(map_i)+'   '+map_name)
 
 	config = map_configs[map_name] #Get all the items for each map as one term
 	#Get all the map properties isolated
@@ -90,10 +90,10 @@ for map_i in range(firstindex,lastindex):
 	flav 		 	= str(config['flav'])
 	jetcol 		 	= str(config['jetcol'])
 	samplelist 	 	= [str(x) for x in config['sample_names']]
-	print "samplelist:",samplelist
+	print ("samplelist:",samplelist)
 	sample_hadronisations = [str(x) for x in config['sample_hadronisations']]
-	nominal_sample 	= samplelist[1] #Choose PhPy8EG as the nominal sample
-	print "nominal sample:",nominal_sample
+	nominal_sample 	= samplelist[0] #Choose PhPy8EG as the nominal sample
+	print ("nominal sample:",nominal_sample)
 	ptbinning,etabinning = binning(flav,bins) #Choose the binnings for pt and eta
 
 	if wp == 'Continuous':
@@ -119,15 +119,16 @@ for map_i in range(firstindex,lastindex):
 			for bin_i in range(5):
 				# total_histogram.append( t_h[sample_name][0].Clone('total_'+str(bin_i)) )
 				pass_histograms.append( p_h[sample_name][bin_i] )
-				# print str(len(total_histogram))+'  '+str(len(pass_histograms))+'  '+str(len(samplelist))
-			# print 'Length of passed hist'+str(len(pass_histograms))
+				# print (str(len(total_histogram))+'  '+str(len(pass_histograms))+'  '+str(len(samplelist)))
+			# print ('Length of passed hist'+str(len(pass_histograms)))
 			h_total_nom = h_total_nom[0]
+			#print (h_total_nom)
 			h_ref = rebin2D('_ref',h_total_nom,ptbinning, etabinning)
 			h_t = rebin2D('_total',h_total,ptbinning, etabinning)
 			h_p = [ rebin2D('_pass'+str(sample_i)+'_'+str(bin_i),pass_histograms[bin_i],ptbinning, etabinning) for bin_i in range(5)]
 			weights = getWeights(h_ref,h_t)
 			h_total = applyWeights(weights,h_t)
- 			h_pass =  [ applyWeights(weights,h_p_i) for h_p_i in h_p ]
+			h_pass =  [ applyWeights(weights,h_p_i) for h_p_i in h_p ]
 			h_t = rebin2D('_total',h_total,ptbinning, etabinning)
 			h_p = [ rebin2D('_pass_'+str(bin_i),h_pass[bin_i],ptbinning, etabinning) for bin_i in range(5)]
 
@@ -138,7 +139,7 @@ for map_i in range(firstindex,lastindex):
 				effs[bin_i].Divide(h_p[bin_i], h_t,1.0,1.0,"B")
 			eff_cont = create_3d_hist(effs,tagweight_bins,ptbinning,etabinning) #Create 3D continuous maps
 			#Map formatting
-			# print 'Continuous sample: '+sample_name
+			# print ('Continuous sample: '+sample_name)
 			eff_cont.SetTitle(Title)
 			eff_cont.GetXaxis().SetTitle('pt')
 			eff_cont.GetYaxis().SetTitle('abseta')
@@ -163,7 +164,7 @@ for map_i in range(firstindex,lastindex):
 					feffx = eff_cont.ProjectionX('px',i+1,i+1,bin_i+1,bin_i+1) #Choose 2D efficiency maps of pt range for specific eta bins
 					binx='eta={'+str(etabinning[i])+'-'+str(etabinning[i+1])+'}' #Create bin name
 					Titlex = 'VR Efficiency vs Pt'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+binx+'_'+tb
-					# print Titlex
+					# print (Titlex)
 					feffx.SetTitle(Titlex)
 					feffx.GetYaxis().SetRangeUser(0.0,1.0)
 					feffx.GetXaxis().SetTitle('pt')
@@ -176,7 +177,7 @@ for map_i in range(firstindex,lastindex):
 					feffy = eff_cont.ProjectionY('py',j+1,j+1,bin_i+1,bin_i+1) #Choose 2D efficiency maps of eta range for specific pt bins
 					biny='pt={'+str(ptbinning[j])+'-'+str(ptbinning[j+1])+'}' #Create bin name
 					Titley = 'VR Efficiency vs Eta'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+biny+'_'+tb
-					# print Titley
+					# print (Titley)
 					feffy.SetTitle(Titley)
 					feffy.GetYaxis().SetRangeUser(0.0,1.0)
 					feffy.GetXaxis().SetTitle('eta')
@@ -190,7 +191,7 @@ for map_i in range(firstindex,lastindex):
 				feffx = eff_t.ProjectionX('px',j+1,j+1) #Select efficiency vs tagweight
 				binx='pt={'+str(ptbinning[j])+'-'+str(ptbinning[j+1])+'}' #Pt bin
 				Titlex = 'VR Efficiency vs TW'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_'+binx
-				# print Titley
+				# print (Titley)
 				feffx.SetTitle(Titlex)
 				feffx.GetYaxis().SetRangeUser(0.0,1.0)
 				feffx.GetXaxis().SetTitle('Operating Point Bin')
@@ -217,8 +218,8 @@ for map_i in range(firstindex,lastindex):
 			# ht_clone.SetTitle(Title0)
 			bin0 = ht_clone.ProjectionX('px',0,-1)
 			entries = bin0.GetEntries()
-			print '%s entries: %s'%(sample_name,str(entries))
-			# print Title0
+			print ('%s entries: %s'%(sample_name,str(entries)))
+			# print (Title0)
 			# bin0 = h_total
 			bin0.SetTitle(Title0)
 			# bin0.GetXaxis().SetTitle('pt')
@@ -238,7 +239,7 @@ for map_i in range(firstindex,lastindex):
 				bin1,'hist_'+str(Title1)+'_Eff',bins,tagger,jetcol,wp,flav,sample_name)
 			del bin0
 			del bin1
-			# print 'Made it here ' + str(map_i)
+			# print ('Made it here ' + str(map_i))
 			h_ref = rebin2D('_ref',h_total_nom,ptbinning,etabinning) #Rebin reference histogram
 			h_t = rebin2D('_total',h_total,ptbinning, etabinning) #Rebin total histogram
 			h_p = rebin2D('_pass',h_pass,ptbinning, etabinning) #Rebin pass histogram
@@ -247,10 +248,10 @@ for map_i in range(firstindex,lastindex):
 				ptbinning,etabinning = findPtEtaBinning(flav,jetcol,[h_p],[h_t],
 	                                   eta_range=[0,2.5],eta_step=0.2)
 
-				print sample_name
-				print ptbinning
-				print etabinning
-				print '-----------'
+				print ("sample_name",sample_name)
+				print ("ptbinning",ptbinning)
+				print ("etabinning",etabinning)
+				print ('-----------')
 				h_t = rebin2D('_total',h_t,ptbinning,etabinning)
 				h_p = rebin2D('_pass',h_p,ptbinning,etabinning)
 
@@ -282,7 +283,7 @@ for map_i in range(firstindex,lastindex):
 				feffx = eff.ProjectionX('px',i+1,i+1)
 				binx='eta={'+str(etabinning[i])+'-'+str(etabinning[i+1])+'}'
 				Titlex = 'VR Efficiency vs Pt'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+binx
-				# print Titlex
+				# print (Titlex)
 				feffx.SetTitle(Titlex)
 				feffx.GetYaxis().SetRangeUser(0.0,1.0)
 				feffx.GetXaxis().SetTitle('pt')
@@ -297,7 +298,7 @@ for map_i in range(firstindex,lastindex):
 				feffy = eff.ProjectionY('py',j+1,j+1)
 				biny='pt={'+str(ptbinning[j])+'-'+str(ptbinning[j+1])+'}'
 				Titley = 'VR Efficiency vs Eta'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+biny
-				# print Titley
+				# print (Titley)
 				feffy.SetTitle(Titley)
 				feffy.GetYaxis().SetRangeUser(0.0,1.0)
 				feffy.GetXaxis().SetTitle('eta')

@@ -19,20 +19,20 @@ def assembleOutFileName(username,ds,runLocal):
 			ds=paths[-1]
 
 	oDS = "user."+username+"."+ds.replace("/","")+suffix
-	#print oDS+"  has length: "+str(len(oDS))+" too long if >115"
+	#print (oDS+"  has length: "+str(len(oDS))+" too long if >115")
 	while len(oDS) > 115 :
 		splODS=oDS.split("_")
 		splODS.pop(2)
 		oDS="_".join(splODS)
 		oDS.replace(" ","")
-		#print "final: "+oDS+"  has length: "+str(len(oDS))
+		#print ("final: "+oDS+"  has length: "+str(len(oDS)))
 	return oDS
 
 
 # returns the command for running locally or for grid submission
 def assembleCommand(username,ds,config,runLocal) :
 	if runLocal:
-		print "Running locally"
+		print ("Running locally")
 		tempTxtFile= open("tempSampleRunLocal.txt","w")
 		tempTxtFile.write(ds)
 		tempTxtFile.close()	
@@ -90,7 +90,7 @@ for period in ["a","d","e"]:
 
 	samplelist = "sample_list_mc16"+period+".txt"
 	samples.append([userName,suffix,samplelist,config,pufile])
-#print "samples:",samples
+#print ("samples:",samples)
 
 
 outFiles= open(saveOutNames,"w")
@@ -100,11 +100,11 @@ for sample in samples:
 	inputlist = sample[2] #"sample_list_beam_spot.txt"
 	config    = sample[3] #"config_mc16e_Pflow.txt"
 	pufile = sample[4]
-	#print "inputlist:",inputlist
+	#print ("inputlist:",inputlist)
 
 	dsList=open(inputlist,"r")
 	lines=dsList.readlines()
-	#print "len(lines):",len(lines)
+	#print ("len(lines):",len(lines))
 
 	#Identify the mc files in the sample lists
 	for ds in lines:
@@ -113,21 +113,21 @@ for sample in samples:
 		if "mc" not in ds and "valid" not in ds and "group" not in ds and "data" not in ds:
 			continue
 
-		print "Dataset:", ds
+		print ("Dataset:", ds)
 		command,oDS=assembleCommand(username,ds.replace("\n",""),config,runLocal)
-		print "Command:", command
+		print ("Command:", command)
 
 		# ------ ------ ------ ------
 		os.system(command)# runs the command
 
 		if runLocal and os.path.isfile("output.root"):
 			os.rename("output.root",oDS+".root")
-			print "Output:",oDS+".root"
+			print ("Output:",oDS+".root")
 		elif runLocal:
-			print "Somehow running locally but no output.root file"
+			print ("Somehow running locally but no output.root file")
 		outFiles.write(oDS+"_output.root")
 		outFiles.write("\n")
-		print "\n\n"
+		print ("\n\n")
 outFiles.close()	
 if runLocal:
 	os.remove("tempSampleRunLocal.txt")

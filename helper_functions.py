@@ -31,11 +31,11 @@ def cdPath(thePath,homePath=os.getcwd()):
 	if os.path.exists(thePath):
 		os.chdir(thePath)
 		if thePath!=homePath:
-			print "folder",thePath,"found!"
+			print ("folder",thePath,"found!")
 	else:
 		os.makedirs(thePath)
 		os.chdir(thePath)
-		print "folder",thePath,"does not exist, created!"
+		print ("folder",thePath,"does not exist, created!")
 
 
 def getOrMkdir (dir, name):
@@ -118,7 +118,7 @@ def getEfficiency(ptbinning,etabinning,totalhist,passedhist):
     empty, which_empty = check_for_empty_bins(rebinned_passed)
 
     if empty:
-        print 'empty bin! '+which_empty
+        print ('empty bin! '+which_empty)
         return False, which_empty
 
     rebinned_total = rebin2D('test_total',totalhist,ptbinning,etabinning)
@@ -172,24 +172,24 @@ def getWeights(default_hist,target_hist):
 
 def applyWeights(weights,hist):
     reweighted = hist.Clone(hist.GetName()+'_reweighted')
-    #print 'Made it here'
+    #print ('Made it here')
     nBins_eta = weights.GetNbinsY()
     nBins_pt = weights.GetNbinsX()
 
     for ipt in range(1,nBins_pt+1):
         for ieta in range(1,nBins_eta+1):
             reweighted.SetBinContent(ipt,ieta,weights.GetBinContent(ipt,ieta)*hist.GetBinContent(ipt,ieta))
-            #print str(weights.GetBinContent(ipt,ieta))+' '+str(hist.GetBinContent(ipt,ieta))
+            #print (str(weights.GetBinContent(ipt,ieta))+' '+str(hist.GetBinContent(ipt,ieta)))
             errPart1 = (weights.GetBinContent(ipt,ieta)*hist.GetBinError(ipt,ieta))**2
             errPart2 = (weights.GetBinError(ipt,ieta)*hist.GetBinContent(ipt,ieta))**2
 
             reweighted.SetBinError(ipt,ieta, math.sqrt(errPart1+errPart2))
-#             print 'pt ',reweighted.GetXaxis().GetBinCenter(ipt),' eta ',reweighted.GetYaxis().GetBinCenter(ieta), \
+#             print ('pt ',reweighted.GetXaxis().GetBinCenter(ipt),' eta ',reweighted.GetYaxis().GetBinCenter(ieta), \
 #                 ' before ',hist.GetBinContent(ipt,ieta) ,' reweight ' \
-#                 ,reweighted.GetBinContent(ipt,ieta),' err ',reweighted.GetBinError(ipt,ieta)
+#                 ,reweighted.GetBinContent(ipt,ieta),' err ',reweighted.GetBinError(ipt,ieta))
             if reweighted.GetBinContent(ipt,ieta)!=0:
                 ratio = reweighted.GetBinError(ipt,ieta)/reweighted.GetBinContent(ipt,ieta)
-                #print str(hist.GetName())+' '+str(ipt)+' '+str(ieta)+' '+str(ratio)
+                #print (str(hist.GetName())+' '+str(ipt)+' '+str(ieta)+' '+str(ratio))
     return reweighted
 
 

@@ -16,7 +16,7 @@ histogram_dir = ''#'/eos/home-d/dstarko/mc16_vr/'
 map_configs = {}
 job_index=-1
 
-print len(sys.argv)
+print ("len(sys.argv)",len(sys.argv))
 if len(sys.argv)>1:
 	configfilename = sys.argv[1]
 else:
@@ -48,7 +48,7 @@ for jetcol,tagger,wp,flav in product(jetCols,taggers,workingPoints,flavours):
 
 	#for sample_name in input_samples:
 	for sample_i, (sample_name,hadronisation) in enumerate(zip(sample_names,hadronisations)):
-		#print sample_name
+		#print ("sample_name",sample_name)
 		if wp=='Continuous':
 			infile = histogram_dir+datasets[sample_name]
 			total_hists[sample_name] = [[],[],[],[]]
@@ -102,4 +102,4 @@ for jetcol,tagger,wp,flav in product(jetCols,taggers,workingPoints,flavours):
 config_file = open(configfilename,'w')
 config_file.write(json.dumps(map_configs,indent=3,sort_keys=True))
 
-print 'wrote ', wr, ' map configurations '
+print ('wrote ', wr, ' map configurations ')
