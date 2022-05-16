@@ -2,7 +2,7 @@
 
 ## Submit to the grid
 
-The following scripts produce the derivation histogram files and contain the config scripts necessary for VR trackjets. These are located in the directory 'grid_scripts'.
+The following scripts produce the derivation histogram files and contain the config scripts necessary. These are located in the directory 'grid_scripts'.
 
 `config_*` are the config files.
 
@@ -10,21 +10,20 @@ The following scripts produce the derivation histogram files and contain the con
 Specify the samples in `sampleLists.py` as lists, the `sample_list_*` will be automatically generated.
 
 In `sampleLists.py` specify these:
-- Samples, separated by campaigns.
+- samples, separated by campaigns.
 - `jetCol` can be "PFlow" or "VR".
-- Set `runLocal` to be True if want to run locally, False if want to submit to the grid.
+- set `runLocal` to be True if want to run locally, False if want to submit to the grid.
 - `userName` should be your username for submission to the Grid.
 - `version` should be changed for every submission as that indicates the version number
-- If specified a specific CDI file, select the appropriate CDIfile. This functionality is not yet fully automated, needs more modification.
-- line 8 includes the Pile Up Reweighting root files if one is interested in including them. They are not included by default.
-- line 45 can be uncommented to indicate the number of files that are to be run over.
+- if specified a specific CDI file, select the appropriate CDIfile. This functionality is not yet fully automated, needs more modification.
+- variable `pufiles` includes the Pile Up Reweighting root files if one is interested in including them. They are not included by default.
+- line 48, 49, 50 can be uncommented to attach a CDI file or pile-up reweighting file, or indicate the number of files that are to be ran over.
 
 To send the job to the grid, simply do the following:
 
 ```
 cd grid_scripts/
 source setup.sh
-
 ```
 
 The jobs should be sent to the Grid for processing.
@@ -34,16 +33,16 @@ The jobs should be sent to the Grid for processing.
 (950208 is an example DSID)
 Then the DSID is probably not included in this file: `/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data`
 
-Download the file and add a dummy line to get around this error. This should not change the result.
+Download the file and add a dummy line to get around this error. This should not change the result. Also change a corresponding line in the config file(s).
 
 2. `CP::TPileupReweighting... ERROR   Unrecognised channelNumber 950208 for periodNumber 284500`
 Then download the NTUP_PILEUP file correspond to your sample from the grid, then specify it in your config file (`PRWConfigFiles_FS` and `PRWConfigFiles_AF`). When you submit to the grid, you need to upload it to the grid, so specify the NTUP_PILEUP file (including the path) in your `sampleLists.py` (variable `pufile`).
 
 ## Download and merge the outputs from the grid
 
-In `create_inputs_AT.py`, specify the .txt files that contains the name of the output files, whether you want to download them and merge them, the path that you would like to download the files to, the name for the merged file
+1. in `downloadResults.py`, specify the .txt files that contains the name of the output files (you can either write these .txt files by yourself, or they might have been automatically generated when you submitted the jobs), whether you want to download them and merge them, the path that you would like to download the files to, the name for the merged file.
 
-Run the .py
+2. source setupDownload.sh
 
 # Description of Efficiency Map Production Script
 
@@ -53,21 +52,14 @@ The script make_effmaps.py is an automatized script that will create a config fi
 
 Each component of the efficiency map process can also be individually executed.
 
-All explicit terms in terms of binning, flavours, taggers, jet collections are listed and can be changed in the labels.py.
+All explicit terms in terms of binning, flavours, taggers, jet collections are listed and can be changed in the `labels.py`.
 
 ## 0. Fully Automatized Script
 
-```
-source runFullyAutomated.sh
-```
-
-The .sh executes make_effmaps.py
+`runFullyAutomated.sh` executes make_effmaps.py in this format:
 
 ```
-
 python make_effmaps.py <map_name> <prefix for output files> <bin_type= f or c>
-
-
 ```
 (do not include the brackets <> for what you type, this applies for the rest of the commands listed in this README.md manual)
 
@@ -75,18 +67,23 @@ python make_effmaps.py <map_name> <prefix for output files> <bin_type= f or c>
 - prefix is the prefix for the output root files and folders where your root files and pdfs will be stored.
 - bin_type is the type of binning you want to use. ‘f’ is for finely binned while ‘c’ is for calibration binned. Calibration binned is the default.
 
+Modify runFullyAutomated.sh as you need to use suitable prefix, binning etc.
+
+To run, do:
+
+```
+source runFullyAutomated.sh
+```
+
 ## Config File Script
-The script create_inputs_AT.py creates the config file for the efficiency map production from derivations. Datasets to be used need to be manually added in the datasets dictionary, where the keys correspond with the generator. The histogram_dir points to the directory containing the datasets.
+The script `create_inputs_AT.py` creates the config file for the efficiency map production from derivations. Datasets to be used need to be manually added in the datasets dictionary, where the keys correspond with the generator. The histogram_dir points to the directory containing the datasets.
 
 The jet collection (jetCols), flavour, taggers and workingpoints used are all defined in the labels.py header file. That is the only location where these are explicitly defined. Select or write in any tagging information you feel in there.
 
 To run this script type in your terminal:
 
 ```
-
 python create_inputs_AT.py <map_version>
-
-
 ```
 the map_version is optional. There is a default in case you don’t want to use your own.
 
@@ -104,10 +101,7 @@ Second file that is executed is create_eff.py, this will produce the root files 
 To run this script type in your terminal:
 
 ```
-
 python create_eff.py <config_file> <prefix for output files> <bin_type= f or c>
-
-
 ```
 config_file is the config file that was generated in the previous script.
 
@@ -119,10 +113,7 @@ The next script produces 1D efficiency maps stacked in terms of generators as pd
 To run this script type in your terminal:
 
 ```
-
 python comb_eff.py <prefix> <bin_type= f or c>
-
-
 ```
 The prefix and bin_type are the same as were described before.
 
@@ -131,10 +122,7 @@ The final script 2d_maps.py produces pdfs of the 2D eta vs pt maps that were pro
 To run this script type in your terminal:
 
 ```
-
 python 2d_maps.py <prefix> <bin_type= f or c>
-
-
 ```
 
 ## Validation script
@@ -143,10 +131,7 @@ Use the script validation.py in order to determine if histograms in root files c
 To run this script type in your terminal:
 
 ```
-
 python validation.py <root file path>
-
-
 ```
 ##Create CDI
 Use the script create_CDI.py to build a CDI. If the calibration and finely binned files are not merged, the script will merge them with hadd. This merger can be done independently.
@@ -154,11 +139,9 @@ Use the script create_CDI.py to build a CDI. If the calibration and finely binne
 To run this script type in your terminal:
 
 ```
-
 python create_CDI.py <input root file> <config file> <output file name>
-
-
 ```
+
 ## CDI Validation script
 Use the validation_script.py to validate the smoothed CDI.
 
