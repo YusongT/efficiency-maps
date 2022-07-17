@@ -2,15 +2,16 @@
 
 ## Submit to the grid
 
-The following scripts produce the derivation histogram files and contain the config scripts necessary. These are located in the directory 'grid_scripts'.
+The directory 'grid_scripts' contains the scripts that produce the derivation histogram files and the config scripts for AnalysisTop.
 
-`config_*` are the config files.
+### `config_*` are the config files.
 
-`sample_list_*` contain the MC files that are of interest.
-Specify the samples in `sampleLists.py` as lists, the `sample_list_*` will be automatically generated.
+### `setup.sh` is the file that the user should run. It sets up the necessary environment, then runs `submit.py`, which takes the option from `sampleLists.py`.
+
+### `sampleLists.py` is the config file that the user should modify. 
 
 In `sampleLists.py` specify these:
-- samples, separated by campaigns.
+- samples, specify the name of the MC containers as lists (one list for each campaign), 3 files named `sample_list_*` that contain the name of the MC containers will be automatically generated.
 - `jetCol` can be "PFlow" or "VR".
 - set `runLocal` to be True if want to run locally, False if want to submit to the grid.
 - `userName` should be your username for submission to the Grid.
@@ -33,7 +34,9 @@ The jobs should be sent to the Grid for processing.
 (950208 is an example DSID)
 Then the DSID is probably not included in this file: `/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data`
 
-Download the file and add a dummy line to get around this error. This should not change the result. Also change a corresponding line in the config file(s).
+Download the file and add a dummy line to get around this error. 
+Put the file in the `grid_scripts` folder, then add line `TDPPath XSection-MC16-13TeV.data` in all config files.
+This should not change the result.
 
 2. `CP::TPileupReweighting... ERROR   Unrecognised channelNumber 950208 for periodNumber 284500`
 Then download the NTUP_PILEUP file correspond to your sample from the grid, then specify it in your config file (`PRWConfigFiles_FS` and `PRWConfigFiles_AF`). When you submit to the grid, you need to upload it to the grid, so specify the NTUP_PILEUP file (including the path) in your `sampleLists.py` (variable `pufile`).

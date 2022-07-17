@@ -1,6 +1,9 @@
 import os
 import sys
 from sampleLists import theParameters
+from tool_checkDSIDinXSec import checkDSID
+from tool_checkDSIDinXSec import addDSID
+from tool_changeFile import changeFile
 
 # helper function
 def splitPath(ds):
@@ -35,7 +38,7 @@ def assembleCommand(username,ds,config,runLocal) :
 		print ("Running locally")
 		tempTxtFile= open("tempSampleRunLocal.txt","w")
 		tempTxtFile.write(ds)
-		tempTxtFile.close()	
+		tempTxtFile.close()
 		com = "top-xaod "+config+" tempSampleRunLocal.txt"
 		oDS=assembleOutFileName(username,ds,runLocal)
 	else:
@@ -46,7 +49,8 @@ def assembleCommand(username,ds,config,runLocal) :
 		com += "--exec=\"top-xaod "+config+" in.txt\" "
 
 		#com += "--extFile="+CDIfile+" "
-		#com += "--extFile="+pufile+" "#Uncomment this if downloaded NTUP_PILEUP file by yourself
+		if pufile!="":
+			com += "--extFile="+pufile+" "
 		#com += "--nFiles=10 "
 
 		oDS=assembleOutFileName(username,ds,runLocal)
@@ -56,12 +60,14 @@ def assembleCommand(username,ds,config,runLocal) :
 	return com,oDS
 
 
-
+#------ ------ ------ ------
 # main()
+debug=False
 
 # read sample names, jet collection, runLocal, etc. from .py
-parameterList=theParameters()
-[mc16a, mc16d, mc16e, jetCol, runLocal, userName, version, CDIfile, pufiles, saveOutNames]=parameterList
+[mc16a, mc16d, mc16e, jetCol, runLocal, useDefaultXSection, userName, version, CDIfile, pufiles, saveOutNames, XSecFileName, localXSecFileName, DSIDs, generator]= theParameters()
+print("length: ",len(DSIDs))
+
 # write sample names in .txt files
 allSamples=[[mc16a,"sample_list_mc16a.txt"], [mc16d, "sample_list_mc16d.txt"], [mc16e,"sample_list_mc16e.txt"]]
 for campaign in allSamples:
@@ -71,11 +77,12 @@ for campaign in allSamples:
 		if i!=len(campaign[0])-1:
 			sampleTxtFile.write("\n")
 	sampleTxtFile.close()
-		
 
 #Create list holding sample and config file names
 samples = []
-for period in ["a","d","e"]:
+campaigns=["a","d","e"]
+for i in range(len(campaigns)):
+	period=campaigns[i]
 	if "PFlow" in jetCol:
 		config="config_mc16"+period+"_PFlow.txt"
 		suffix = ".PFlow.mc16"+period+"."+version
@@ -83,24 +90,68 @@ for period in ["a","d","e"]:
 		config="config_mc16"+period+"_VR.txt"
 		suffix = ".VR.mc16"+period+"."+version
 	# If there are multiple pile-up files, modify the next lines into the loop
-	if len(pufiles)!=0:
+	if len(pufiles)==1:
 		pufile=pufiles[0]
+	elif len(pufiles)==3:
+		pufile=pufiles[i]
 	else:
+		print("the option \"pufile\" should have either 1 or 3 elements (merge all NTUP_PILEUP, or use different ones for each campaign, not it has "+str(len(pufile))+"elements!\nmaking pufile=\" \"")
 		pufile=""
 
 	samplelist = "sample_list_mc16"+period+".txt"
 	samples.append([userName,suffix,samplelist,config,pufile])
 #print ("samples:",samples)
+# 3 elements for a, d, e respectively, one element looks like this:
+#['tiany', '.PFlow.mc16a.v1', 'sample_list_mc16a.txt', 'config_mc16a_PFlow.txt', '']
 
+useLocal=False
+if useDefaultXSection:
+	for DSID in DSIDs:
+		#print("checking if DSID "+str(DSID)+" is in the XSection file")
+		DSID=str(DSID)
+		alreadyIn=checkDSID(XSecFileName, DSID)
+		if not alreadyIn:
+			print("cannot use default XSection file!")
+			useLocal=True
+			break
+else:
+	useLocal=True
+
+if useLocal:
+	configFileList=[]
+	for aSample in samples:
+		#print("aSample: ",aSample)
+		configFileList.append(aSample[3])
+	#print(configFileList)
+	for DSID in DSIDs:
+		addDSID(localXSecFileName, str(DSID), generator)
+	#configFileList=["config_mc16a_PFlow_copy.txt", "config_mc16d_PFlow_copy.txt", "config_mc16e_PFlow_copy.txt"]
+	for aConfigFile in configFileList:
+		changeFile(aConfigFile,["# showering algorithm\n",1],"TDPPath "+localXSecFileName+"\n","modifying config file \""+aConfigFile+"\" to add local XSection file")
+
+# default pile-up reseighting tool, mc16a, mc16d, mc16e
+defaultPUfile=[
+"PRWConfigFiles_FS dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16a.FS.v2/prw.merged.root\nPRWConfigFiles_AF dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16a.AF.v2/prw.merged.root\nPRWLumiCalcFiles GoodRunsLists/data15_13TeV/20170619/PHYS_StandardGRL_All_Good_25ns_276262-284484_OflLumi-13TeV-008.root GoodRunsLists/data16_13TeV/20180129/PHYS_StandardGRL_All_Good_25ns_297730-311481_OflLumi-13TeV-009.root",
+
+"PRWConfigFiles_AF dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16d.AF.v2/prw.merged.root\nPRWConfigFiles_FS dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16d.FS.v2/prw.merged.root\nPRWActualMu_AF GoodRunsLists/data17_13TeV/20180619/physics_25ns_Triggerno17e33prim.actualMu.OflLumi-13TeV-010.root\nPRWActualMu_FS GoodRunsLists/data17_13TeV/20180619/physics_25ns_Triggerno17e33prim.actualMu.OflLumi-13TeV-010.root\nPRWLumiCalcFiles GoodRunsLists/data17_13TeV/20180619/physics_25ns_Triggerno17e33prim.lumicalc.OflLumi-13TeV-010.root",
+"PRWConfigFiles_FS dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16e.FS.v2/prw.merged.root\nPRWConfigFiles_AF dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16e.AF.v2/prw.merged.root\nPRWActualMu_FS GoodRunsLists/data18_13TeV/20190318/physics_25ns_Triggerno17e33prim.actualMu.OflLumi-13TeV-010.root\nPRWActualMu_AF GoodRunsLists/data18_13TeV/20190318/physics_25ns_Triggerno17e33prim.actualMu.OflLumi-13TeV-010.root\nPRWLumiCalcFiles GoodRunsLists/data18_13TeV/20190318/ilumicalc_histograms_None_348885-364292_OflLumi-13TeV-010.root"
+]
 
 outFiles= open(saveOutNames,"w")
-for sample in samples:
+for i in range(len(samples)):
+	sample=samples[i]
 	suffix    = sample[1] #".pflow.v0"
 	username  = sample[0] #os.getenv("USER")
 	inputlist = sample[2] #"sample_list_beam_spot.txt"
 	config    = sample[3] #"config_mc16e_Pflow.txt"
-	pufile = sample[4]
-	#print ("inputlist:",inputlist)
+	pufile    = sample[4]
+	#print ("sample:",sample)
+
+	if pufile!="":#TODO change "changeFile": check whether it's already like that first, if different, change
+		print("specified pufile! Changing config file to use the local one")
+		#changeFile(aConfigFile,["# showering algorithm\n",1],"TDPPath "+localXSecFileName+"\n","modifying config file \""+aConfigFile+"\" to add local XSection file")
+	else:
+		print(defaultPUfile[i])
 
 	dsList=open(inputlist,"r")
 	lines=dsList.readlines()
@@ -118,16 +169,18 @@ for sample in samples:
 		print ("Command:", command)
 
 		# ------ ------ ------ ------
-		os.system(command)# runs the command
+		if not debug:
+			os.system(command)# runs the command
 
+		#tidy up: if ran locally, change the output file name;
 		if runLocal and os.path.isfile("output.root"):
 			os.rename("output.root",oDS+".root")
 			print ("Output:",oDS+".root")
 		elif runLocal:
-			print ("Somehow running locally but no output.root file")
+			print ("Somehow running locally but no output.root file, maybe you are in debug mode?")
 		outFiles.write(oDS+"_output.root")
 		outFiles.write("\n")
 		print ("\n\n")
-outFiles.close()	
+outFiles.close()
 if runLocal:
 	os.remove("tempSampleRunLocal.txt")

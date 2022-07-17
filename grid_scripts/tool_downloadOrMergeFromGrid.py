@@ -10,38 +10,12 @@ import sys
 
 # the .txt file that contains names of datasets
 txtFileList=[
-#"outputFileNames600641_ljets_PFlow.txt"
-#"outputFileNames410472.txt"
-#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410472_dilep_PFlow/out_410472_a875.txt",
-#"outputFileNames_411320_411321_TSr2Coff.txt"
-#"outputFileNames_410648_410649_410470.txt"
-#"out_Sherpa2210_PFlow_dil.txt",
-#"out_Sherpa2210_PFlow_singlel.txt"
-#"out_Sherpa2211_PFlow_dil.txt",
-#"out_Sherpa2211_PFlow_singleL.txt"
-#"out_410471.txt",
-#"out_410471_s3126.txt",
-#"out_410472_s3126.txt",
-#"out_410648_410649.txt"
-"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410648_410649_Wt_PFlow/out_410648_410649.txt"
+"./NTUP_PILEUP_Sh2212.txt"
 ]
 
 # download to or merge from&to this folder
 pathList=[
-#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/"
-#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410472_dilep_PFlow/"
-#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410472_dilep_PFlow/",
-#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_411320_411321_TSr2Coff_PFlow/"
-
-#"/eos/user/t/tiany/public/effMapSamples/Sherpa2210_700122_700123_700124_PFlow/",
-#"/eos/user/t/tiany/public/effMapSamples/Sherpa2210_700122_700123_700124_PFlow/"
-#"/eos/user/t/tiany/public/effMapSamples/Sherpa2211_950253_950254_950255_PFlow",
-#"/eos/user/t/tiany/public/effMapSamples/Sherpa2211_950253_950254_950255_PFlow"
-#"PhPy8EG_410471_allhad_PFlow",
-#"PhPy8EG_410471_allhad_PFlow",
-#"PhPy8EG_410472_dilep_PFlow",
-#"PhPy8EG_410648_410649_Wt_PFlow"
-"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410648_410649_Wt_PFlow/"
+"./NTUP_PILEUP_Sh2212"
 ]
 
 # do you want to download these datesets?
@@ -50,16 +24,7 @@ downloadTorF=False
 mergeTorF=True
 
 mergeFileNameList=[#TODO: add .root if not specified
-#"PhPy8EG_TSr2Coff_600641_ljets.PFlow.root"
-#"PhPy8EG_410472_dil.PFlow.root"
-#"merged_PhPy8EG_PFlow_ttbar_dil_a875.root",
-#"PhPy8EG_411320_411321_TSr2Coff.PFlow.root"
-#"PhPy8EG_411320_411321_TSr2Coff.PFlow.root"
-#"merged_Sherpa2210_PFlow_dil.root",
-#"merged_Sherpa2210_PFlow_singlel.root"
-#"merged_Sherpa2211_PFlow_dil.root",
-#"merged_Sherpa2211_PFlow_singleL.root"
-"merged_PhPy8EG_PFlow_410648_410649_Wt_a875.root"
+"merged_NTUP_PILEUP_Sh2212.root.1"
 ]
 
 # ------ ------ def functions ------ ------
@@ -71,7 +36,7 @@ def cleanDatasetList(dsList):
 	for ds in dsList:
 		if "#" in ds :
 			continue
-		if ("mc" not in ds) or ("user." not in ds):
+		if ("mc" not in ds) or (("user." not in ds) and ("NTUP_PILEUP" not in ds)):
 			continue
 		ds=ds.replace("\n","")
 		ds=ds.replace("/","")
@@ -101,7 +66,10 @@ def downloadDatasets(dsList):
 def mergeDatasets(dsList,mergedFileName):
 	command="hadd "+mergedFileName
 	for ds in dsList:
-		command=command+" "+ds+"/*.root"
+		if "NTUP_PILEUP" in ds:
+			command=command+" "+ds+"/*.root.1"#extension of NTUP_PILEUP files is .root.1
+		else:
+			command=command+" "+ds+"/*.root"
 	print ("merging the downloaded datasets!\nhaddCommand:",command)
 	os.system(command)
 	print ("\n\n")
