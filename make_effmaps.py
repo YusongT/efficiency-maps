@@ -9,8 +9,6 @@ import os
 import json
 from ROOT import gStyle
 import glob
-from calibration_bins import CalibrationBinning
-from continuous_bins import continuous_bins
 
 
 mapsversion = sys.argv[1] #Name of config file

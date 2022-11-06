@@ -42,9 +42,9 @@ hc, histnamesc = readdir(maps,fc,k,rent) #Create dictionary of all the maps
 print (len(h)+len(hc))
 print ('-----------------------------')
 #Create respective directories for binned maps
-makedir('vr_maps_2D')
-makedir('vr_maps_2D',dir_type)
-dir = 'vr_maps_2D/'+dir_type
+makedir('eff_maps_2D')
+makedir('eff_maps_2D',dir_type)
+dir = 'eff_maps_2D/'+dir_type
 
 jetCols,taggers,workingPoints,flavours,sample_names,twbin_list = labels() #Get the names of labels
 b=0

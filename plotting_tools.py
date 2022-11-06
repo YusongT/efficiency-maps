@@ -151,6 +151,7 @@ def create_map(h,path_name,colours,sample_list,title,info,type):
         draw_tex(flav,tagger,wp,bin,twbin)
     else:
         draw_tex(flav,tagger,wp,bin)
+    leg.SetFillStyle(0)
     leg.Draw()
     if wp=='Continuous':
         saver(c,hname,type,tagger,jetcol,wp,flav,bin,twbin)
@@ -242,6 +243,7 @@ def create_ratio(h,path_name,colours,sample_list,title,info,type):
         draw_tex(flav,tagger,wp,bin,twbin)
     else:
         draw_tex(flav,tagger,wp,bin)
+    leg.SetFillStyle(0)
     leg.Draw()
     if wp=='Continuous':
         saver(r,hname,type,tagger,jetcol,wp,flav,bin,twbin)

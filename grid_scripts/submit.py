@@ -148,7 +148,7 @@ for i in range(len(samples)):
 	#print ("sample:",sample)
 
 	if pufile!="":#TODO change "changeFile": check whether it's already like that first, if different, change
-		print("specified pufile! Changing config file to use the local one")
+		print("specified pufile! Did you remember to change the config file to use the local one?")
 		#changeFile(aConfigFile,["# showering algorithm\n",1],"TDPPath "+localXSecFileName+"\n","modifying config file \""+aConfigFile+"\" to add local XSection file")
 	else:
 		print(defaultPUfile[i])

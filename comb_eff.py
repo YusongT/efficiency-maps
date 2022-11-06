@@ -25,8 +25,9 @@ def main():
 		bin_type = 'calibrated'
 		dir_type = 'calibration_binned'
 	#Create directories for efficiency maps
-	makedir('vr_eff_maps')
-	new_dir_type = makedir('vr_eff_maps',dir_type)
+	level1DirName='eff_maps'
+	makedir(level1DirName)
+	new_dir_type = makedir(level1DirName,dir_type)
 	makedir(new_dir_type,'eff_vs_pt')
 	makedir(new_dir_type,'eff_vs_eta')
 	makedir(new_dir_type,'ratio_pt')
@@ -49,17 +50,17 @@ def main():
 	colours = [
 	ROOT.kRed,      #PhPy8EG
 	ROOT.kBlue,     #Sherpa221
-	#ROOT.kGreen+1,  #PowhegHerwig7
+	ROOT.kGreen+1,  #PowhegHerwig7
 	ROOT.kPink+9,   #PowhegHerwig713
 	ROOT.kOrange+1, #aMcAtNloPy8EvtGen
 	ROOT.kTeal-2,   #AtNloHerwig7
 	ROOT.kMagenta+2 #Sh_N30NNLO
 	]
 	#Define directory names
-	pt_local = 'vr_eff_maps/'+dir_type+'/eff_vs_pt'
-	eta_local = 'vr_eff_maps/'+dir_type+'/eff_vs_eta'
-	ratio_pt = 'vr_eff_maps/'+dir_type+'/ratio_pt'
-	ratio_eta = 'vr_eff_maps/'+dir_type+'/ratio_eta'
+	pt_local = level1DirName+'/'+dir_type+'/eff_vs_pt'
+	eta_local = level1DirName+'/'+dir_type+'/eff_vs_eta'
+	ratio_pt = level1DirName+'/'+dir_type+'/ratio_pt'
+	ratio_eta = level1DirName+'/'+dir_type+'/ratio_eta'
 	#Get the current collections, taggers, workingpoints and taggers
 	jetCols,taggers,workingPoints,flavours,sample_names,twbin_list = labels()
 	#Create Plot Title

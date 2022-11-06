@@ -1,8 +1,6 @@
 import os
 import glob
 from itertools import product
-from calibration_bins import CalibrationBinning
-from continuous_bins import continuous_bins
 import json
 import sys
 from labels import *

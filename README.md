@@ -77,6 +77,11 @@ To run, do:
 ```
 source runFullyAutomated.sh
 ```
+### Troubleshooting
+#### Error ```AttributeError: module 'enum' has no attribute 'IntFlag'```
+Start from new terminal
+
+Reason of error unclear yet, the python version and root version was not different from that of a new terminal
 
 ## Config File Script
 The script `create_inputs_AT.py` creates the config file for the efficiency map production from derivations. Datasets to be used need to be manually added in the datasets dictionary, where the keys correspond with the generator. The histogram_dir points to the directory containing the datasets.

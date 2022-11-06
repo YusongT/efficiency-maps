@@ -1,7 +1,7 @@
 import os
 import sys
 
-# Before running this file, please do these setup or source setupDownload.sh
+# please do these setup or source tool_setupDownload.sh before running this code
 #setupATLAS
 #voms-proxy-init -voms atlas
 #lsetup rucio
@@ -10,12 +10,30 @@ import sys
 
 # the .txt file that contains names of datasets
 txtFileList=[
-"./NTUP_PILEUP_Sh2212.txt"
+#"/eos/user/t/tiany/public/effMapSamples/Sherpa2212_700660_700661_700662_PFlow/out_Sh2212_PFlow_mc16a.txt"
+#"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601356_601357/PhPy8EG_601356_601357_NTUP_PILEUP.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow/out_PhPy8EG_bRecoil.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow/out_PhPy8EG_bRecoil_dil.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow/out_PhPy8EG_bRecoil_ljets.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_411320_411321_TSr2Coff_PFlow/out_411320_TSr2Coff_PFlow_ljets.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_411320_411321_TSr2Coff_PFlow/out_411321_TSr2Coff_PFlow_dil.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/outputFileNames_600640_dil_PFlow.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/outputFileNames_600641_ljets_PFlow.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600638_600639_RbVaried_PFlow/out_600638_Rb_PFlow_dil.txt"
+"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600638_600639_RbVaried_PFlow/out_600639_Rb_PFlow_ljets.txt"
 ]
 
 # download to or merge from&to this folder
 pathList=[
-"./NTUP_PILEUP_Sh2212"
+#"/eos/user/t/tiany/public/effMapSamples/Sherpa2212_700660_700661_700662_PFlow/"
+#"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601356_601357/"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow/"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_411320_411321_TSr2Coff_PFlow/"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_411320_411321_TSr2Coff_PFlow/"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600638_600639_RbVaried_PFlow"
+"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600638_600639_RbVaried_PFlow"
 ]
 
 # do you want to download these datesets?
@@ -23,8 +41,17 @@ downloadTorF=False
 # do you want to merge the downloaded datasets?
 mergeTorF=True
 
-mergeFileNameList=[#TODO: add .root if not specified
-"merged_NTUP_PILEUP_Sh2212.root.1"
+mergeFileNameList=[#remember to include extension like .root
+#"merged_Sherpa2212_PFlow_mc16a.root"
+#"NTUP_PILEUP.root.1"
+#"merged_PhPy8EG_601356_601357_PFlow_dil.root"
+#"merged_PhPy8EG_601356_601357_PFlow_ljets.root"
+#"merged_PhPy8EG_411320_TSr2Coff_PFlow_ljets.root"
+#"merged_PhPy8EG_411321_TSr2Coff_PFlow_dil.root"
+#"merged_PhPy8EG_600640_TSr2CoffAndRb_PFlow_dil.root"
+#"merged_PhPy8EG_600641_TSr2CoffAndRb_PFlow_ljets.root"
+#"merged_PhPy8EG_600638_Rb_PFlow_dil.root"
+"merged_PhPy8EG_600639_Rb_PFlow_ljets.root"
 ]
 
 # ------ ------ def functions ------ ------
