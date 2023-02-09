@@ -152,7 +152,7 @@ for map_i in range(firstindex,lastindex):
 				efft = eff_cont.Clone('efft')
 				efft.GetZaxis().SetRange(bin_i+1,bin_i+1)
 				efft2d = efft.Project3D('yx')
-				Titlet = 'VR Eta vs Pt'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_'+tb+'_'+bins
+				Titlet = 'Eta vs Pt'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_'+tb+'_'+bins #title of hists in root file
 				efft2d.SetTitle(Titlet)
 				efft2d.GetXaxis().SetTitle('pt')
 				efft2d.GetYaxis().SetTitle('abseta')
@@ -163,7 +163,7 @@ for map_i in range(firstindex,lastindex):
 				for i in range(l_eta-1):
 					feffx = eff_cont.ProjectionX('px',i+1,i+1,bin_i+1,bin_i+1) #Choose 2D efficiency maps of pt range for specific eta bins
 					binx='eta={'+str(etabinning[i])+'-'+str(etabinning[i+1])+'}' #Create bin name
-					Titlex = 'VR Efficiency vs Pt'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+binx+'_'+tb
+					Titlex = 'Efficiency vs Pt'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+binx+'_'+tb #title of hists in root file
 					# print (Titlex)
 					feffx.SetTitle(Titlex)
 					feffx.GetYaxis().SetRangeUser(0.0,1.0)
@@ -176,7 +176,7 @@ for map_i in range(firstindex,lastindex):
 				for j in range(l_pt-1):
 					feffy = eff_cont.ProjectionY('py',j+1,j+1,bin_i+1,bin_i+1) #Choose 2D efficiency maps of eta range for specific pt bins
 					biny='pt={'+str(ptbinning[j])+'-'+str(ptbinning[j+1])+'}' #Create bin name
-					Titley = 'VR Efficiency vs Eta'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+biny+'_'+tb
+					Titley = 'Efficiency vs Eta'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+biny+'_'+tb #title of hists in root file
 					# print (Titley)
 					feffy.SetTitle(Titley)
 					feffy.GetYaxis().SetRangeUser(0.0,1.0)
@@ -190,7 +190,7 @@ for map_i in range(firstindex,lastindex):
 			for j in range(l_pt-1):
 				feffx = eff_t.ProjectionX('px',j+1,j+1) #Select efficiency vs tagweight
 				binx='pt={'+str(ptbinning[j])+'-'+str(ptbinning[j+1])+'}' #Pt bin
-				Titlex = 'VR Efficiency vs TW'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_'+binx
+				Titlex = 'Efficiency vs TW'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+'_'+binx #title of hists in root file
 				# print (Titley)
 				feffx.SetTitle(Titlex)
 				feffx.GetYaxis().SetRangeUser(0.0,1.0)
@@ -214,7 +214,7 @@ for map_i in range(firstindex,lastindex):
 			h_total = t_h[sample_name] #Total hits histogram
 			h_pass = p_h[sample_name] #Passed hits histogram
 			ht_clone = h_total.Clone('ht_clone')
-			Title0 = 'VR Total_'+tagger+'_'+wp+'_'+flav+'_'+sample_name
+			Title0 = 'Total_'+tagger+'_'+wp+'_'+flav+'_'+sample_name #title of hists in root file
 			# ht_clone.SetTitle(Title0)
 			bin0 = ht_clone.ProjectionX('px',0,-1)
 			entries = bin0.GetEntries()
@@ -229,7 +229,7 @@ for map_i in range(firstindex,lastindex):
 				bin0,'hist_'+str(Title0)+'_Eff',bins,tagger,jetcol,wp,flav,sample_name)
 			hp_clone = h_pass.Clone('hp_clone')
 			bin1 = hp_clone.ProjectionX('px',0,-1)
-			Title1 = 'VR Passed_'+tagger+'_'+wp+'_'+flav+'_'+sample_name
+			Title1 = 'Passed_'+tagger+'_'+wp+'_'+flav+'_'+sample_name #title of hists in root file
 			# bin1 = h_pass
 			bin1.SetTitle(Title1)
 			# bin1.GetXaxis().SetTitle('pt')
@@ -282,7 +282,7 @@ for map_i in range(firstindex,lastindex):
 			for i in range(l_eta-1):
 				feffx = eff.ProjectionX('px',i+1,i+1)
 				binx='eta={'+str(etabinning[i])+'-'+str(etabinning[i+1])+'}'
-				Titlex = 'VR Efficiency vs Pt'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+binx
+				Titlex = 'Efficiency vs Pt'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+binx #title of hists in root file
 				# print (Titlex)
 				feffx.SetTitle(Titlex)
 				feffx.GetYaxis().SetRangeUser(0.0,1.0)
@@ -297,7 +297,7 @@ for map_i in range(firstindex,lastindex):
 			for j in range(l_pt-1):
 				feffy = eff.ProjectionY('py',j+1,j+1)
 				biny='pt={'+str(ptbinning[j])+'-'+str(ptbinning[j+1])+'}'
-				Titley = 'VR Efficiency vs Eta'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+biny
+				Titley = 'Efficiency vs Eta'+'_'+tagger+'_'+wp+'_'+flav+'_'+sample_name+biny #title of hists in root file
 				# print (Titley)
 				feffy.SetTitle(Titley)
 				feffy.GetYaxis().SetRangeUser(0.0,1.0)
