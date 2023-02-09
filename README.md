@@ -2,15 +2,13 @@
 
 ## Submit to the grid
 
-The directory 'grid_scripts' contains the scripts that produce the derivation histogram files and the config scripts for AnalysisTop.
+The directory 'grid_scripts' contains the scripts that produce the derivation histogram files and the config scripts for AnalysisTop
 
-### `config_*` are the config files.
+### `config_*` are the config files
 
-### `setup.sh` is the file that the user should run. It sets up the necessary environment, then runs `submit.py`, which takes the option from `sampleLists.py`.
+### `sample_lists.py` is the config file that the user should modify
 
-### `sampleLists.py` is the config file that the user should modify. 
-
-In `sampleLists.py` specify these:
+Please specify these:
 - samples, specify the name of the MC containers as lists (one list for each campaign), 3 files named `sample_list_*` that contain the name of the MC containers will be automatically generated.
 - `jetCol` can be "PFlow" or "VR".
 - set `runLocal` to be True if want to run locally, False if want to submit to the grid.
@@ -20,11 +18,43 @@ In `sampleLists.py` specify these:
 - variable `pufiles` includes the Pile Up Reweighting root files if one is interested in including them. They are not included by default.
 - line 48, 49, 50 can be uncommented to attach a CDI file or pile-up reweighting file, or indicate the number of files that are to be ran over.
 
+### `setup_and_submit.sh` is the file that the user should run. It sets up the necessary environment, then runs `submit.py`, which takes the option from `sample_lists.py`.
+
+## Workflow
+
+1. Check which samples to use, decide whether to try locally or submit to the grid
+
+If try locally: 
+- Download a file from a sample
+(You will need your grid certificate and to enter your GRID pass phrase)
+Write sample name in tool_get_nrandom.sh, then do:
+
+```
+source setup_download.sh
+source tool_get_nrandom.sh
+```
+
+- Write in `sample_lists.py` the full path of the file in the list of its corresponding campaign e.g.
+```
+mc16a=[
+]
+mc16d=[
+]
+mc16e=[
+"/eos/user/t/tiany/public/effMapDerivations/mc16_13TeV.601357.PhPy8EG_A14_ttbar_hdamp258p75_Trec_dil.deriv.DAOD_FTAG1.e8433_e7400_a875_r10724_r10726_p5231/DAOD_FTAG1.29763140._000800.pool.root.1"
+]
+```
+Also fill in other parameters, e.g. `runLocal=True`
+- run
+```
+source setup_and_submit.sh
+```
+
 To send the job to the grid, simply do the following:
 
 ```
 cd grid_scripts/
-source setup.sh
+source setup_and_submit.sh
 ```
 
 The jobs should be sent to the Grid for processing.
@@ -39,7 +69,7 @@ Put the file in the `grid_scripts` folder, then add line `TDPPath XSection-MC16-
 This should not change the result.
 
 2. `CP::TPileupReweighting... ERROR   Unrecognised channelNumber 950208 for periodNumber 284500`
-Then download the NTUP_PILEUP file correspond to your sample from the grid, then specify it in your config file (`PRWConfigFiles_FS` and `PRWConfigFiles_AF`). When you submit to the grid, you need to upload it to the grid, so specify the NTUP_PILEUP file (including the path) in your `sampleLists.py` (variable `pufile`).
+Then download the NTUP_PILEUP file correspond to your sample from the grid, then specify it in your config file (`PRWConfigFiles_FS` and `PRWConfigFiles_AF`). When you submit to the grid, you need to upload it to the grid, so specify the NTUP_PILEUP file (including the path) in your `sample_lists.py` (variable `pufile`).
 
 ## Download and merge the outputs from the grid
 

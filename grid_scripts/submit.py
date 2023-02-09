@@ -1,8 +1,8 @@
 import os
 import sys
-from sampleLists import theParameters
-from tool_checkDSIDinXSec import checkDSID
-from tool_checkDSIDinXSec import addDSID
+from sample_lists import theParameters
+from tool_check_DSID_in_XSec import checkDSID
+from tool_check_DSID_in_XSec import addDSID
 from tool_changeFile import changeFile
 
 # helper function
@@ -66,7 +66,6 @@ debug=False
 
 # read sample names, jet collection, runLocal, etc. from .py
 [mc16a, mc16d, mc16e, jetCol, runLocal, useDefaultXSection, userName, version, CDIfile, pufiles, saveOutNames, XSecFileName, localXSecFileName, DSIDs, generator]= theParameters()
-print("length: ",len(DSIDs))
 
 # write sample names in .txt files
 allSamples=[[mc16a,"sample_list_mc16a.txt"], [mc16d, "sample_list_mc16d.txt"], [mc16e,"sample_list_mc16e.txt"]]
@@ -129,7 +128,7 @@ if useLocal:
 	for aConfigFile in configFileList:
 		changeFile(aConfigFile,["# showering algorithm\n",1],"TDPPath "+localXSecFileName+"\n","modifying config file \""+aConfigFile+"\" to add local XSection file")
 
-# default pile-up reseighting tool, mc16a, mc16d, mc16e
+# default pile-up reweighting tool, mc16a, mc16d, mc16e
 defaultPUfile=[
 "PRWConfigFiles_FS dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16a.FS.v2/prw.merged.root\nPRWConfigFiles_AF dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16a.AF.v2/prw.merged.root\nPRWLumiCalcFiles GoodRunsLists/data15_13TeV/20170619/PHYS_StandardGRL_All_Good_25ns_276262-284484_OflLumi-13TeV-008.root GoodRunsLists/data16_13TeV/20180129/PHYS_StandardGRL_All_Good_25ns_297730-311481_OflLumi-13TeV-009.root",
 
@@ -147,11 +146,11 @@ for i in range(len(samples)):
 	pufile    = sample[4]
 	#print ("sample:",sample)
 
-	if pufile!="":#TODO change "changeFile": check whether it's already like that first, if different, change
+	if pufile!="":#TODO change "changeFile": check whether it's already like that first, if different, change config file
 		print("specified pufile! Did you remember to change the config file to use the local one?")
 		#changeFile(aConfigFile,["# showering algorithm\n",1],"TDPPath "+localXSecFileName+"\n","modifying config file \""+aConfigFile+"\" to add local XSection file")
 	else:
-		print(defaultPUfile[i])
+		print("default PU file:",defaultPUfile[i])
 
 	dsList=open(inputlist,"r")
 	lines=dsList.readlines()
@@ -164,13 +163,15 @@ for i in range(len(samples)):
 		if "mc" not in ds and "valid" not in ds and "group" not in ds and "data" not in ds:
 			continue
 
-		print ("Dataset:", ds)
+		if runLocal:
+			print ("Dataset:", ds)
 		command,oDS=assembleCommand(username,ds.replace("\n",""),config,runLocal)
 		print ("Command:", command)
 
 		# ------ ------ ------ ------
 		if not debug:
 			os.system(command)# runs the command
+			#print("not executing command")
 
 		#tidy up: if ran locally, change the output file name;
 		if runLocal and os.path.isfile("output.root"):

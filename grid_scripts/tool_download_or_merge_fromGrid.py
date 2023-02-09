@@ -1,7 +1,7 @@
 import os
 import sys
 
-# please do these setup or source tool_setupDownload.sh before running this code
+# please do these setup or source setup_download.sh before running this code
 #setupATLAS
 #voms-proxy-init -voms atlas
 #lsetup rucio
@@ -20,7 +20,19 @@ txtFileList=[
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/outputFileNames_600640_dil_PFlow.txt"
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/outputFileNames_600641_ljets_PFlow.txt"
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600638_600639_RbVaried_PFlow/out_600638_Rb_PFlow_dil.txt"
-"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600638_600639_RbVaried_PFlow/out_600639_Rb_PFlow_ljets.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600638_600639_RbVaried_PFlow/out_600639_Rb_PFlow_ljets.txt"
+#2022-12-1
+#"out_ttbb_PhPy8_bzd5_NTUP_PILEUP.txt"
+#2022-12-18
+#"out_PhPy8EG_Trec.txt"
+#"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd5_601226_601227_PFlow/out_ttbb_PhPy8_bzd5.txt"
+#"out_ttbb_PhPy8_bzd5_v2.txt"
+#"out_ttbb_PhPy8_bzd5_v2_ljets.txt"
+#"out_ttbb_PhPy8_bzd5_v2_dilep.txt"
+#"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600791_600792_PFlow/out_ttbb_PhPy8_bzd2_NTUP_PILEUP.txt"
+#"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600737_600738_PFlow/out_ttbb_PhPy8_bzd2_dipoleRecoil_NTUP_PILEUP.txt"
+#"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600791_600792_PFlow/out_ttbb_PhPy8_bzd2.txt"
+"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow/out_ttbb_PhPy8_bzd2_dipoleRecoil.txt"
 ]
 
 # download to or merge from&to this folder
@@ -33,17 +45,24 @@ pathList=[
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/"
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/"
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600638_600639_RbVaried_PFlow"
-"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600638_600639_RbVaried_PFlow"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600638_600639_RbVaried_PFlow"
+#2022-12-1
+#"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd5_601226_601227_PFlow/"
+#2022-12-18 Trec for XSection branching ratio comparison; ttbb
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow_defaultXsec_woBranches/"
+#"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches/"
+#"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600791_600792_PFlow/"
+"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow/"
 ]
 
 # do you want to download these datesets?
-downloadTorF=False
+downloadTorF=1
 # do you want to merge the downloaded datasets?
-mergeTorF=True
+mergeTorF=1
 
 mergeFileNameList=[#remember to include extension like .root
-#"merged_Sherpa2212_PFlow_mc16a.root"
 #"NTUP_PILEUP.root.1"
+#"merged_Sherpa2212_PFlow_mc16a.root"
 #"merged_PhPy8EG_601356_601357_PFlow_dil.root"
 #"merged_PhPy8EG_601356_601357_PFlow_ljets.root"
 #"merged_PhPy8EG_411320_TSr2Coff_PFlow_ljets.root"
@@ -51,7 +70,14 @@ mergeFileNameList=[#remember to include extension like .root
 #"merged_PhPy8EG_600640_TSr2CoffAndRb_PFlow_dil.root"
 #"merged_PhPy8EG_600641_TSr2CoffAndRb_PFlow_ljets.root"
 #"merged_PhPy8EG_600638_Rb_PFlow_dil.root"
-"merged_PhPy8EG_600639_Rb_PFlow_ljets.root"
+#"merged_PhPy8EG_600639_Rb_PFlow_ljets.root"
+#2022-12-18
+#"merged_PhPy8EG_601356_601357_PFlow_defaultXsec_woBranches.root"
+#"merged_ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches.root"
+#"merged_ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches_ljets.root"
+#"merged_ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches_dilep.root"
+#"merged_ttbb_PhPy8_bzd2_600791_600792_PFlow.root"
+"merged_ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow.root"
 ]
 
 # ------ ------ def functions ------ ------
@@ -94,7 +120,7 @@ def mergeDatasets(dsList,mergedFileName):
 	command="hadd "+mergedFileName
 	for ds in dsList:
 		if "NTUP_PILEUP" in ds:
-			command=command+" "+ds+"/*.root.1"#extension of NTUP_PILEUP files is .root.1
+			command=command+" "+ds+"/*.root.1"#extension of NTUP_PILEUP files is .root.1, for some reason
 		else:
 			command=command+" "+ds+"/*.root"
 	print ("merging the downloaded datasets!\nhaddCommand:",command)
