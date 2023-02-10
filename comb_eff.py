@@ -61,7 +61,7 @@ def main():
 	eta_local = level1DirName+'/'+dir_type+'/eff_vs_eta'
 	ratio_pt = level1DirName+'/'+dir_type+'/ratio_pt'
 	ratio_eta = level1DirName+'/'+dir_type+'/ratio_eta'
-	#Get the current collections, taggers, workingpoints and taggers
+	#Get the jet collections, taggers, WPs, BCL or T, sample info and tw bins
 	jetCols,taggers,workingPoints,flavours,sample_names,twbin_list = labels()
 	#Create Plot Title
 	title1 = 'Efficiency vs Pt'
@@ -81,9 +81,10 @@ def main():
 		#	 break
 
 		#Make Eff vs Pt Plots
-		for i in range(l_eta-1):
+		for i in range(l_eta-1): #-1 because 1 range if 2 numbers
 			binx='eta={'+str(etabinning[i])+'-'+str(etabinning[i+1])+'}' #Select bins
 			if wp=='Continuous':
+				#e.g. DL1r ["[-100-0.665]","[0.665-2.195]","[2.195-3.245]","[3.245-4.565]","[4.565-100]"]
 				twbins = twbin_list[tagger] #Choose tag weight bins corresponding to taggers
 				for twbin in twbins:
 					info = [bin_type,tagger,jetcol,wp,flav,binx,twbin] #Information for maps
@@ -103,12 +104,12 @@ def main():
 				if b % 50 == 0:
 					print (b)
 
-		#Makre Eff vs Eta Plots
+		#Make Eff vs Eta Plots
 		for j in range(l_pt-1):
 			biny='pt={'+str(ptbinning[j])+'-'+str(ptbinning[j+1])+'}'
 			if wp=='Continuous':
 				for twbin in twbins:
-					info = [bin_type,tagger,jetcol,wp,flav,binx,twbin] #Information for maps
+					info = [bin_type,tagger,jetcol,wp,flav,biny,twbin] #Information for maps
 					pathname = '/'.join([bin_type,tagger,jetcol,wp,flav,biny,twbin]) #Dictionary key name
 					create_map(heta,pathname,colours,sample_names,title2,info,eta_local) #Create Efficiency Map
 					create_ratio(heta,pathname,colours,sample_names,title2,info,ratio_eta) #Create Efficiency Ratio
