@@ -32,7 +32,15 @@ txtFileList=[
 #"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600791_600792_PFlow/out_ttbb_PhPy8_bzd2_NTUP_PILEUP.txt"
 #"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600737_600738_PFlow/out_ttbb_PhPy8_bzd2_dipoleRecoil_NTUP_PILEUP.txt"
 #"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600791_600792_PFlow/out_ttbb_PhPy8_bzd2.txt"
-"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow/out_ttbb_PhPy8_bzd2_dipoleRecoil.txt"
+#"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow/out_ttbb_PhPy8_bzd2_dipoleRecoil.txt"
+#"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches/out_ttbb_PhPy8_bzd5_fastsim_NTUP_PILEUP.txt"
+#"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches/out_ttbb_PhPy8_bzd5_fastsim.txt"
+#"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601491_601497_PFlow/out_PhPy8EG_601491_601497_NTUP_PILEUP.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601491_601497_PFlow/out_PhPy8EG_601491_601497_PFlow.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601491_601497_PFlow/out_PhPy8EG_601491_601497_PFlow_dilep.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601491_601497_PFlow/out_PhPy8EG_601491_601497_PFlow_ljets.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/out_600666_ljets.txt"
+"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/out_600667_dilep.txt"
 ]
 
 # download to or merge from&to this folder
@@ -52,11 +60,14 @@ pathList=[
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow_defaultXsec_woBranches/"
 #"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches/"
 #"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600791_600792_PFlow/"
-"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow/"
+#"/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow/"
+#"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601491_601497_PFlow/"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601491_601497_PFlow/"
+"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/"
 ]
 
 # do you want to download these datesets?
-downloadTorF=1
+downloadTorF=0
 # do you want to merge the downloaded datasets?
 mergeTorF=1
 
@@ -77,7 +88,11 @@ mergeFileNameList=[#remember to include extension like .root
 #"merged_ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches_ljets.root"
 #"merged_ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches_dilep.root"
 #"merged_ttbb_PhPy8_bzd2_600791_600792_PFlow.root"
-"merged_ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow.root"
+#"merged_ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow.root"
+#"merged_ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches_fastsim.root"
+#"merged_PhPy8EG_601491_601497_PFlow_ljets.root"
+#"merged_PowhegHerwig721_600666_PFlow_ljets.root"
+"merged_PowhegHerwig721_600667_PFlow_dilep.root"
 ]
 
 # ------ ------ def functions ------ ------

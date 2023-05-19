@@ -18,7 +18,7 @@ infoAboutSamples=[
 #["Sherpa2211","950253","Sherpa2211","/eos/user/t/tiany/public/effMapSamples/Sherpa2211_VR_outputs/merged.Sherpa2211.VR.output.root"]
 
 # PFlow
-["PhPy8EG_nominal","410470","Pythia8EvtGen_nominal","/eos/user/t/tiany/public/effMapSamples/PhPy8EG.nominal.PFlow.output.root"],
+#["PhPy8EG_nominal","410470","Pythia8EvtGen_nominal","/eos/user/t/tiany/public/effMapSamples/PhPy8EG.nominal.PFlow.output.root"],
 #["PhPy8EG_s3126","410470","Pythia8EvtGen_s3126","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow/merged.PFlow.s3126.TOPQ1.root"],
 #["PhPy8EG_a875","410470","Pythia8EvtGen_a875","/eos/user/t/tiany/public/effMapSamples/PP8_410470_ttbar_PFlow/merged.PFlow.a875.TOPQ1.root"],
 #["PhPy8EG_8.244","950208","Pythia8EvtGen_8.244","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_950208_PFlow/merged.PP8.950208.PFlow.root"]
@@ -59,18 +59,24 @@ infoAboutSamples=[
 #["Sherpa2211_singleL","950253","Sherpa2211_singleL","/eos/user/t/tiany/public/effMapSamples/Sherpa2211_950253_950254_950255_PFlow/merged_Sherpa2211_PFlow_singleL.root"],
 #["Sherpa2211_dil","950255","Sherpa2211_dil","/eos/user/t/tiany/public/effMapSamples/Sherpa2211_950253_950254_950255_PFlow/merged_Sherpa2211_PFlow_dil.root"]
 #["Sherpa2212","700660","Sherpa2212","/eos/user/t/tiany/public/effMapSamples/Sherpa2212_700660_700661_700662_PFlow/merged_Sherpa2212_PFlow_all.root"],
-#["Sherpa2210","700122","Sherpa2210","/eos/user/t/tiany/public/effMapSamples/Sherpa2210_700122_700123_700124_PFlow/Sherpa2210.PFlow.output.root"]
+#["Sherpa2210","700122","Sherpa2210","/eos/user/t/tiany/public/effMapSamples/Sherpa2210_700122_700123_700124_PFlow/Sherpa2210.PFlow.output.root"],
+#2023-3
+#["Sherpa2210_BR","700122","Sherpa2210_BR","/eos/user/t/tiany/public/effMapSamples/Sherpa2210_700122_700123_700124_PFlow/merged_Sherpa2210_PFlow_BR.root"]
+["PowhegHerwig721","600666","Herwig721","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/merged.PowhegHerwig721.PFlow.output.root"],
+["PowhegHerwig721_BR","600666","Herwig721_BR","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/merged_PowhegHerwig721_600666_PFlow_BR.root"]
 
 #["Sherpa2210_mc16a","700122","Sherpa2210_mc16a","/eos/user/t/tiany/public/effMapSamples/Sherpa2210_700122_700123_700124_PFlow/merged.Sherpa2210.mc16a.PFlow.output.root"],
 #["Sherpa2211_mc16a","950253","Sherpa2211_mc16a","/eos/user/t/tiany/public/effMapSamples/Sherpa2211_950253_950254_950255_PFlow/merged.Sherpa2211.PFlow.output.root"],
 #["Sherpa2212_mc16a","700660","Sherpa2212_mc16a","/eos/user/t/tiany/public/effMapSamples/Sherpa2212_700660_700661_700662_PFlow/merged_Sherpa2212_PFlow_mc16a.root"]
 
 #2022-12 ttbb
-["PhPy8EG_ttbb_bzd5","601226","Pythia8EvtGen_ttbb_bzd5","/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches/merged_ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches.root"],
+#["PhPy8EG_ttbb_bzd5","601226","Pythia8EvtGen_ttbb_bzd5","/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches/merged_ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches.root"],
+#["PhPy8EG_ttbb_bzd5_fastsim","601226","Pythia8EvtGen_ttbb_bzd5_fastsim","/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches/merged_ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches_fastsim.root"],
 #["PhPy8EG_ttbb_ljets","601227","Pythia8EvtGen_ttbb_ljets","/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches/merged_ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches_ljets.root"],
 #["PhPy8EG_ttbb_dilep","601226","Pythia8EvtGen_ttbb_dilep","/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches/merged_ttbb_PhPy8_bzd5_601226_601227_PFlow_noBranches_dilep.root"],
-["PhPy8EG_ttbb_bzd2","600791","Pythia8EvtGen_ttbb_bzd2","/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600791_600792_PFlow/merged_ttbb_PhPy8_bzd2_600791_600792_PFlow.root"],
-["PhPy8EG_ttbb_bzd2_dipole","600737","Pythia8EvtGen_ttbb_bzd2_dipole","/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow/merged_ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow.root"],
+#["PhPy8EG_ttbb_bzd2","600791","Pythia8EvtGen_ttbb_bzd2","/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600791_600792_PFlow/merged_ttbb_PhPy8_bzd2_600791_600792_PFlow.root"],
+#["PhPy8EG_ttbb_bzd2_dipole","600737","Pythia8EvtGen_ttbb_bzd2_dipole","/eos/user/t/tiany/public/effMapSamples/ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow/merged_ttbb_PhPy8_bzd2_600737_600738_dipoleRecoil_PFlow.root"],
+#["PhPy8EG_pTHard","601491","Pythia8EvtGen_pTHard","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601491_601497_PFlow/merged_PhPy8EG_601491_601497_PFlow_BR.root"],
 ]
 
 

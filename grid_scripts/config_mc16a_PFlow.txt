@@ -12,15 +12,13 @@ PRWConfigFiles_FS dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16a.
 PRWConfigFiles_AF dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16a.AF.v2/prw.merged.root
 PRWLumiCalcFiles GoodRunsLists/data15_13TeV/20170619/PHYS_StandardGRL_All_Good_25ns_276262-284484_OflLumi-13TeV-008.root GoodRunsLists/data16_13TeV/20180129/PHYS_StandardGRL_All_Good_25ns_297730-311481_OflLumi-13TeV-009.root GoodRunsLists/data16_13TeV/20180129/PHYS_StandardGRL_All_Good_25ns_297730-311481_OflLumi-13TeV-009.root
 
-#PRWConfigFiles_FS /eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601356_601357/NTUP_PILEUP.root.1
-#PRWConfigFiles_AF /eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601356_601357/NTUP_PILEUP.root.1
-PRWConfigFiles_FS NTUP_PILEUP.root.1
-PRWConfigFiles_AF NTUP_PILEUP.root.1
+#PRWConfigFiles_FS NTUP_PILEUP.root.1
+#PRWConfigFiles_AF NTUP_PILEUP.root.1
 
 #BTagCDIPath xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root
 
 # showering algorithm
-#TDPPath XSection-MC16-13TeV.data
+TDPPath XSection-MC16-13TeV.data
 
 ElectronCollectionName Electrons
 MuonCollectionName Muons

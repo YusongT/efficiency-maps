@@ -1,5 +1,7 @@
 
 # ------ ------ samples ------ ------
+#saveOutNames: a file that stores the names of the output files
+#DSIDs:        a list of DSIDs for your sample. If they don't exist in the XSection file, add them in the local XSection file and use the local file
 '''
 mc16a=[
 ""
@@ -13,8 +15,6 @@ mc16e=[
 saveOutNames="out_.txt"
 DSIDs=[]
 '''
-#saveOutNames: a file that stores the names of the output files
-#DSIDs:        a list of DSIDs for your sample. If they don't exist in the XSection file, add them in the local XSection file and use the local file
 
 
 '''
@@ -127,6 +127,7 @@ DSIDs=[600791,600792]
 '''
 
 
+'''
 mc16a=[
 #"/eos/user/t/tiany/public/effMapDerivations/mc16_13TeV.600737.PhPy8EG_A14_NNPDF31_ttbb_4FS_pTdef1_semilep_recoil.deriv.DAOD_TOPQ1.e8332_a875_r9364_p4696/DAOD_TOPQ1.26446470._000053.pool.root.1"
 "mc16_13TeV.600737.PhPy8EG_A14_NNPDF31_ttbb_4FS_pTdef1_semilep_recoil.deriv.DAOD_TOPQ1.e8332_a875_r9364_p4696",
@@ -142,13 +143,69 @@ mc16e=[
 ]
 saveOutNames="out_ttbb_PhPy8_bzd2_dipoleRecoil.txt"
 DSIDs=[600737,600738]
+'''
+
+
+'''
+mc16a=[
+#"mc16_13TeV.601226.PhPy8_A14_NNPDF31_ttbb_4FS_bzd5_dilep.deriv.DAOD_TOPQ1.e8388_a875_r9364_p5003/DAOD_TOPQ1.28150507._000030.pool.root.1"
+"mc16_13TeV.601226.PhPy8_A14_NNPDF31_ttbb_4FS_bzd5_dilep.deriv.DAOD_TOPQ1.e8388_a875_r9364_p5003",
+"mc16_13TeV.601227.PhPy8_A14_NNPDF31_ttbb_4FS_bzd5_ljets.deriv.DAOD_TOPQ1.e8388_a875_r9364_p5003"
+]
+mc16d=[
+"mc16_13TeV.601226.PhPy8_A14_NNPDF31_ttbb_4FS_bzd5_dilep.deriv.DAOD_TOPQ1.e8388_a875_r10201_p5003",
+"mc16_13TeV.601227.PhPy8_A14_NNPDF31_ttbb_4FS_bzd5_ljets.deriv.DAOD_TOPQ1.e8388_a875_r10201_p5003"
+]
+mc16e=[
+"mc16_13TeV.601226.PhPy8_A14_NNPDF31_ttbb_4FS_bzd5_dilep.deriv.DAOD_TOPQ1.e8388_a875_r10724_p5003",
+"mc16_13TeV.601227.PhPy8_A14_NNPDF31_ttbb_4FS_bzd5_ljets.deriv.DAOD_TOPQ1.e8388_a875_r10724_p5003"
+]
+saveOutNames="out_ttbb_PhPy8_bzd5_fastsim.txt"
+DSIDs=[601226,601227]
+'''
+
+'''
+mc16a=[
+"mc16_13TeV.601491.PhPy8EG_A14_ttbar_pThard1_dil.deriv.DAOD_FTAG1.e8435_e7400_a875_r9364_r9315_p5173",
+"mc16_13TeV.601497.PhPy8EG_A14_ttbar_pThard1_singlelep.deriv.DAOD_FTAG1.e8435_e7400_a875_r9364_r9315_p5173"
+]
+mc16d=[
+"mc16_13TeV.601491.PhPy8EG_A14_ttbar_pThard1_dil.deriv.DAOD_FTAG1.e8435_e7400_a875_r10201_r10210_p5173",
+"mc16_13TeV.601497.PhPy8EG_A14_ttbar_pThard1_singlelep.deriv.DAOD_FTAG1.e8435_e7400_a875_r10201_r10210_p5173"
+]
+mc16e=[
+#"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601491_601497_PFlow/mc16_13TeV.601491.PhPy8EG_A14_ttbar_pThard1_dil.deriv.DAOD_FTAG1.e8435_e7400_a875_r10724_r10726_p5173/DAOD_FTAG1.31730047._000172.pool.root.1"
+"mc16_13TeV.601491.PhPy8EG_A14_ttbar_pThard1_dil.deriv.DAOD_FTAG1.e8435_e7400_a875_r10724_r10726_p5173",
+"mc16_13TeV.601497.PhPy8EG_A14_ttbar_pThard1_singlelep.deriv.DAOD_FTAG1.e8435_e7400_a875_r10724_r10726_p5173"
+]
+saveOutNames="out_PhPy8EG_601491_601497_PFlow.txt"
+DSIDs=[601491,601497]
+'''
+
+
+mc16a=[
+"/eos/user/t/tiany/public/effMapDerivations/PowhegHerwig721_600666_600667/mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_FTAG1.e8312_e7400_s3126_r9364_r9315_p4418_tid24392704_00/DAOD_FTAG1.24392704._000002.pool.root.1"
+#"mc16_13TeV.600666.PhH7EG_H7UE_tt_hdamp258p75_721_singlelep.deriv.DAOD_TOPQ1.e8312_s3126_r9364_p4514",
+#"mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_TOPQ1.e8312_s3126_r9364_p4514"
+]
+mc16d=[
+#"mc16_13TeV.600666.PhH7EG_H7UE_tt_hdamp258p75_721_singlelep.deriv.DAOD_TOPQ1.e8312_s3126_r10201_p4514",
+#"mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_TOPQ1.e8312_s3126_r10201_p4514"
+]
+mc16e=[
+#"mc16_13TeV.600666.PhH7EG_H7UE_tt_hdamp258p75_721_singlelep.deriv.DAOD_TOPQ1.e8312_s3126_r10724_p4514",
+#"mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_TOPQ1.e8312_s3126_r10724_p4514"
+]
+saveOutNames="out_600666_600667_PhH7EG_TOPQ1.txt"
+DSIDs=[600666,600667]
+
 
 
 # ------ ------ other parameters ------ ------
 jetCol="PFlow"#"VR"
-runLocal=False
+runLocal=True
 #TODO when the following option is True, check if DSID exist in /cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data, and modify config file automatically
-useDefaultXSection=True
+useDefaultXSection=False
 
 userName="tiany"# grid username
 version="v1"
@@ -157,8 +214,8 @@ version="v1"
 pufiles=[#if using default, write "" here
 #"./NTUP_PILEUP_Sh2212/merged_NTUP_PILEUP_Sh2212.root.1"
 #"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601356_601357/NTUP_PILEUP.root.1"
-"./NTUP_PILEUP.root.1"
-#""
+#"./NTUP_PILEUP.root.1"
+""
 ]
 
 # parameters that normally don't need to be changed: 

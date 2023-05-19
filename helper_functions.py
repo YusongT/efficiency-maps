@@ -38,11 +38,14 @@ def cdPath(thePath,homePath=os.getcwd()):
 		print ("folder",thePath,"does not exist, created!")
 
 
-def getOrMkdir (dir, name):
-    dirName = dir.Get(name)
+def getOrMkdir (theDir, name):
+    dirName = theDir.Get(name)
     if dirName:
         return dirName
-    return dir.mkdir(name)
+    else:
+        theDir.mkdir(name)
+        dirName=theDir.Get(name)
+    return dirName
 
 
 def create_3d_hist(hists,tagweightbinning,ptbinning,etabinning):
@@ -244,42 +247,58 @@ def makedir(dir, name = ''):
     return dir_name
 
 
-def save_plot_reg(plot,main,tagger,jetCol,wp,flav,sample,plotname):
+def save_plot_reg(plot,main,tagger,jetCol,wp,flav,sample,plotname,extension='.png'):
     tagger_dir = makedir(main,tagger)
     jetcol_dir = makedir(tagger_dir,jetCol)
     wp_dir = makedir(jetcol_dir,wp)
     flav_dir = makedir(wp_dir,flav)
     sample_dir = makedir(flav_dir,sample)
-    plot.SaveAs(sample_dir+'/'+plotname+'.png')
+    plot.SaveAs(sample_dir+'/'+plotname+extension)
 
-def save_plot_reg_cont(plot,main,tagger,jetCol,wp,flav,twbin,plotname):
+def save_plot_reg_cont(plot,main,tagger,jetCol,wp,flav,twbin,plotname,extension='.png'):
     tagger_dir = makedir(main,tagger)
     jetcol_dir = makedir(tagger_dir,jetCol)
     wp_dir = makedir(jetcol_dir,wp)
     flav_dir = makedir(wp_dir,flav)
     twbin_dir = makedir(flav_dir,twbin)
-    plot.SaveAs(flav_dir+'/'+plotname+'.png')
+    plot.SaveAs(flav_dir+'/'+plotname+extension)
 
-def save_plot(plot,main,tagger,jetCol,wp,flav,bin,plotname):
+def save_plot(plot,main,tagger,jetCol,wp,flav,bin,plotname,extension='.png'):
     tagger_dir = makedir(main,tagger)
     jetcol_dir = makedir(tagger_dir,jetCol)
     wp_dir = makedir(jetcol_dir,wp)
     flav_dir = makedir(wp_dir,flav)
     bin_dir = makedir(flav_dir,bin)
-    plot.SaveAs(bin_dir+'/'+plotname+'.png')
+    plot.SaveAs(bin_dir+'/'+plotname+extension)
 
-def save_plot_cont(plot,main,tagger,jetCol,wp,flav,bin,twbin,plotname):
+def save_plot_cont(plot,main,tagger,jetCol,wp,flav,bin,twbin,plotname,extension='.png'):
     tagger_dir = makedir(main,tagger)
     jetcol_dir = makedir(tagger_dir,jetCol)
     wp_dir = makedir(jetcol_dir,wp)
     flav_dir = makedir(wp_dir,flav)
     bin_dir = makedir(flav_dir,bin)
     twbin_dir = makedir(bin_dir,twbin)
-    plot.SaveAs(twbin_dir+'/'+plotname+'.png')
+    plot.SaveAs(twbin_dir+'/'+plotname+extension)
 
-def saver(plot,plotname,main,*args):
+def saver(plot,plotname,main,extension,*args):
     old_dir = makedir(main)
     for arg in args:
         new_dir = makedir(old_dir,arg)
         old_dir = new_dir
-    plot.SaveAs(old_dir+'/'+plotname+'.png')
+    plot.SaveAs(old_dir+'/'+plotname+extension)
+
+# also enters the inFile, and saves in outFile
+def get_hist(outFile, inFileName, dirName, histname):
+	infile = ROOT.TFile(inFileName,'read')
+	outFile.cd()
+	print ("dirName+/+str(histname): ",dirName+"/"+str(histname))
+	hist = infile.Get(dirName+"/"+str(histname)).Clone(dirName+"/"+str(histname))
+	#infile.Close()
+	return hist
+
+def scaleH(w, target_hist, hName):
+	target_clone = target_hist.Clone(hName)
+	target_clone.Sumw2();
+	target_clone.Scale(float(w))
+	return target_clone
+

@@ -154,10 +154,10 @@ def create_map(h,path_name,colours,sample_list,title,info,type):
     leg.SetFillStyle(0)
     leg.Draw()
     if wp=='Continuous':
-        saver(c,hname,type,tagger,jetcol,wp,flav,bin,twbin)
+        saver(c,hname,type,'.pdf',tagger,jetcol,wp,flav,bin,twbin)
         # save_plot_cont(c,type,tagger,jetcol,wp,flav,bin,twbin,hname)
     else:
-        saver(c,hname,type,tagger,jetcol,wp,flav,bin)
+        saver(c,hname,type,'.pdf',tagger,jetcol,wp,flav,bin)
         # save_plot(c,type,tagger,jetcol,wp,flav,bin,hname)
     del c
     del leg
@@ -246,10 +246,10 @@ def create_ratio(h,path_name,colours,sample_list,title,info,type):
     leg.SetFillStyle(0)
     leg.Draw()
     if wp=='Continuous':
-        saver(r,hname,type,tagger,jetcol,wp,flav,bin,twbin)
+        saver(r,hname,type,'.pdf',tagger,jetcol,wp,flav,bin,twbin)
         # save_plot_cont(r,type,tagger,jetcol,wp,flav,bin,twbin,hname)
     else:
-        saver(r,hname,type,tagger,jetcol,wp,flav,bin)
+        saver(r,hname,type,'.pdf',tagger,jetcol,wp,flav,bin)
         # save_plot(r,type,tagger,jetcol,wp,flav,bin,hname)
     del r
     del leg

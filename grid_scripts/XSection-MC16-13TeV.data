@@ -31,11 +31,12 @@
 
 ## ttbar Herwigh7.2.1 sample, see ANALYSISTO-1073
 #dummy values:
-600667  76.8763  1.1394  herwigpp713
-600666  76.8763  1.1394  herwigpp713
+#600667  76.8763  1.1394  herwigpp713
+#600666  76.8763  1.1394  herwigpp713
 #2022-1-31 real values:
-#600666 320.1 1.1392 herwigpp721
+600666 320.1 1.1392 herwigpp721
 #600667  76.8763  1.1394  herwigpp721
+600667	76.8763	1.1394	herwigpp721
 
 #Yusong's note: dummies
 950252       0               0     sherpa21
