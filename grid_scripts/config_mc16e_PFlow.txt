@@ -8,14 +8,14 @@ GRLFile data15_13TeV/20170619/physics_25ns_21.0.19.xml data16_13TeV/20180129/phy
 
 # pile-up reweighting - MC16e configuration, metadata determines which to use 
 # pile-up reweighting tool
-#PRWConfigFiles_FS dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16e.FS.v2/prw.merged.root
-#PRWConfigFiles_AF dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16e.AF.v2/prw.merged.root
+PRWConfigFiles_FS dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16e.FS.v2/prw.merged.root
+PRWConfigFiles_AF dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16e.AF.v2/prw.merged.root
 PRWActualMu_FS GoodRunsLists/data18_13TeV/20190318/physics_25ns_Triggerno17e33prim.actualMu.OflLumi-13TeV-010.root
 PRWActualMu_AF GoodRunsLists/data18_13TeV/20190318/physics_25ns_Triggerno17e33prim.actualMu.OflLumi-13TeV-010.root
 PRWLumiCalcFiles GoodRunsLists/data18_13TeV/20190318/ilumicalc_histograms_None_348885-364292_OflLumi-13TeV-010.root
 
-PRWConfigFiles_FS NTUP_PILEUP.root.1
-PRWConfigFiles_AF NTUP_PILEUP.root.1
+#PRWConfigFiles_FS NTUP_PILEUP.root.1
+#PRWConfigFiles_AF NTUP_PILEUP.root.1
 
 #BTagCDIPath xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root
 
@@ -66,14 +66,15 @@ BTaggingWP DL1:FixedCutBEff_60 DL1:FixedCutBEff_70 DL1:FixedCutBEff_77 DL1:Fixed
 DoTight MC
 DoLoose False
 
+#FilterBranches *
 FilterBranches backgroundFlags,el*,hasBadMuon,jet_DL1*,jet_isbtagged*,jet_*,mc*,met*,mu*,tjet*,r*,weight_bTagSF*,weight_indiv_*,weight_jvt*,weight_leptonSF*,weight_oldTrigger*,weight_pileup,weight_trackjet*
-#FilterPartonLevelBranches *
-FilterTrees truth
+FilterPartonLevelBranches *
+FilterTrees truth #did not work, truth tree still there
 
 UseAodMetaData True
 IsAFII False
 
-RedefineMCMCMap sherpa228:pythia8,herwigpp713:pythia8,herwig:pythia8,sherpa21:pythia8,herwigpp:pythia8,sherpa:pythia8,amcatnlopythia8:pythia8
+RedefineMCMCMap sherpa228:pythia8,herwigpp713:pythia8,herwig:pythia8,sherpa21:pythia8,herwigpp:pythia8,sherpa:pythia8,amcatnlopythia8:pythia8,herwigpp721:pythia8
 
 ########################
 ### basic selection with mandatory cuts for reco level

@@ -150,7 +150,7 @@ for i in range(len(samples)):
 		print("specified pufile! Did you remember to change the config file to use the local one?")
 		#changeFile(aConfigFile,["# showering algorithm\n",1],"TDPPath "+localXSecFileName+"\n","modifying config file \""+aConfigFile+"\" to add local XSection file")
 	else:
-		print("default PU file:",defaultPUfile[i])
+		print("used default PU file:",defaultPUfile[i])
 
 	dsList=open(inputlist,"r")
 	lines=dsList.readlines()

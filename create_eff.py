@@ -125,7 +125,11 @@ for map_i in range(firstindex,lastindex):
 			#print (h_total_nom)
 			h_ref = rebin2D('_ref',h_total_nom,ptbinning, etabinning)
 			h_t = rebin2D('_total',h_total,ptbinning, etabinning)
+			for h in pass_histograms:
+				print("Before------->",h.Print())
 			h_p = [ rebin2D('_pass'+str(sample_i)+'_'+str(bin_i),pass_histograms[bin_i],ptbinning, etabinning) for bin_i in range(5)]
+			for h in h_p:
+				print("After------->",h.Print())
 			weights = getWeights(h_ref,h_t)
 			h_total = applyWeights(weights,h_t)
 			h_pass =  [ applyWeights(weights,h_p_i) for h_p_i in h_p ]

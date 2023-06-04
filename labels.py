@@ -62,8 +62,15 @@ infoAboutSamples=[
 #["Sherpa2210","700122","Sherpa2210","/eos/user/t/tiany/public/effMapSamples/Sherpa2210_700122_700123_700124_PFlow/Sherpa2210.PFlow.output.root"],
 #2023-3
 #["Sherpa2210_BR","700122","Sherpa2210_BR","/eos/user/t/tiany/public/effMapSamples/Sherpa2210_700122_700123_700124_PFlow/merged_Sherpa2210_PFlow_BR.root"]
-["PowhegHerwig721","600666","Herwig721","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/merged.PowhegHerwig721.PFlow.output.root"],
-["PowhegHerwig721_BR","600666","Herwig721_BR","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/merged_PowhegHerwig721_600666_PFlow_BR.root"]
+#["PowhegHerwig721","600666","Herwig721","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/merged.PowhegHerwig721.PFlow.output.root"],
+#["PowhegHerwig721_BR","600666","Herwig721_BR","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/merged_PowhegHerwig721_600666_PFlow_BR.root"]
+#2023-5 trial to include XSec and sumWeight
+#["PowhegHerwig721_dilep","600666","Herwig721_dilep","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/user.tiany.600666.DAOD_TOPQ1.26688639._000258.pool.root.1.PFlow.mc16a.v1.root"],
+#["PowhegHerwig721_ljets","600667","Herwig721_ljets","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/user.tiany.600667.DAOD_FTAG1.24392704._000002.pool.root.1.PFlow.mc16a.v1.root"],
+#["PowhegHerwig721_dilep","600666","Herwig721_dilep","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/dilep_eg"],
+#["PowhegHerwig721_ljets","600667","Herwig721_ljets","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/ljets_eg"],
+["PowhegHerwig721_dilep","600666","Herwig721_dilep","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/v4_dilep/"],
+["PowhegHerwig721_ljets","600667","Herwig721_ljets","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/v4_ljets/"],
 
 #["Sherpa2210_mc16a","700122","Sherpa2210_mc16a","/eos/user/t/tiany/public/effMapSamples/Sherpa2210_700122_700123_700124_PFlow/merged.Sherpa2210.mc16a.PFlow.output.root"],
 #["Sherpa2211_mc16a","950253","Sherpa2211_mc16a","/eos/user/t/tiany/public/effMapSamples/Sherpa2211_950253_950254_950255_PFlow/merged.Sherpa2211.PFlow.output.root"],

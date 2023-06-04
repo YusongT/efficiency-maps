@@ -68,6 +68,12 @@ Download the file and add a dummy line to get around this error.
 Put the file in the `grid_scripts` folder, then add line `TDPPath XSection-MC16-13TeV.data` in all config files.
 This should not change the result.
 
+Above isn't an ideal solution: the result is indeed not changed, but this is because this framework is not dealing with the branching ratio of dilep and ljets samples correctly. Now work is ongoing to change this.
+
+Another possibility of this error, which happened to e.g. this DSID (now fixed in the config file):
+```ERROR:TopDataPreparation: The DSID 600667 does not have a showering algorithm defined!!! This is needed for MC/MC SF!!! ---> EXIT.```
+This was solved by overwriting the showering algorithm "herwigpp721".
+
 2. `CP::TPileupReweighting... ERROR   Unrecognised channelNumber 950208 for periodNumber 284500`
 Then download the NTUP_PILEUP file correspond to your sample from the grid, then specify it in your config file (`PRWConfigFiles_FS` and `PRWConfigFiles_AF`). When you submit to the grid, you need to upload it to the grid, so specify the NTUP_PILEUP file (including the path) in your `sample_lists.py` (variable `pufile`).
 

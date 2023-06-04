@@ -44,7 +44,7 @@ def main():
 	heta,names_eta = readdir(maps,feta,k,rent)
 	hpt,names_pt = readdir(maps,fpt,k,rent)
 	#Print out total amount of histograms
-	print (len(heta)+len(hpt))
+	print ("total #of hists:",len(heta)+len(hpt))
 	print ('-----------------------------')
 	#Colours for generators
 	colours = [

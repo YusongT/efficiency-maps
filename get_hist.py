@@ -1,6 +1,7 @@
 import ROOT
 from array import array
 import math
+import os
 
 def validation(hist,histname):
 	nbinsx = hist.GetXaxis().GetNbins()
@@ -59,14 +60,103 @@ def load_hist_list(outputfile, hist_list):
 		h_list[0].Add(h_list[idx])
 	return h_list[0]
 
+# below are modifications for taking XSec into account
+def get_xsec(dsid):
+    """
+    Read the cross section and kfactor of the sample based on TopDataPreparation file
+    using the DSID.
 
+    Args
+    ----
+        dsid:
+            ATLAS dataset identifier of the sample
+
+    Returns:
+        xsec:
+            Cross section of the sample
+        kfactor:
+            k-factor of the sample
+
+    """
+    # TODO might need to be adjusted at some point
+    with open(
+        "/eos/user/t/tiany/efficiency-maps/grid_scripts/XSection-MC16-13TeV.data", "r"
+        #"/home/users/e/ehrke/XSection-MC15-13TeV.data", "r"
+    ) as txtfile:
+        full_file = txtfile.readlines()
+
+    for line in full_file:
+        trimmed = " ".join(line.split()).split()
+        if len(trimmed) > 0:
+            if trimmed[0] == str(dsid):
+                xsec = float(trimmed[1])
+                kfactor = float(trimmed[2])
+
+    return xsec * kfactor
+
+
+# Constant luminosity values used for the different MC campaigns
+LUMI_1516 = 36207.66
+LUMI_17 = 44307.4
+LUMI_18 = 58450.1
+
+
+#original load_hist
 def load_hist(outputfile,filename,histname,hist_index):
+	print ("fdibello -------------------------------------->", filename)
+	hist_final = None
+	for i, filen in enumerate(os.listdir(filename)):
+		print(filen)
+		print("filen printed")
+		idx = -1
+		n_entries = 0
+		hist_int = None
+		xsec = 0
+		sum_of_weights = 0
+		f = os.path.join(filename, filen)
+		isFolfer = os.path.isdir(f)
+		if isFolfer:
+			idx = idx + 1
+			for idx1,subF in enumerate(os.listdir(f)):
+				idx = idx + 1
+				f_f = os.path.join(f, subF)
+				infile = ROOT.TFile(f_f,'read')
+				outputfile.cd()
+				if idx == 1:
+					hist_int = infile.Get(str(histname)).Clone('hint_'+str(hist_index))
+					# hist_int.Sumw2()
+					print ("******************************** start histos: ",f_f,histname)
+				else:
+					hist = infile.Get(str(histname)).Clone('hint_'+str(hist_index))
+					hist_int.Add(hist)
+				dsid = -1
+				for event in infile.sumWeights:
+					sum_of_weights += event.totalEventsWeighted
+					dsid = event.dsid
+				xsec = get_xsec(dsid)
+			if "_r9364_" in filen:
+				lumi = LUMI_1516
+			elif "_r10201_" in filen:
+				lumi = LUMI_17
+			elif "_r10724_" in filen:
+				lumi = LUMI_18
+			hist_int.Scale(xsec * lumi / sum_of_weights)
+			if hist_final is None and hist_int is not None:
+				hist_final = hist_int.Clone('h' + str(hist_index))
+				# hist_final.Sumw2()
+			else:
+				hist_final.Add(hist_int)
+
+	return hist_final
+
+'''
 	infile = ROOT.TFile(filename,'read')
 	outputfile.cd()
 	print ("histname: ",histname)
 	hist = infile.Get(str(histname)).Clone('h_'+str(hist_index))
 	# validation(hist,histname)
 	return hist
+'''
 
 def get_hists(outputfile, config):
 

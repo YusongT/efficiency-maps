@@ -184,17 +184,18 @@ DSIDs=[601491,601497]
 
 
 mc16a=[
-"/eos/user/t/tiany/public/effMapDerivations/PowhegHerwig721_600666_600667/mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_FTAG1.e8312_e7400_s3126_r9364_r9315_p4418_tid24392704_00/DAOD_FTAG1.24392704._000002.pool.root.1"
-#"mc16_13TeV.600666.PhH7EG_H7UE_tt_hdamp258p75_721_singlelep.deriv.DAOD_TOPQ1.e8312_s3126_r9364_p4514",
-#"mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_TOPQ1.e8312_s3126_r9364_p4514"
+#"/eos/user/t/tiany/public/effMapDerivations/PowhegHerwig721_600666_600667/mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_FTAG1.e8312_e7400_s3126_r9364_r9315_p4418_tid24392704_00/DAOD_FTAG1.24392704._000002.pool.root.1"
+#"/eos/user/t/tiany/public/effMapDerivations/PowhegHerwig721_600666_600667/mc16_13TeV.600666.PhH7EG_H7UE_tt_hdamp258p75_721_singlelep.deriv.DAOD_TOPQ1.e8312_s3126_r9364_p4514/DAOD_TOPQ1.26688639._000258.pool.root.1"
+"mc16_13TeV.600666.PhH7EG_H7UE_tt_hdamp258p75_721_singlelep.deriv.DAOD_TOPQ1.e8312_s3126_r9364_p4514",
+"mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_TOPQ1.e8312_s3126_r9364_p4514"
 ]
 mc16d=[
-#"mc16_13TeV.600666.PhH7EG_H7UE_tt_hdamp258p75_721_singlelep.deriv.DAOD_TOPQ1.e8312_s3126_r10201_p4514",
-#"mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_TOPQ1.e8312_s3126_r10201_p4514"
+"mc16_13TeV.600666.PhH7EG_H7UE_tt_hdamp258p75_721_singlelep.deriv.DAOD_TOPQ1.e8312_s3126_r10201_p4514",
+"mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_TOPQ1.e8312_s3126_r10201_p4514"
 ]
 mc16e=[
-#"mc16_13TeV.600666.PhH7EG_H7UE_tt_hdamp258p75_721_singlelep.deriv.DAOD_TOPQ1.e8312_s3126_r10724_p4514",
-#"mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_TOPQ1.e8312_s3126_r10724_p4514"
+"mc16_13TeV.600666.PhH7EG_H7UE_tt_hdamp258p75_721_singlelep.deriv.DAOD_TOPQ1.e8312_s3126_r10724_p4514",
+"mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_TOPQ1.e8312_s3126_r10724_p4514"
 ]
 saveOutNames="out_600666_600667_PhH7EG_TOPQ1.txt"
 DSIDs=[600666,600667]
@@ -203,7 +204,7 @@ DSIDs=[600666,600667]
 
 # ------ ------ other parameters ------ ------
 jetCol="PFlow"#"VR"
-runLocal=True
+runLocal=False
 #TODO when the following option is True, check if DSID exist in /cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data, and modify config file automatically
 useDefaultXSection=False
 
@@ -221,7 +222,7 @@ pufiles=[#if using default, write "" here
 # parameters that normally don't need to be changed: 
 XSecFileName = "/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data"
 localXSecFileName = "XSection-MC16-13TeV.data"
-generator="pythia"
+generator="pythia8"
 #CDIfile ="xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root"#TODO this may not work yet
 CDIfile =""
 
