@@ -72,7 +72,14 @@ Above isn't an ideal solution: the result is indeed not changed, but this is bec
 
 Another possibility of this error, which happened to e.g. this DSID (now fixed in the config file):
 ```ERROR:TopDataPreparation: The DSID 600667 does not have a showering algorithm defined!!! This is needed for MC/MC SF!!! ---> EXIT.```
-This was solved by overwriting the showering algorithm "herwigpp721".
+
+This was solved by overwriting the showering algorithm "herwigpp721". 
+
+!!! Not by adding
+```
+RedefineMCMCMap sherpa228:pythia8,herwigpp713:pythia8,herwig:pythia8,sherpa21:pythia8,herwigpp:pythia8,sherpa:pythia8,amcatnlopythia8:pythia8,herwigpp721:pythia8
+```
+into the config files. This didn't work for some reason. But by using local XSection-MC16-13TeV.data file, and change the entry directly, e.g.: ```600666 320.1 1.1392 pythia8``` instead of ```600666 320.1 1.1392 herwigpp721``` as in default.
 
 2. `CP::TPileupReweighting... ERROR   Unrecognised channelNumber 950208 for periodNumber 284500`
 Then download the NTUP_PILEUP file correspond to your sample from the grid, then specify it in your config file (`PRWConfigFiles_FS` and `PRWConfigFiles_AF`). When you submit to the grid, you need to upload it to the grid, so specify the NTUP_PILEUP file (including the path) in your `sample_lists.py` (variable `pufile`).
