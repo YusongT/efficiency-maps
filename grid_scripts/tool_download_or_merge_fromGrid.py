@@ -41,7 +41,12 @@ txtFileList=[
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601491_601497_PFlow/out_PhPy8EG_601491_601497_PFlow_ljets.txt"
 #"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/out_600666_ljets.txt"
 #"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/out_600667_dilep.txt"
-"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1/out_600666_600667_PhH7EG_TOPQ1.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/out_600666_600667_PhH7EG_TOPQ1.txt"
+#"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601785_ttbar_dip_rec_PFlow/out_601785_601786_NTUP_PILEUP.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601785_ttbar_dip_rec_PFlow/out_PhPy8EG_601785_601786_ttbar_dip_rec.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_TOPQ1_ttHbb_nominal/out_410470_ttHbb_nominal.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_files/out_600666_600667_PhH7EG_TOPQ1_v1_dilep.txt"
+"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_files/out_600666_600667_PhH7EG_TOPQ1_v1_ljets_mc16a.txt"
 ]
 
 # download to or merge from&to this folder
@@ -65,11 +70,16 @@ pathList=[
 #"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601491_601497_PFlow/"
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601491_601497_PFlow/"
 #"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/"
-"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1/"
+#"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1/"
+#"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601785_ttbar_dip_rec_PFlow/"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601785_ttbar_dip_rec_PFlow/"
+#"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_TOPQ1_ttHbb_nominal/TOPQ1_v2/"
+#"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_dilep/"
+"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_ljets/"
 ]
 
 # do you want to download these datesets?
-downloadTorF=1
+downloadTorF=0
 # do you want to merge the downloaded datasets?
 mergeTorF=1
 
@@ -95,7 +105,10 @@ mergeFileNameList=[#remember to include extension like .root
 #"merged_PhPy8EG_601491_601497_PFlow_ljets.root"
 #"merged_PowhegHerwig721_600666_PFlow_ljets.root"
 #"merged_PowhegHerwig721_600667_PFlow_dilep.root"
-"merged_PowhegHerwig721_600666_600667_PFlow_TOPQ1.root"
+#"merged_PowhegHerwig721_600666_600667_PFlow_TOPQ1.root"
+#"mergedNotNeeded.root"
+#"merged_PhPy8EG_410470_ttbar_ttHbbNominal_PFlow.root"
+"merged_PowhegHerwig721_600666_600667_PFlow_TOPQ1_ljets_mc16a.root"
 ]
 
 # ------ ------ def functions ------ ------

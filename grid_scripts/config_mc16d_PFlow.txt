@@ -15,13 +15,13 @@ PRWActualMu_AF GoodRunsLists/data17_13TeV/20180619/physics_25ns_Triggerno17e33pr
 PRWActualMu_FS GoodRunsLists/data17_13TeV/20180619/physics_25ns_Triggerno17e33prim.actualMu.OflLumi-13TeV-010.root
 PRWLumiCalcFiles GoodRunsLists/data17_13TeV/20180619/physics_25ns_Triggerno17e33prim.lumicalc.OflLumi-13TeV-010.root
 
-#PRWConfigFiles_FS NTUP_PILEUP.root.1
-#PRWConfigFiles_AF NTUP_PILEUP.root.1
+PRWConfigFiles_FS NTUP_PILEUP.root.1
+PRWConfigFiles_AF NTUP_PILEUP.root.1
 
 #BTagCDIPath xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root
 
 # showering algorithm
-TDPPath XSection-MC16-13TeV.data
+#TDPPath XSection-MC16-13TeV.data
 
 ElectronCollectionName Electrons
 MuonCollectionName Muons
@@ -68,7 +68,7 @@ DoTight MC
 DoLoose False
 
 #FilterBranches *
-FilterBranches backgroundFlags,el*,hasBadMuon,jet_DL1*,jet_isbtagged*,jet_*,mc*,met*,mu*,tjet*,r*,weight_bTagSF*,weight_indiv_*,weight_jvt*,weight_leptonSF*,weight_oldTrigger*,weight_pileup,weight_trackjet*
+FilterBranches backgroundFlags,el*,hasBadMuon,jet_DL1*,jet_e,jet_isbtagged*,jet_jvt,mc*,met*,mu*,tjet*,r*,weight_bTagSF*,weight_indiv_*,weight_jvt*,weight_leptonSF*,weight_oldTrigger*,weight_pileup,weight_trackjet*
 FilterPartonLevelBranches *
 
 UseAodMetaData True

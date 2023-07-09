@@ -86,9 +86,10 @@ Then download the NTUP_PILEUP file correspond to your sample from the grid, then
 
 ## Download and merge the outputs from the grid
 
-1. in `downloadResults.py`, specify the .txt files that contains the name of the output files (you can either write these .txt files by yourself, or they might have been automatically generated when you submitted the jobs), whether you want to download them and merge them, the path that you would like to download the files to, the name for the merged file.
+1. source setup_download.sh
+2. in `tool_download_or_merge_fromGrid.py`, specify the .txt files that contains the name of the output files (you can either write these .txt files by yourself, or they might have been automatically generated when you submitted the jobs), whether you want to download them and merge them, the path that you would like to download the files to, the name for the merged file.
 
-2. source setupDownload.sh
+```python3 tool_download_or_merge_fromGrid.py```
 
 # Description of Efficiency Map Production Script
 

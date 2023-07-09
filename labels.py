@@ -69,8 +69,14 @@ infoAboutSamples=[
 #["PowhegHerwig721_ljets","600667","Herwig721_ljets","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/user.tiany.600667.DAOD_FTAG1.24392704._000002.pool.root.1.PFlow.mc16a.v1.root"],
 #["PowhegHerwig721_dilep","600666","Herwig721_dilep","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/dilep_eg"],
 #["PowhegHerwig721_ljets","600667","Herwig721_ljets","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/ljets_eg"],
-["PowhegHerwig721_dilep","600666","Herwig721_dilep","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/v4_dilep/"],
-["PowhegHerwig721_ljets","600667","Herwig721_ljets","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/v4_ljets/"],
+#["PowhegHerwig721_dilep","600666","Herwig721_dilep","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/v4_dilep/"],
+#["PowhegHerwig721_ljets","600667","Herwig721_ljets","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/v4_ljets/"],
+["PhPy8EG","410470","Pythia8EvtGen","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_TOPQ1_ttHbb_nominal/TOPQ1_v2/"],
+["PhH721","600666","Herwig721","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1/"],
+["PhPy8EG_dip_rec","601785","Pythia8EvtGen_dip_rec","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601785_ttbar_dip_rec_PFlow/TOPQ1_v2/"],
+#["PhH721_old","600666","Herwig721_old","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/merged.PowhegHerwig721.PFlow.output.root"],
+#["PhH721_noNegMCWeight","600666","Herwig721_noNegMCWeight","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/FTAG1_v4/"],
+#["PhPy8EG_s3126","410470","Pythia8EvtGen_s3126","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_s3126/"],#nonallhad
 
 #["Sherpa2210_mc16a","700122","Sherpa2210_mc16a","/eos/user/t/tiany/public/effMapSamples/Sherpa2210_700122_700123_700124_PFlow/merged.Sherpa2210.mc16a.PFlow.output.root"],
 #["Sherpa2211_mc16a","950253","Sherpa2211_mc16a","/eos/user/t/tiany/public/effMapSamples/Sherpa2211_950253_950254_950255_PFlow/merged.Sherpa2211.PFlow.output.root"],

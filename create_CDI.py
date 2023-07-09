@@ -10,7 +10,7 @@ inputfilename = sys.argv[1]
 configfile = sys.argv[2]
 outputfile_name = sys.argv[3]
 
-print "os.path.exists(inputfilename)",os.path.exists(inputfilename)
+print ("os.path.exists(inputfilename)",os.path.exists(inputfilename))
 if not os.path.exists(inputfilename):
 	#fin = 'hadd %s calibrated/%s finely/%s'%(inputfilename,inputfilename,inputfilename)
 	fin = 'hadd %s calibration_binned/%s finely_binned/%s'%(inputfilename,inputfilename,inputfilename)
@@ -51,12 +51,12 @@ for map_i in range(len(listofmaps)):
 			link = 'finely_binned'
 			isRef = False
 		for sample_i, sample_name in enumerate(samplelist):
-			print '%s_%s_%s_%s_%s'%(tagger,wp,flav,sample_name,binning)
+			print ('%s_%s_%s_%s_%s'%(tagger,wp,flav,sample_name,binning))
 			outfile = ROOT.TFile(outputfile_name,'update')
 
 			if sample_name == 'PhPy8EG':
 				defaultSample = True
-				print 'Here'
+				print ('Here')
 			else:
 				defaultSample = False
 
@@ -65,7 +65,7 @@ for map_i in range(len(listofmaps)):
 
 			#Extract histogram from file and process into a CDI
 			hname = ('hist_%s_%s_%s_%s_%s_Eff')%(tagger,wp,flav,sample_name,binning)
-			print hname
+			print (hname)
 			h = inputfile.Get(binning+'/'+tagger+'/'+jetcol+'/'+wp+'/'+flav+'/'+sample_name+'/'+hname)
 			if not h:
 				outfile.Close()
@@ -78,11 +78,11 @@ for map_i in range(len(listofmaps)):
 			cnt.setResult(h)
 			cnt.setComment('efficiencies from sample '+sample_id)
 			cnt.restrictToRange(True)
-	 		if "Con" in wp: cnt.setInterpolated(False)
-	 		else: cnt.setInterpolated(True)
+			if "Con" in wp: cnt.setInterpolated(False)
+			else: cnt.setInterpolated(True)
 			cnt.setHadronisation(hadron)
 
-			print jetcol, flav, wp, tagger
+			print (jetcol, flav, wp, tagger)
 			Analysis.addContainer(cnt, outfile, tagger, jetcol, wp, flav_name, sample_id+end, isRef)
 
 			#if this is the default sample, create another copy of the eff map named default_Eff

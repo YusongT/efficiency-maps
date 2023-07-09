@@ -183,6 +183,7 @@ DSIDs=[601491,601497]
 '''
 
 
+'''
 mc16a=[
 #"/eos/user/t/tiany/public/effMapDerivations/PowhegHerwig721_600666_600667/mc16_13TeV.600667.PhH7EG_H7UE_tt_hdamp258p75_721_dil.deriv.DAOD_FTAG1.e8312_e7400_s3126_r9364_r9315_p4418_tid24392704_00/DAOD_FTAG1.24392704._000002.pool.root.1"
 #"/eos/user/t/tiany/public/effMapDerivations/PowhegHerwig721_600666_600667/mc16_13TeV.600666.PhH7EG_H7UE_tt_hdamp258p75_721_singlelep.deriv.DAOD_TOPQ1.e8312_s3126_r9364_p4514/DAOD_TOPQ1.26688639._000258.pool.root.1"
@@ -199,24 +200,55 @@ mc16e=[
 ]
 saveOutNames="out_600666_600667_PhH7EG_TOPQ1.txt"
 DSIDs=[600666,600667]
+'''
 
 
+'''
+mc16a=[
+"mc16_13TeV.410470.PhPy8EG_A14_ttbar_hdamp258p75_nonallhad.deriv.DAOD_TOPQ1.e6337_s3126_r9364_p4514",
+]
+mc16d=[
+"mc16_13TeV.410470.PhPy8EG_A14_ttbar_hdamp258p75_nonallhad.deriv.DAOD_TOPQ1.e6337_s3126_r10201_p4514",
+]
+mc16e=[
+"mc16_13TeV.410470.PhPy8EG_A14_ttbar_hdamp258p75_nonallhad.deriv.DAOD_TOPQ1.e6337_s3126_r10724_p4514",
+]
+saveOutNames="out_410470_ttHbb_nominal.txt"
+DSIDs=[410470]
+'''
+
+
+mc16a=[
+#"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601785_ttbar_dip_rec_PFlow/mc16_13TeV.601785.PhPy8EG_A14_ttbar_dip_rec_ljets.deriv.DAOD_TOPQ1.e8485_s3126_r9364_p4514/DAOD_TOPQ1.33388435._000196.pool.root.1",
+"mc16_13TeV.601785.PhPy8EG_A14_ttbar_dip_rec_ljets.deriv.DAOD_TOPQ1.e8485_s3126_r9364_p4514",
+"mc16_13TeV.601786.PhPy8EG_A14_ttbar_dip_rec_dilep.deriv.DAOD_TOPQ1.e8485_s3126_r9364_p4514",
+]
+mc16d=[
+"mc16_13TeV.601785.PhPy8EG_A14_ttbar_dip_rec_ljets.deriv.DAOD_TOPQ1.e8485_s3126_r10201_p4514",
+"mc16_13TeV.601786.PhPy8EG_A14_ttbar_dip_rec_dilep.deriv.DAOD_TOPQ1.e8485_s3126_r10201_p4514",
+]
+mc16e=[
+"mc16_13TeV.601785.PhPy8EG_A14_ttbar_dip_rec_ljets.deriv.DAOD_TOPQ1.e8485_s3126_r10724_p4514",
+"mc16_13TeV.601786.PhPy8EG_A14_ttbar_dip_rec_dilep.deriv.DAOD_TOPQ1.e8485_s3126_r10724_p4514",
+]
+saveOutNames="out_PhPy8EG_601785_601786_ttbar_dip_rec.txt"
+DSIDs=[601785,601786]
 
 # ------ ------ other parameters ------ ------
 jetCol="PFlow"#"VR"
 runLocal=False
 #TODO when the following option is True, check if DSID exist in /cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data, and modify config file automatically
-useDefaultXSection=False
+useDefaultXSection=True
 
 userName="tiany"# grid username
-version="v1"
+version="v2"
 # version number. If job failed, change version number when re-submitting. Because job names can't be the same
 #TODO automatically change config file if specifying PRW file in the following line
 pufiles=[#if using default, write "" here
 #"./NTUP_PILEUP_Sh2212/merged_NTUP_PILEUP_Sh2212.root.1"
 #"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601356_601357/NTUP_PILEUP.root.1"
-#"./NTUP_PILEUP.root.1"
-""
+"./NTUP_PILEUP.root.1"
+#""
 ]
 
 # parameters that normally don't need to be changed: 
