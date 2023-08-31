@@ -218,6 +218,7 @@ DSIDs=[410470]
 '''
 
 
+'''
 mc16a=[
 #"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601785_ttbar_dip_rec_PFlow/mc16_13TeV.601785.PhPy8EG_A14_ttbar_dip_rec_ljets.deriv.DAOD_TOPQ1.e8485_s3126_r9364_p4514/DAOD_TOPQ1.33388435._000196.pool.root.1",
 "mc16_13TeV.601785.PhPy8EG_A14_ttbar_dip_rec_ljets.deriv.DAOD_TOPQ1.e8485_s3126_r9364_p4514",
@@ -233,6 +234,24 @@ mc16e=[
 ]
 saveOutNames="out_PhPy8EG_601785_601786_ttbar_dip_rec.txt"
 DSIDs=[601785,601786]
+'''
+
+
+mc16a=[
+#"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig713_411233_411234/mc16_13TeV.411233.PowhegHerwig7EvtGen_tt_hdamp258p75_713_SingleLep.deriv.DAOD_TOPQ1.e7580_a875_r9364_p4514/DAOD_TOPQ1.25521638._000038.pool.root.1"
+"mc16_13TeV.411233.PowhegHerwig7EvtGen_tt_hdamp258p75_713_SingleLep.deriv.DAOD_TOPQ1.e7580_a875_r9364_p4514",
+"mc16_13TeV.411234.PowhegHerwig7EvtGen_tt_hdamp258p75_713_dil.deriv.DAOD_TOPQ1.e7580_a875_r9364_p4514",
+]
+mc16d=[
+"mc16_13TeV.411233.PowhegHerwig7EvtGen_tt_hdamp258p75_713_SingleLep.deriv.DAOD_TOPQ1.e7580_a875_r10201_p4514",
+"mc16_13TeV.411234.PowhegHerwig7EvtGen_tt_hdamp258p75_713_dil.deriv.DAOD_TOPQ1.e7580_a875_r10201_p4514",
+]
+mc16e=[
+"mc16_13TeV.411233.PowhegHerwig7EvtGen_tt_hdamp258p75_713_SingleLep.deriv.DAOD_TOPQ1.e7580_a875_r10724_p4514",
+"mc16_13TeV.411234.PowhegHerwig7EvtGen_tt_hdamp258p75_713_dil.deriv.DAOD_TOPQ1.e7580_a875_r10724_p4514",
+]
+saveOutNames="out_PhH713_411233_411234.txt"
+DSIDs=[411233,411234]
 
 # ------ ------ other parameters ------ ------
 jetCol="PFlow"#"VR"
@@ -241,14 +260,14 @@ runLocal=False
 useDefaultXSection=True
 
 userName="tiany"# grid username
-version="v2"
+version="v1"
 # version number. If job failed, change version number when re-submitting. Because job names can't be the same
 #TODO automatically change config file if specifying PRW file in the following line
 pufiles=[#if using default, write "" here
 #"./NTUP_PILEUP_Sh2212/merged_NTUP_PILEUP_Sh2212.root.1"
 #"/eos/user/t/tiany/public/effMapDerivations/PhPy8EG_601356_601357/NTUP_PILEUP.root.1"
-"./NTUP_PILEUP.root.1"
-#""
+#"./NTUP_PILEUP.root.1"
+""
 ]
 
 # parameters that normally don't need to be changed: 
