@@ -29,6 +29,7 @@ def validation_rebin(hist,histname):
 	else:
 		print (str(len(bin_list)) + " empty bins: bins ")
 		print (' '.join(bin_list))
+
 def validation_rebin_3D(hist,histname):
 	bin_list = []
 	nbinsx = hist.GetXaxis().GetNbins()
@@ -104,18 +105,22 @@ LUMI_18 = 58450.1
 #original load_hist
 def load_hist(outputfile,filename,histname,hist_index):
 	if os.path.isdir(filename):
-		print ("fdibello -------------------------------------->", filename)
+		print ("fdibello ------ ------ ------ ------>", filename)
 		hist_final = None
 		#filen is the folder that contains files, normally 1 folder correspond to 1 DSID and 1 campaign
 		for i, filen in enumerate(os.listdir(filename)):
-			#print(filen)
-			#print("filen printed")
+			#print('filename =',filename)
+			#the folder that contains all downloaded containers (normally 6: 3 campaigns, dil or ljets
+			print(i)
+			#print('filen =',filen)
+			#the 6 containers: 3 campaigns, dil or ljets
 			idx = -1
 			n_entries = 0
 			hist_int = None
 			xsec = 0
 			sum_of_weights = 0
 			f = os.path.join(filename, filen)
+			#print('f =',f)#from eos to the 6 containers
 			isFolfer = os.path.isdir(f)
 			if isFolfer:
 				idx = idx + 1
@@ -127,8 +132,11 @@ def load_hist(outputfile,filename,histname,hist_index):
 					if idx == 1:
 						hist_int = infile.Get(str(histname)).Clone('hint_'+str(hist_index))
 						# hist_int.Sumw2()
-						print ("******************************** start histos: ",f_f,histname)
+						print('*** *** f_f:',f_f)#full path from eos to file like xxx_000001.output.root
+						print ("*** *** start histos:",histname)
 					else:
+						print('*** *** f_f:',f_f)
+						print('*** *** more hists:',histname)
 						hist = infile.Get(str(histname)).Clone('hint_'+str(hist_index))
 						hist_int.Add(hist)
 					dsid = -1
@@ -142,6 +150,7 @@ def load_hist(outputfile,filename,histname,hist_index):
 					lumi = LUMI_17
 				elif "_r10724_" in filen:
 					lumi = LUMI_18
+				print('hist_int.Integral() =',hist_int.Integral(),'xsec * lumi / sum_of_weights =',xsec * lumi / sum_of_weights)
 				hist_int.Scale(xsec * lumi / sum_of_weights)
 				if hist_final is None and hist_int is not None:
 					hist_final = hist_int.Clone('h' + str(hist_index))
@@ -149,6 +158,7 @@ def load_hist(outputfile,filename,histname,hist_index):
 				else:
 					hist_final.Add(hist_int)
 
+			print('hist_final.Integral() =',hist_final.Integral(),'xsec * lumi / sum_of_weights =',xsec * lumi / sum_of_weights)
 		return hist_final
 	else:
 		infile = ROOT.TFile(filename,'read')
@@ -158,8 +168,8 @@ def load_hist(outputfile,filename,histname,hist_index):
 		# validation(hist,histname)
 		return hist
 
-def get_hists(outputfile, config):
 
+def get_hists(outputfile, config):
 	wp 			 	= str(config['wp'])
 	tagger 		 	= str(config['tagger'])
 	flav 		 	= str(config['flav'])
@@ -182,8 +192,10 @@ def get_hists(outputfile, config):
 
 		for sublist in t_h:
 			total_histograms[sample_name].append(load_hist_list(outputfile,sublist))
+			print('#total histogram =',len(total_histograms))
 		for sublist in p_h:
 			pass_histograms[sample_name].append(load_hist_list(outputfile,sublist))
+			print('#pass histogram =',len(pass_histograms))
 
 		if wp=='Continuous':
 			working_points = ['FixedCutBEff_'+x for x in ['85','77','70','60']]
@@ -213,4 +225,5 @@ def get_hists(outputfile, config):
 			# 	print (type(pass_histograms[sample_name][0]))
 			# 	print ('Total hit of FixedCutBEff_60_'+tagger+'_'+flav+'_'+sample_name+' '+str(total_histograms[sample_name].Integral()))
 			# 	print ('Passed hit of FixedCutBEff_60_'+tagger+'_'+flav+'_'+sample_name+' '+str(pass_histograms[sample_name].Integral()))
+	print('#total histogram, #pass histogram =',len(total_histograms),len(pass_histograms))
 	return total_histograms, pass_histograms
