@@ -63,37 +63,39 @@ def load_hist_list(outputfile, hist_list):
 
 # below are modifications for taking XSec into account
 def get_xsec(dsid):
-    """
-    Read the cross section and kfactor of the sample based on TopDataPreparation file
-    using the DSID.
+"""
+Read the cross section and kfactor of the sample based on TopDataPreparation file
+using the DSID.
 
-    Args
-    ----
-        dsid:
-            ATLAS dataset identifier of the sample
+Args
+----
+	dsid:
+		ATLAS dataset identifier of the sample
 
-    Returns:
-        xsec:
-            Cross section of the sample
-        kfactor:
-            k-factor of the sample
+Returns:
+	xsec:
+		Cross section of the sample
+	kfactor:
+		k-factor of the sample
 
-    """
-    # TODO might need to be adjusted at some point
-    with open(
-        "/eos/user/t/tiany/efficiency-maps/grid_scripts/XSection-MC16-13TeV.data", "r"
-        #"/home/users/e/ehrke/XSection-MC15-13TeV.data", "r"
-    ) as txtfile:
-        full_file = txtfile.readlines()
+"""
+# TODO might need to be adjusted at some point
+with open(
+		"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data", "r"
+	#"/eos/user/t/tiany/efficiency-maps/grid_scripts/XSection-MC16-13TeV.data", "r"
+	#"/home/users/e/ehrke/XSection-MC15-13TeV.data", "r"
+) as txtfile:
+	full_file = txtfile.readlines()
 
-    for line in full_file:
-        trimmed = " ".join(line.split()).split()
-        if len(trimmed) > 0:
-            if trimmed[0] == str(dsid):
-                xsec = float(trimmed[1])
-                kfactor = float(trimmed[2])
+for line in full_file:
+	trimmed = " ".join(line.split()).split()
+	if len(trimmed) > 0:
+		if trimmed[0] == str(dsid):
+			xsec = float(trimmed[1])
+			kfactor = float(trimmed[2])
 
-    return xsec * kfactor
+	print("!!! !!! xsec =",xsec,"kfactor =",kfactor)
+return xsec * kfactor
 
 
 # Constant luminosity values used for the different MC campaigns
@@ -104,14 +106,15 @@ LUMI_18 = 58450.1
 
 #original load_hist
 def load_hist(outputfile,filename,histname,hist_index):
+	DEBUG=0
 	if os.path.isdir(filename):
-		print ("fdibello ------ ------ ------ ------>", filename)
+		if DEBUG: print ("fdibello ------ ------ ------ ------>", filename)
 		hist_final = None
 		#filen is the folder that contains files, normally 1 folder correspond to 1 DSID and 1 campaign
 		for i, filen in enumerate(os.listdir(filename)):
 			#print('filename =',filename)
 			#the folder that contains all downloaded containers (normally 6: 3 campaigns, dil or ljets
-			print(i)
+			if DEBUG: print(i)
 			#print('filen =',filen)
 			#the 6 containers: 3 campaigns, dil or ljets
 			idx = -1
@@ -132,11 +135,11 @@ def load_hist(outputfile,filename,histname,hist_index):
 					if idx == 1:
 						hist_int = infile.Get(str(histname)).Clone('hint_'+str(hist_index))
 						# hist_int.Sumw2()
-						print('*** *** f_f:',f_f)#full path from eos to file like xxx_000001.output.root
-						print ("*** *** start histos:",histname)
+						if DEBUG: print('*** *** f_f:',f_f)#full path from eos to file like xxx_000001.output.root
+						if DEBUG: print ("*** *** start histos:",histname)
 					else:
-						print('*** *** f_f:',f_f)
-						print('*** *** more hists:',histname)
+						if DEBUG: print('*** *** f_f:',f_f)
+						if DEBUG: print('*** *** more hists:',histname)
 						hist = infile.Get(str(histname)).Clone('hint_'+str(hist_index))
 						hist_int.Add(hist)
 					dsid = -1
@@ -150,7 +153,7 @@ def load_hist(outputfile,filename,histname,hist_index):
 					lumi = LUMI_17
 				elif "_r10724_" in filen:
 					lumi = LUMI_18
-				print('hist_int.Integral() =',hist_int.Integral(),'xsec * lumi / sum_of_weights =',xsec * lumi / sum_of_weights)
+				if DEBUG: print('hist_int.Integral() =',hist_int.Integral(),'xsec * lumi / sum_of_weights =',xsec * lumi / sum_of_weights)
 				hist_int.Scale(xsec * lumi / sum_of_weights)
 				if hist_final is None and hist_int is not None:
 					hist_final = hist_int.Clone('h' + str(hist_index))
@@ -158,18 +161,18 @@ def load_hist(outputfile,filename,histname,hist_index):
 				else:
 					hist_final.Add(hist_int)
 
-			print('hist_final.Integral() =',hist_final.Integral(),'xsec * lumi / sum_of_weights =',xsec * lumi / sum_of_weights)
+			if DEBUG: print('hist_final.Integral() =',hist_final.Integral(),'xsec * lumi / sum_of_weights =',xsec * lumi / sum_of_weights)
 		return hist_final
 	else:
 		infile = ROOT.TFile(filename,'read')
 		outputfile.cd()
-		print ("histname: ",histname)
+		if DEBUG: print ("histname: ",histname)
 		hist = infile.Get(str(histname)).Clone('h_'+str(hist_index))
 		# validation(hist,histname)
 		return hist
 
 
-def get_hists(outputfile, config):
+def get_hists(outputfile, config, DEBUG=0):
 	wp 			 	= str(config['wp'])
 	tagger 		 	= str(config['tagger'])
 	flav 		 	= str(config['flav'])
@@ -192,10 +195,10 @@ def get_hists(outputfile, config):
 
 		for sublist in t_h:
 			total_histograms[sample_name].append(load_hist_list(outputfile,sublist))
-			print('#total histogram =',len(total_histograms))
+			if DEBUG: print('#total histogram =',len(total_histograms))
 		for sublist in p_h:
 			pass_histograms[sample_name].append(load_hist_list(outputfile,sublist))
-			print('#pass histogram =',len(pass_histograms))
+			if DEBUG: print('#pass histogram =',len(pass_histograms))
 
 		if wp=='Continuous':
 			working_points = ['FixedCutBEff_'+x for x in ['85','77','70','60']]
