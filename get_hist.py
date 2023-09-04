@@ -73,32 +73,29 @@ def get_xsec(dsid):
 			ATLAS dataset identifier of the sample
 
 	Returns:
-		xsec:
+		filterEff:
 			Cross section of the sample
 		kfactor:
 			k-factor of the sample
 
 	"""
-	print("finding xsec and kfactor for DSID:",dsid)
+	#print("finding filterEff and kfactor for DSID:",dsid)
 	# TODO might need to be adjusted at some point
 	with open(
-		#"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data", "r"
-		"/eos/user/t/tiany/efficiency-maps/grid_scripts/XSection-MC16-13TeV.data", "r"
+		"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data", "r"
+		#"/eos/user/t/tiany/efficiency-maps/grid_scripts/XSection-MC16-13TeV.data", "r"
 		#"/home/users/e/ehrke/XSection-MC15-13TeV.data", "r"
 	) as txtfile:
 		full_file = txtfile.readlines()
 
 	for line in full_file:
 		trimmed = " ".join(line.split()).split()
-		#for 
-		print(trimmed)
 		if len(trimmed) > 0:
 			if trimmed[0] == str(dsid):
-				xsec = float(trimmed[1])
+				filterEff = float(trimmed[1])
 				kfactor = float(trimmed[2])
-				print("!!! !!! xsec =",xsec,"kfactor =",kfactor)
-
-	return xsec * kfactor
+				#print("!!! !!! filterEff =",filterEff,"kfactor =",kfactor)
+	return filterEff, kfactor
 
 
 # Constant luminosity values used for the different MC campaigns
@@ -123,7 +120,9 @@ def load_hist(outputfile,filename,histname,hist_index):
 			idx = -1
 			n_entries = 0
 			hist_int = None
-			xsec = 0
+			filterEff = 0
+			kfactor=0
+			xsec=0
 			sum_of_weights = 0
 			f = os.path.join(filename, filen)
 			#print('f =',f)#from eos to the 6 containers
@@ -149,7 +148,9 @@ def load_hist(outputfile,filename,histname,hist_index):
 					for event in infile.sumWeights:
 						sum_of_weights += event.totalEventsWeighted
 						dsid = event.dsid
-					xsec = get_xsec(dsid)
+					filterEff, kfactor = get_xsec(dsid)
+					#print("!!! !!! filterEff =",filterEff,"kfactor =",kfactor,"filterEff*kfactor =",filterEff * kfactor)
+					xsec=filterEff * kfactor
 				if "_r9364_" in filen:
 					lumi = LUMI_1516
 				elif "_r10201_" in filen:
