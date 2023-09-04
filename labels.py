@@ -74,8 +74,9 @@ infoAboutSamples=[
 ["PhPy8EG","410470","Pythia8EvtGen","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_TOPQ1_ttHbb_nominal/TOPQ1_v2/"],
 ["PhH721","600666","Herwig721","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1/"],
 ["PhPy8EG_dip_rec","601785","Pythia8EvtGen_dip_rec","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601785_ttbar_dip_rec_PFlow/TOPQ1_v2/"],
-["PhPy8EG_nominal","410470","Pythia8EvtGen_nominal","/eos/user/t/tiany/public/effMapSamples/PhPy8EG.nominal.PFlow.output.root"],
-["PhH721_old","600666","Herwig721_old","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/merged.PowhegHerwig721.PFlow.output.root"],
+#["PhH721_old","600666","Herwig721_old","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/merged.PowhegHerwig721.PFlow.output.root"],
+#["PhPy8EG_nominal","410470","Pythia8EvtGen_nominal","/eos/user/t/tiany/public/effMapSamples/PhPy8EG.nominal.PFlow.output.root"],
+["PhH713","411233","Herwig713","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig713_411233_411234/PFlow_TOPQ1_v1/"],
 #["PhH721_noNegMCWeight","600666","Herwig721_noNegMCWeight","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/FTAG1_v4/"],
 #["PhPy8EG_s3126","410470","Pythia8EvtGen_s3126","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_s3126/"],#nonallhad
 #["PhH721_all","600666","Herwig721_all","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1/"],

@@ -46,7 +46,8 @@ txtFileList=[
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601785_ttbar_dip_rec_PFlow/out_PhPy8EG_601785_601786_ttbar_dip_rec.txt"
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_TOPQ1_ttHbb_nominal/out_410470_ttHbb_nominal.txt"
 #"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_files/out_600666_600667_PhH7EG_TOPQ1_v1_dilep.txt"
-"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_files/out_600666_600667_PhH7EG_TOPQ1_v1_ljets_mc16a.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_files/out_600666_600667_PhH7EG_TOPQ1_v1_ljets_mc16a.txt"
+"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig713_411233_411234/out_PhH713_411233_411234.txt"
 ]
 
 # download to or merge from&to this folder
@@ -75,15 +76,17 @@ pathList=[
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601785_ttbar_dip_rec_PFlow/"
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_TOPQ1_ttHbb_nominal/TOPQ1_v2/"
 #"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_dilep/"
-"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_ljets/"
+#"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_ljets/"
+"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig713_411233_411234/PFlow_TOPQ1_v1"
 ]
 
 # do you want to download these datesets?
-downloadTorF=0
+downloadTorF=1
 # do you want to merge the downloaded datasets?
-mergeTorF=1
+mergeTorF=0
 
 mergeFileNameList=[#remember to include extension like .root
+"mergedNotNeeded.root"
 #"NTUP_PILEUP.root.1"
 #"merged_Sherpa2212_PFlow_mc16a.root"
 #"merged_PhPy8EG_601356_601357_PFlow_dil.root"
@@ -106,9 +109,8 @@ mergeFileNameList=[#remember to include extension like .root
 #"merged_PowhegHerwig721_600666_PFlow_ljets.root"
 #"merged_PowhegHerwig721_600667_PFlow_dilep.root"
 #"merged_PowhegHerwig721_600666_600667_PFlow_TOPQ1.root"
-#"mergedNotNeeded.root"
 #"merged_PhPy8EG_410470_ttbar_ttHbbNominal_PFlow.root"
-"merged_PowhegHerwig721_600666_600667_PFlow_TOPQ1_ljets_mc16a.root"
+#"merged_PowhegHerwig721_600666_600667_PFlow_TOPQ1_ljets_mc16a.root"
 ]
 
 # ------ ------ def functions ------ ------
