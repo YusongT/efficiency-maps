@@ -63,39 +63,42 @@ def load_hist_list(outputfile, hist_list):
 
 # below are modifications for taking XSec into account
 def get_xsec(dsid):
-"""
-Read the cross section and kfactor of the sample based on TopDataPreparation file
-using the DSID.
+	"""
+	Read the cross section and kfactor of the sample based on TopDataPreparation file
+	using the DSID.
 
-Args
-----
-	dsid:
-		ATLAS dataset identifier of the sample
+	Args
+	----
+		dsid:
+			ATLAS dataset identifier of the sample
 
-Returns:
-	xsec:
-		Cross section of the sample
-	kfactor:
-		k-factor of the sample
+	Returns:
+		xsec:
+			Cross section of the sample
+		kfactor:
+			k-factor of the sample
 
-"""
-# TODO might need to be adjusted at some point
-with open(
-		"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data", "r"
-	#"/eos/user/t/tiany/efficiency-maps/grid_scripts/XSection-MC16-13TeV.data", "r"
-	#"/home/users/e/ehrke/XSection-MC15-13TeV.data", "r"
-) as txtfile:
-	full_file = txtfile.readlines()
+	"""
+	print("finding xsec and kfactor for DSID:",dsid)
+	# TODO might need to be adjusted at some point
+	with open(
+		#"/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/AnalysisTop/TopDataPreparation/XSection-MC16-13TeV.data", "r"
+		"/eos/user/t/tiany/efficiency-maps/grid_scripts/XSection-MC16-13TeV.data", "r"
+		#"/home/users/e/ehrke/XSection-MC15-13TeV.data", "r"
+	) as txtfile:
+		full_file = txtfile.readlines()
 
-for line in full_file:
-	trimmed = " ".join(line.split()).split()
-	if len(trimmed) > 0:
-		if trimmed[0] == str(dsid):
-			xsec = float(trimmed[1])
-			kfactor = float(trimmed[2])
+	for line in full_file:
+		trimmed = " ".join(line.split()).split()
+		#for 
+		print(trimmed)
+		if len(trimmed) > 0:
+			if trimmed[0] == str(dsid):
+				xsec = float(trimmed[1])
+				kfactor = float(trimmed[2])
+				print("!!! !!! xsec =",xsec,"kfactor =",kfactor)
 
-	print("!!! !!! xsec =",xsec,"kfactor =",kfactor)
-return xsec * kfactor
+	return xsec * kfactor
 
 
 # Constant luminosity values used for the different MC campaigns
