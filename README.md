@@ -178,6 +178,14 @@ python 2d_maps.py <prefix> <bin_type= f or c>
 ```
 
 ## Validation script
+
+This validation step is to make sure that there are not empty bins. ```validation_all.py``` is used to run the validation script ```validation.py``` over all resulting files. Some files are not needed for the CDI and normally contains empty bins, these files are not used in ```validation_all.py```. To run:
+
+```python3 validation_all.py```
+
+### validation.py
+(If you want to use this script e.g. on only some results, instead of using the script ```validation_all.py``` to run over all.)
+
 Use the script validation.py in order to determine if histograms in root files contain any empty bins. The empty bin numbers of each histogram are outputted in the terminal.
 
 To run this script type in your terminal:
@@ -185,26 +193,44 @@ To run this script type in your terminal:
 ```
 python validation.py <root file path>
 ```
-##Create CDI
-Use the script create_CDI.py to build a CDI. If the calibration and finely binned files are not merged, the script will merge them with hadd. This merger can be done independently.
 
-To run this script type in your terminal:
+##Create CDI
+
+Use the script create_CDI.py to build a CDI. TODO: If the calibration and finely binned files are not merged, the script will merge them with hadd. This merger can be done independently.
+
+Firstly, use the merging tool to merge the resulting root files got from the previous steps:
+
+After specifying folders and filenames, do:
+
+```python3 tool_merge_results.py```
+
+Then, before running ```create_CDI.py```, do ```source setup.sh```. Otherwise you would get this error:
+
+```
+Traceback (most recent call last):
+  File "create_CDI.py", line 4, in <module>
+    ROOT.xAOD.Init().ignore()
+  File "/usr/lib64/python2.7/site-packages/ROOT/_facade.py", line 222, in _getattr
+    return getattr(self, name)
+  File "/usr/lib64/python2.7/site-packages/ROOT/_facade.py", line 192, in _fallback_getattr
+    raise AttributeError("Failed to get attribute {} from ROOT".format(name))
+```
+
+At last, run:
 
 ```
 python create_CDI.py <input root file> <config file> <output file name>
 ```
 
-## CDI Validation script
+### CDI Validation script (does not work yet)
 Use the validation_script.py to validate the smoothed CDI.
 
 To run the script, include on line 52 the smooth CDI file path of the script. Then type in your terminal:
 
 ```
-
 python validation_script.py
-
-
 ```
+
 # Some points to notice
 
 It only makes sense to compare the efficiency of samples whose tops have same kinematics, e.g. compare nonAllHad with singlelep+dilep, compare dilep with dilep.
