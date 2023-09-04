@@ -177,6 +177,20 @@ To run this script type in your terminal:
 python 2d_maps.py <prefix> <bin_type= f or c>
 ```
 
+### tool_cleanup.py
+
+This is a tool to help you move everything into one folder, keeping a clear record. Usage:
+
+Firstly, make a folder
+
+You can save the printout from the previous steps into a new file called ```log.txt```
+
+Then, run:
+
+```python3 tool_cleanup.py <folderName>```
+
+The tool will move the results, save a copy of the config file and the labels.py, and move log.txt into the new folder. Then you have everything related to your result nicely put in one place.
+
 ## Validation script
 
 This validation step is to make sure that there are not empty bins. ```validation_all.py``` is used to run the validation script ```validation.py``` over all resulting files. Some files are not needed for the CDI and normally contains empty bins, these files are not used in ```validation_all.py```. To run:
