@@ -187,7 +187,9 @@ You can save the printout from the previous steps into a new file called ```log.
 
 Then, run:
 
-```python3 tool_cleanup.py <folderName>```
+```
+python3 tool_cleanup.py <folderName>
+```
 
 The tool will move the results, save a copy of the config file and the labels.py, and move log.txt into the new folder. Then you have everything related to your result nicely put in one place.
 
@@ -195,7 +197,9 @@ The tool will move the results, save a copy of the config file and the labels.py
 
 This validation step is to make sure that there are not empty bins. ```validation_all.py``` is used to run the validation script ```validation.py``` over all resulting files. Some files are not needed for the CDI and normally contains empty bins, these files are not used in ```validation_all.py```. To run:
 
-```python3 validation_all.py```
+```
+python3 validation_all.py
+```
 
 ### validation.py
 (If you want to use this script e.g. on only some results, instead of using the script ```validation_all.py``` to run over all.)
@@ -208,7 +212,7 @@ To run this script type in your terminal:
 python validation.py <root file path>
 ```
 
-##Create CDI
+## Create CDI
 
 Use the script create_CDI.py to build a CDI. TODO: If the calibration and finely binned files are not merged, the script will merge them with hadd. This merger can be done independently.
 
@@ -237,6 +241,7 @@ python create_CDI.py <input root file> <config file> <output file name>
 ```
 
 ### CDI Validation script (does not work yet)
+
 Use the validation_script.py to validate the smoothed CDI.
 
 To run the script, include on line 52 the smooth CDI file path of the script. Then type in your terminal:
