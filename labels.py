@@ -22,6 +22,7 @@ infoAboutSamples=[
 #["PhPy8EG_s3126","410470","Pythia8EvtGen_s3126","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow/merged.PFlow.s3126.TOPQ1.root"],
 #["PhPy8EG_a875","410470","Pythia8EvtGen_a875","/eos/user/t/tiany/public/effMapSamples/PP8_410470_ttbar_PFlow/merged.PFlow.a875.TOPQ1.root"],
 #["PhPy8EG_8.244","950208","Pythia8EvtGen_8.244","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_950208_PFlow/merged.PP8.950208.PFlow.root"]
+["PhPy8EG","410470","Pythia8EvtGen","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_TOPQ1_ttHbb_nominal/TOPQ1_v2/"],
 #["PhPy8EG_bb4l","950305","Pythia8EvtGen_bb4l","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_950305_bb4l_PFlow/merged.PhPy8EG.bb4l.PFlow.root"],
 #["PhPy8EG_dil","410472","Pythia8EvtGen_dil","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410472_dilep_PFlow/PhPy8EG_410472_dil.PFlow.root"],
 #["PhPy8EG_Wt","410648","Pythia8EvtGen_Wt","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410648_410649_Wt_PFlow/merged_PhPy8EG_PFlow_410648_410649_Wt_a875.root"]
@@ -30,11 +31,15 @@ infoAboutSamples=[
 #["PhPy8EG_Rb_TSr2Coff","600640","Pythia8EvtGen_Rb_TSr2Coff","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/merged.PhPy8EG_TSr2Coff.PFlow.output.root"],
 #["PhPy8EG_TSr2Coff_dil","600640","Pythia8EvtGen_TSr2Coff_dil","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_600640_600641_TSr2Coff_PFlow/PhPy8EG_TSr2Coff_600640_dil.PFlow.root"]
 #["PhPy8EG_411320","411320","Pythia8EvtGen_411320","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_411320_411321_TSr2Coff_PFlow/PhPy8EG_411320_411321_TSr2Coff.PFlow.root"],
+
 # Trec
+#2023-11-29
+["PhPy8EG_Trec","601356","Pythia8EvtGen_Trec","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow_defaultXsec_woBranches_2023-11/PFlow_FTAG1_v6/"],
 #2022-12 default XSec
-#["PhPy8EG_Trec_Xsec","601356","Pythia8EvtGen_Trec_XSec","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow_defaultXsec_woBranches/merged_PhPy8EG_601356_601357_PFlow_defaultXsec_woBranches.root"],
+["PhPy8EG_Trec_XSec_merge","601356","Pythia8EvtGen_Trec_XSec_merge","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow_defaultXsec_woBranches/merged_PhPy8EG_601356_601357_PFlow_defaultXsec_woBranches.root"],
+["PhPy8EG_Trec_XSec_noMerge","601356","Pythia8EvtGen_Trec_XSec_noMerge","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow_defaultXsec_woBranches/PFlow_FTAG1_v5/"],
 #2022-7
-#["PhPy8EG_Trec_noBR","601356","Pythia8EvtGen_Trec_noBR","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow/merged_PhPy8EG_601356_601357_PFlow.root"],
+["PhPy8EG_Trec_dummyXSec","601356","Pythia8EvtGen_Trec_dummyXSec","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow/merged_PhPy8EG_601356_601357_PFlow.root"],
 #2022-8
 #["PhPy8EG_Trec_ljets","601356","Pythia8EvtGen_Trec_ljets","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow/merged_PhPy8EG_601356_PFlow_ljets.root"],
 #["PhPy8EG_Trec_dil","601357","Pythia8EvtGen_Trec_dil","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow/merged_PhPy8EG_601357_PFlow_dil.root"]
@@ -71,12 +76,12 @@ infoAboutSamples=[
 #["PowhegHerwig721_ljets","600667","Herwig721_ljets","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/ljets_eg"],
 #["PowhegHerwig721_dilep","600666","Herwig721_dilep","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/v4_dilep/"],
 #["PowhegHerwig721_ljets","600667","Herwig721_ljets","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/v4_ljets/"],
-["PhPy8EG","410470","Pythia8EvtGen","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_TOPQ1_ttHbb_nominal/TOPQ1_v2/"],
-["PhH721","600666","Herwig721","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1/"],
-["PhPy8EG_dip_rec","601785","Pythia8EvtGen_dip_rec","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601785_ttbar_dip_rec_PFlow/TOPQ1_v2/"],
+
+#["PhH721","600666","Herwig721","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1/"],
+#["PhPy8EG_dip_rec","601785","Pythia8EvtGen_dip_rec","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601785_ttbar_dip_rec_PFlow/TOPQ1_v2/"],
 #["PhH721_old","600666","Herwig721_old","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/merged.PowhegHerwig721.PFlow.output.root"],
 #["PhPy8EG_nominal","410470","Pythia8EvtGen_nominal","/eos/user/t/tiany/public/effMapSamples/PhPy8EG.nominal.PFlow.output.root"],
-["PhH713","411233","Herwig713","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig713_411233_411234/PFlow_TOPQ1_v1/"],
+#["PhH713","411233","Herwig713","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig713_411233_411234/PFlow_TOPQ1_v1/"],
 #["PhH721_noNegMCWeight","600666","Herwig721_noNegMCWeight","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/FTAG1_v4/"],
 #["PhPy8EG_s3126","410470","Pythia8EvtGen_s3126","/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_s3126/"],#nonallhad
 #["PhH721_all","600666","Herwig721_all","/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1/"],

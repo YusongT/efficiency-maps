@@ -47,7 +47,8 @@ txtFileList=[
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_TOPQ1_ttHbb_nominal/out_410470_ttHbb_nominal.txt"
 #"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_files/out_600666_600667_PhH7EG_TOPQ1_v1_dilep.txt"
 #"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_files/out_600666_600667_PhH7EG_TOPQ1_v1_ljets_mc16a.txt"
-"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig713_411233_411234/out_PhH713_411233_411234.txt"
+#"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig713_411233_411234/out_PhH713_411233_411234.txt"
+"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow_defaultXsec_woBranches_2023-11/out_PhPy8EG_Trec_2023-11.txt"
 ]
 
 # download to or merge from&to this folder
@@ -77,7 +78,8 @@ pathList=[
 #"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_410470_ttbar_PFlow_TOPQ1_ttHbb_nominal/TOPQ1_v2/"
 #"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_dilep/"
 #"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig721_600666_600667_PFlow/TOPQ1_v1_ljets/"
-"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig713_411233_411234/PFlow_TOPQ1_v1"
+#"/eos/user/t/tiany/public/effMapSamples/PowhegHerwig713_411233_411234/PFlow_TOPQ1_v1"
+"/eos/user/t/tiany/public/effMapSamples/PhPy8EG_601356_601357_Trec_PFlow_defaultXsec_woBranches_2023-11/PFlow_FTAG1_v6"
 ]
 
 # do you want to download these datesets?

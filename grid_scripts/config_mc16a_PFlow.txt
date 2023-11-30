@@ -12,8 +12,8 @@ PRWConfigFiles_FS dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16a.
 PRWConfigFiles_AF dev/AnalysisTop/PileupReweighting/user.iconnell.Top.PRW.MC16a.AF.v2/prw.merged.root
 PRWLumiCalcFiles GoodRunsLists/data15_13TeV/20170619/PHYS_StandardGRL_All_Good_25ns_276262-284484_OflLumi-13TeV-008.root GoodRunsLists/data16_13TeV/20180129/PHYS_StandardGRL_All_Good_25ns_297730-311481_OflLumi-13TeV-009.root GoodRunsLists/data16_13TeV/20180129/PHYS_StandardGRL_All_Good_25ns_297730-311481_OflLumi-13TeV-009.root
 
-#PRWConfigFiles_FS NTUP_PILEUP.root.1
-#PRWConfigFiles_AF NTUP_PILEUP.root.1
+PRWConfigFiles_FS NTUP_PILEUP.root.1
+PRWConfigFiles_AF NTUP_PILEUP.root.1
 
 #BTagCDIPath xAODBTaggingEfficiency/13TeV/2020-21-13TeV-MC16-CDI-2020-12-02_v2.root
 
@@ -64,7 +64,8 @@ BTaggingWP DL1:FixedCutBEff_60 DL1:FixedCutBEff_70 DL1:FixedCutBEff_77 DL1:Fixed
 DoTight MC
 DoLoose False
 
-FilterBranches backgroundFlags,el*,hasBadMuon,jet_DL1*,jet_e,jet_isbtagged*,jet_jvt,mc*,met*,mu*,tjet*,r*,weight_bTagSF*,weight_indiv_*,weight_jvt*,weight_leptonSF*,weight_oldTrigger*,weight_pileup,weight_trackjet*
+#FilterBranches backgroundFlags,el*,hasBadMuon,jet_DL1*,jet_e,jet_isbtagged*,jet_jvt,mc*,met*,mu*,tjet*,r*,weight_bTagSF*,weight_indiv_*,weight_jvt*,weight_leptonSF*,weight_oldTrigger*,weight_pileup,weight_trackjet*
+FilterBranches *
 FilterPartonLevelBranches *
 #FilterTrees truth #did not work, truth tree still there
 
